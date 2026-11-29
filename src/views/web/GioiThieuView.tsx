@@ -17,47 +17,45 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "20px", color: "#fff", maxWidth: "860px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", opacity: "0.85" }}>VỀ CHÚNG TÔI</span>
 <h1 className="jg-h1" style={{ margin: "0", fontSize: "43px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em" }}>Một cửa hàng nhỏ, một tình yêu lớn với tiếng đàn.</h1>
-<p style={{ margin: "0", maxWidth: "640px", fontSize: "16px", lineHeight: "1.65", opacity: "0.88" }}>Bắt đầu từ một chiếc bàn sửa đàn năm 2014, J.guitar giờ là nơi nhiều người chơi đã tìm được cây đàn của mình.</p>
+<p style={{ margin: "0", maxWidth: "640px", fontSize: "16px", lineHeight: "1.65", opacity: "0.88" }}>J.guitar là một shop đàn nhỏ ở Sài Gòn, nơi bạn có thể ghé chơi, thử đàn và tìm cây đàn hợp với mình.</p>
 </div>
 </div>
 </section>
 <section style={{ padding: "104px 24px 72px" }}>
 <div style={{ maxWidth: "1080px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "28px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.16em", color: "#b0471a" }}>CÂU CHUYỆN CỦA CHÚNG TÔI</span>
-<p className="jg-d" style={{ margin: "0", fontSize: "40px", lineHeight: "1.22", fontWeight: "600", letterSpacing: "-0.025em", color: "#1c1714", textWrap: "balance" }}>Có những cây đàn đã chờ đúng người suốt nhiều năm, trong một căn phòng nhỏ ở Nhật. <span style={{ color: "#b0471a" }}>Chúng tôi chỉ làm một việc: đưa chúng về, và để bạn tìm thấy nhau.</span></p>
+<p className="jg-d" style={{ margin: "0", fontSize: "40px", lineHeight: "1.22", fontWeight: "600", letterSpacing: "-0.025em", color: "#1c1714", textWrap: "balance" }}>J.guitar chỉ là một shop nhỏ nằm trong hẻm đường Lạc Long Quân. <span style={{ color: "#b0471a" }}>Nhưng cây đàn nào ở đây cũng được tụi mình tự tay chọn, chỉnh và đánh thử trước khi đến tay bạn.</span></p>
 </div>
 </section>
 <section style={{ padding: "0 24px 40px" }}>
 <div style={{ maxWidth: "1180px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "96px" }}>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/95b47819316bef1aa19d9c9641940e0b.jpg" alt="Đôi tay đang chỉnh dây đàn trên bàn sửa" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
-<span className="jg-d" aria-hidden="true" style={{ position: "absolute", left: "-12px", bottom: "-34px", fontSize: "96px", fontWeight: "800", letterSpacing: "-0.05em", lineHeight: "1", color: "#f4eee3", WebkitTextStroke: "2px #b0471a" }}>2014</span>
+<img src="/images/shop-goc-dan.jpg" alt="Góc shop J.guitar với đàn treo tường và bàn chỉnh đàn" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 1 · KHỞI ĐẦU</span>
-<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Một chiếc bàn sửa đàn, và rất nhiều buổi tối.</h2>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Mọi thứ bắt đầu từ một góc nhỏ sửa đàn cho bạn bè trong giới chơi nhạc. Thay dây, chỉnh cần, ngồi nghe từng nốt cho đến khuya. Rồi chúng tôi nhận ra: người chơi không chỉ cần một cây đàn đẹp. Họ cần một cây đàn hợp với đôi tay, với giọng hát, với những bài hát họ yêu.</p>
+<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 1 · MỘT GÓC NHỎ</span>
+<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Không rộng, nhưng đủ để bạn ngồi xuống và chơi.</h2>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Shop chỉ là một căn phòng, đàn treo kín tường, thêm vài chiếc ghế và một bàn chỉnh đàn. Bạn cứ ghé, thấy cây nào thích thì lấy xuống đánh thử, bao lâu cũng được. Không ai hối, cũng không ai ép mua.</p>
 </div>
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px", order: "0" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 2 · TỪ NHẬT BẢN</span>
-<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Chọn từng cây, như chọn một người bạn đồng hành.</h2>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Đàn guitar nội địa Nhật mang một tinh thần rất riêng: gỗ được để khô lâu năm, tay nghề tỉ mỉ, âm thanh càng chơi càng mở. Chúng tôi không nhập hàng loạt. Mỗi cây được nghe thử, sờ từng phím, nhìn từng đường vân trước khi được mang về Sài Gòn.</p>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Hôm nay shop có hơn 50 mẫu đàn. Bạn cứ ngồi xuống, đánh bao lâu tuỳ thích.</p>
+<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 2 · CHỌN ĐÀN</span>
+<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Chọn ít thôi, nhưng chọn kỹ.</h2>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Tụi mình không lấy hàng ồ ạt. Mỗi cây đàn, từ Yamaha, Morris, S.Yairi đến Takamine, đều được xem kỹ cần, phím, mặt gỗ và nghe thử tiếng trước khi lên tường.</p>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Cây nào có điểm chưa ổn, tụi mình nói thẳng. Vì bạn đang chọn một cây đàn để chơi lâu dài, chứ không phải để nghe quảng cáo.</p>
 </div>
-<img src="/images/22db0d18d4dfc4745c25c5b1f421ba3b.jpg" alt="Cây đàn classic dựng trên giá trong shop" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/danh-muc-acoustic.jpg" alt="Cây đàn acoustic dựng trên giá trong shop" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/ee9379a3563ca310612fb4d60fd070da.jpg" alt="Cận cảnh lỗ thoát âm và dây đàn" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
-<span className="jg-d" aria-hidden="true" style={{ position: "absolute", right: "-10px", bottom: "-34px", fontSize: "96px", fontWeight: "800", letterSpacing: "-0.05em", lineHeight: "1", color: "#f4eee3", WebkitTextStroke: "2px #b0471a" }}>12</span>
+<img src="/images/setup-dan-v2.jpg" alt="Đôi tay đang lên dây, chỉnh đàn trên bàn" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · XƯỞNG ĐÀN</span>
-<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>12 bước trước khi đàn đến tay bạn.</h2>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Ngay trong cửa hàng là xưởng setup riêng. Kiểm tra cần, phím, chỉnh action và intonation, vệ sinh, thay dây mới, rồi test âm với ampli. Để khi bạn mở hộp, việc duy nhất còn lại là chơi.</p>
+<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · CHỈNH ĐÀN</span>
+<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Chỉnh cho vừa tay bạn rồi mới giao.</h2>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Chọn được cây ưng ý rồi, tụi mình setup lại theo tay bạn ngay tại chỗ: chỉnh cần, chỉnh độ cao dây cho dễ bấm, lên dây thật chuẩn. Chơi một thời gian thấy cần chỉnh thêm, cứ mang đàn ghé lại shop.</p>
 </div>
 </article>
 </div>
