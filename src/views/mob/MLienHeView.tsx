@@ -22,8 +22,8 @@ export default function MLienHeView({ vm }: { vm: any }) {
 </div>
 </section>
 <section style={{ padding: "48px 20px 24px", display: "flex", flexDirection: "column", gap: "12px" }}>
-<h2 style={{ margin: "0", fontSize: "22px", lineHeight: "1.2", fontWeight: "700", letterSpacing: "-0.04em" }}>Ghé thử đàn, miễn phí và không ép mua</h2>
-<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Bạn có thể thử bao nhiêu cây tuỳ thích, kỹ thuật viên sẽ setup đàn theo tay bạn ngay tại chỗ.</p>
+<h2 style={{ margin: "0", fontSize: "22px", lineHeight: "1.2", fontWeight: "700", letterSpacing: "-0.04em" }}>Liên hệ theo cách bạn thấy tiện</h2>
+<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Gọi hotline, nhắn Zalo hoặc ghé thẳng shop. Shop mở cửa 9:00 – 21:00 tất cả các ngày, tin nhắn Zalo được phản hồi trong 15 phút.</p>
 </section>
 <section style={{ padding: "0 16px 24px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
 {(vm.cards || []).map((c: any, _i1: number) => (<Fragment key={_i1}>
