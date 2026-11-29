@@ -17,7 +17,7 @@ export default function LienHeView({ vm }: { vm: any }) {
 <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "20px", color: "#fff", maxWidth: "860px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", opacity: "0.85" }}>LIÊN HỆ</span>
 <h1 className="jg-h1" style={{ margin: "0", fontSize: "43px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em" }}>Ghé shop hoặc nhắn cho chúng tôi.</h1>
-<p style={{ margin: "0", maxWidth: "620px", fontSize: "16px", lineHeight: "1.65", opacity: "0.88" }}>Đội ngũ tư vấn trả lời trong vòng 15 phút trong giờ mở cửa. Đặt lịch trước để có phòng thử đàn riêng.</p>
+<p style={{ margin: "0", maxWidth: "620px", fontSize: "16px", lineHeight: "1.65", opacity: "0.88" }}>Bạn có thể thử bao nhiêu cây tuỳ thích, kỹ thuật viên sẽ setup đàn theo tay bạn ngay tại chỗ.</p>
 </div>
 </div>
 </section>
