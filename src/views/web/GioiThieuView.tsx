@@ -46,7 +46,7 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Từ đó, bạn bè ai muốn mua đàn cũng rủ tụi mình đi cùng. Ngồi thử từng cây, nghe kỹ từng tiếng, chỉnh lại cho vừa tay rồi mới mang về. Người này giới thiệu người kia, cứ thế mà thành quen.</p>
 <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Đến một lúc, tụi mình nghĩ: sao không mở hẳn một chỗ để ai cũng có thể ghé? Vậy là J.guitar ra đời, một căn phòng nhỏ trong hẻm Lạc Long Quân, nơi ai đến cũng được ngồi xuống đánh thử thoải mái.</p>
 </div>
-<img src="/images/406e57d9ef3bfbbd035fb0b7f4aa9707.jpg" alt="Hai bức tường treo đầy đàn guitar" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/chon-dan-ban-be.jpg" alt="Một hàng đàn acoustic treo trên tường" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>

@@ -38,7 +38,7 @@ export default function MGioiThieuView({ vm }: { vm: any }) {
 </article>
 <article style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/406e57d9ef3bfbbd035fb0b7f4aa9707.jpg" alt="Hai bức tường treo đầy đàn guitar" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "22px", display: "block" }} />
+<img src="/images/chon-dan-ban-be.jpg" alt="Một hàng đàn acoustic treo trên tường" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "22px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 2 · CHỌN ĐÀN GIÚP BẠN BÈ</span>
