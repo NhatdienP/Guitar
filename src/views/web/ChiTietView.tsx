@@ -59,10 +59,6 @@ export default function ChiTietView({ vm }: { vm: any }) {
 <span style={{ padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>VỀ CÂY ĐÀN NÀY</span>
 <h2 style={{ margin: "0", fontSize: "30px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Âm thanh & cảm giác chơi</h2>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.75", color: "#4a4038" }}>{vm.p.desc}</p>
-<div style={{ display: "flex", flexDirection: "column", gap: "6px", width: "100%", boxSizing: "border-box", padding: "22px 24px", borderRadius: "20px", background: "#fbe9dd", border: "1px solid #f0cdb7" }}>
-<strong style={{ fontSize: "15px" }}>Tặng kèm khi mua</strong>
-<span style={{ fontSize: "15px", color: "#6b6157" }}>Bao đàn · Capo · Pick · Bộ dây dự phòng · Setup miễn phí trọn đời</span>
-</div>
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>THÔNG SỐ KỸ THUẬT</span>

@@ -49,10 +49,6 @@ export default function MChiTietView({ vm }: { vm: any }) {
 <span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>VỀ CÂY ĐÀN NÀY</span>
 <h2 style={{ margin: "0", fontSize: "23px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.04em" }}>Âm thanh & cảm giác chơi</h2>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4a4038" }}>{vm.p.desc}</p>
-<div style={{ padding: "16px 18px", borderRadius: "16px", background: "#fbe9dd", border: "1px solid #f0cdb7", display: "flex", flexDirection: "column", gap: "4px" }}>
-<strong style={{ fontSize: "14px" }}>Tặng kèm khi mua</strong>
-<span style={{ fontSize: "14px", color: "#6b6157", lineHeight: "1.5" }}>Bao đàn · Capo · Pick · Bộ dây dự phòng · Setup miễn phí trọn đời</span>
-</div>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157", marginTop: "14px" }}>THÔNG SỐ KỸ THUẬT</span>
 {(vm.hasSpecs) && (<>
 <dl style={{ margin: "0", display: "flex", flexDirection: "column", borderTop: "1px solid #e2d8c7" }}>
