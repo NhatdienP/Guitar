@@ -27,7 +27,7 @@ export default function MLienHeView({ vm }: { vm: any }) {
 </section>
 <section style={{ padding: "0 16px 24px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
 {(vm.cards || []).map((c: any, _i1: number) => (<Fragment key={_i1}>
-<a href={c.href} target={c.target} rel="noopener" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "22px", padding: "18px", borderRadius: "20px", background: "#fbf8f2", border: "1px solid #e2d8c7", textDecoration: "none", color: "#1c1714" }}>
+<a href={c.href} target={c.target} rel="noopener" style={{ display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: "14px", padding: "18px", borderRadius: "20px", background: "#fbf8f2", border: "1px solid #e2d8c7", textDecoration: "none", color: "#1c1714" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.08em", color: "#74695d" }}>{c.k}</span>
 <span style={{ display: "flex", flexDirection: "column", gap: "4px" }}><strong style={{ fontSize: "17px", letterSpacing: "-0.02em", lineHeight: "1.25" }}>{c.v}</strong><span style={{ fontSize: "12px", color: `${c.subColor}`, fontWeight: "600", lineHeight: "1.35" }}>{c.sub}</span></span>
 </a>
