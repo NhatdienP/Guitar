@@ -23,7 +23,7 @@ export default function MLienHeView({ vm }: { vm: any }) {
 </section>
 <section style={{ padding: "48px 20px 24px", display: "flex", flexDirection: "column", gap: "12px" }}>
 <h2 style={{ margin: "0", fontSize: "22px", lineHeight: "1.2", fontWeight: "700", letterSpacing: "-0.04em" }}>Ghé chơi với tụi mình nhé</h2>
-<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Mới tập hay chơi lâu năm đều được. Cứ ghé shop hoặc nhắn tin, tụi mình luôn sẵn lòng cùng bạn tìm cây đàn ưng ý.</p>
+<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Mới tập hay chơi lâu năm đều được.<br />Cứ ghé shop hoặc nhắn tin, tụi mình luôn sẵn lòng cùng bạn tìm cây đàn ưng ý.</p>
 </section>
 <section style={{ padding: "0 16px 24px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
 {(vm.cards || []).map((c: any, _i1: number) => (<Fragment key={_i1}>

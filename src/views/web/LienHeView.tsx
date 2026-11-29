@@ -24,7 +24,7 @@ export default function LienHeView({ vm }: { vm: any }) {
 <section style={{ padding: "72px 24px 48px" }}>
 <div style={{ maxWidth: "860px", margin: "0 auto", textAlign: "center", display: "flex", flexDirection: "column", gap: "16px" }}>
 <h2 style={{ margin: "0", fontSize: "29px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.04em" }}>Ghé chơi với tụi mình nhé</h2>
-<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Mới tập hay chơi lâu năm đều được. Cứ ghé shop hoặc nhắn tin, tụi mình luôn sẵn lòng cùng bạn tìm cây đàn ưng ý.</p>
+<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Mới tập hay chơi lâu năm đều được.<br />Cứ ghé shop hoặc nhắn tin, tụi mình luôn sẵn lòng cùng bạn tìm cây đàn ưng ý.</p>
 </div>
 </section>
 <section style={{ padding: "0 24px 88px" }}>
