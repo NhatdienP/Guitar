@@ -1016,7 +1016,7 @@ export const img = {
   "catPk": "/images/danh-muc-phu-kien.jpg",
   "setup": "/images/95b47819316bef1aa19d9c9641940e0b.jpg",
   "stage": "/images/dan-acoustic-am.jpg",
-  "about": "/images/6154ce685cfa2672e3cc7b6548eb3819.jpg"
+  "about": "/images/gioi-thieu-hero.jpg"
 } as const;
 
 export const faq: [string, string][] = [
