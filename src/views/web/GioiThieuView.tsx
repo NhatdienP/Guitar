@@ -24,38 +24,38 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 <section style={{ padding: "104px 24px 72px" }}>
 <div style={{ maxWidth: "1080px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "28px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.16em", color: "#b0471a" }}>CÂU CHUYỆN CỦA CHÚNG TÔI</span>
-<p className="jg-d" style={{ margin: "0", fontSize: "40px", lineHeight: "1.22", fontWeight: "600", letterSpacing: "-0.025em", color: "#1c1714", textWrap: "balance" }}>J.guitar chỉ là một shop nhỏ nằm trong hẻm đường Lạc Long Quân. <span style={{ color: "#b0471a" }}>Nhưng cây đàn nào ở đây cũng được tụi mình tự tay chọn, chỉnh và đánh thử trước khi đến tay bạn.</span></p>
+<p className="jg-d" style={{ margin: "0", fontSize: "40px", lineHeight: "1.22", fontWeight: "600", letterSpacing: "-0.025em", color: "#1c1714", textWrap: "balance" }}>Mọi chuyện bắt đầu từ một cây đàn cũ và mấy người bạn hay ngồi hát với nhau. <span style={{ color: "#b0471a" }}>Rồi một ngày, tụi mình mở một góc nhỏ để chia sẻ niềm vui ấy với nhiều người hơn.</span></p>
 </div>
 </section>
 <section style={{ padding: "0 24px 40px" }}>
 <div style={{ maxWidth: "1180px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "96px" }}>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/shop-goc-dan.jpg" alt="Góc shop J.guitar với đàn treo tường và bàn chỉnh đàn" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/f3ba41d582ce6f4126af6007183bae59.jpg" alt="Cận cảnh một cây đàn acoustic trong ánh sáng tối" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 1 · MỘT GÓC NHỎ</span>
-<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Không rộng, nhưng đủ để bạn ngồi xuống và chơi.</h2>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Shop chỉ là một căn phòng, đàn treo kín tường, thêm vài chiếc ghế và một bàn chỉnh đàn. Bạn cứ ghé, thấy cây nào thích thì lấy xuống đánh thử, bao lâu cũng được. Không ai hối, cũng không ai ép mua.</p>
+<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 1 · CÂY ĐÀN ĐẦU TIÊN</span>
+<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Ngày đó, chỉ có một cây đàn và rất nhiều buổi tối.</h2>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Hồi mới tập, tụi mình cũng như bao người: một cây đàn cũ, dây cứng, bấm đau tay, tập mãi chưa xong một hợp âm. Có hôm đã muốn bỏ. Rồi một người anh chỉnh lại cây đàn giúp, hạ dây xuống một chút, thế là bấm nhẹ hẳn, tiếng cũng ấm hơn. Hôm đó tụi mình mới hiểu: nhiều khi không phải mình chơi dở, mà là cây đàn chưa hợp tay.</p>
 </div>
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px", order: "0" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 2 · CHỌN ĐÀN</span>
-<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Chọn ít thôi, nhưng chọn kỹ.</h2>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Tụi mình không lấy hàng ồ ạt. Mỗi cây đàn, từ Yamaha, Morris, S.Yairi đến Takamine, đều được xem kỹ cần, phím, mặt gỗ và nghe thử tiếng trước khi lên tường.</p>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Cây nào có điểm chưa ổn, tụi mình nói thẳng. Vì bạn đang chọn một cây đàn để chơi lâu dài, chứ không phải để nghe quảng cáo.</p>
+<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 2 · CHỌN ĐÀN GIÚP BẠN BÈ</span>
+<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Từ đi mua đàn cùng bạn, đến mở một shop nhỏ.</h2>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Từ đó, bạn bè ai muốn mua đàn cũng rủ tụi mình đi cùng. Ngồi thử từng cây, nghe kỹ từng tiếng, chỉnh lại cho vừa tay rồi mới mang về. Người này giới thiệu người kia, cứ thế mà thành quen.</p>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Đến một lúc, tụi mình nghĩ: sao không mở hẳn một chỗ để ai cũng có thể ghé? Vậy là J.guitar ra đời, một căn phòng nhỏ trong hẻm Lạc Long Quân, nơi ai đến cũng được ngồi xuống đánh thử thoải mái.</p>
 </div>
-<img src="/images/danh-muc-acoustic.jpg" alt="Cây đàn acoustic dựng trên giá trong shop" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/406e57d9ef3bfbbd035fb0b7f4aa9707.jpg" alt="Hai bức tường treo đầy đàn guitar" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/setup-dan-v2.jpg" alt="Đôi tay đang lên dây, chỉnh đàn trên bàn" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/ddeb6e14c8feeb4a4b1e9e61c162874a.jpg" alt="Một người đang chơi guitar điện trên sân khấu" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · CHỈNH ĐÀN</span>
-<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Chỉnh cho vừa tay bạn rồi mới giao.</h2>
-<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Chọn được cây ưng ý rồi, tụi mình setup lại theo tay bạn ngay tại chỗ: chỉnh cần, chỉnh độ cao dây cho dễ bấm, lên dây thật chuẩn. Chơi một thời gian thấy cần chỉnh thêm, cứ mang đàn ghé lại shop.</p>
+<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · HÔM NAY</span>
+<h2 style={{ margin: "0", fontSize: "32px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Mỗi cây đàn rời shop là một câu chuyện mới.</h2>
+<p style={{ margin: "0", fontSize: "17px", lineHeight: "1.8", color: "#4a4038" }}>Đến giờ, việc tụi mình làm vẫn y như ngày đầu: nghe bạn kể thích chơi gì, cùng bạn thử từng cây, chỉnh lại cho vừa tay rồi mới để bạn mang về. Mỗi lần có người quay lại khoe vừa đánh được bài mình thích, hay vừa lên sân khấu lần đầu, tụi mình lại thấy mình đã chọn đúng việc để làm.</p>
 </div>
 </article>
 </div>
