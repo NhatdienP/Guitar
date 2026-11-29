@@ -33,7 +33,10 @@ export default function LienHeView({ vm }: { vm: any }) {
 {(vm.cards || []).map((c: any, _i1: number) => (<Fragment key={_i1}>
 <a className="jg-ct" href={c.href} target={c.target} rel="noopener" style={{ display: "flex", flexDirection: "column", justifyContent: "flex-start", gap: "20px", padding: "28px", borderRadius: "24px", background: "#fbf8f2", border: "1px solid #e2d8c7", textDecoration: "none", color: "#1c1714" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "15px", fontWeight: "600", letterSpacing: "0.08em", color: "#74695d" }}>{c.k}</span>
-<span style={{ display: "flex", flexDirection: "column", gap: "6px" }}><strong className="jg-d" style={{ fontSize: "22px", letterSpacing: "-0.03em" }}>{c.v}</strong><span style={{ fontSize: "14px", color: `${c.subColor}`, fontWeight: "600" }}>{c.sub}</span></span>
+<span style={{ display: "flex", flexDirection: "column", gap: "6px" }}><strong className="jg-d" style={c.oneLine
+  // Địa chỉ dài: giữ 1 hàng, cỡ chữ co theo độ rộng màn hình (16px ở 1100px → 20.5px ở màn rộng)
+  ? { fontSize: "clamp(16px, calc(2.05vw - 7px), 20.5px)", letterSpacing: "-0.03em", whiteSpace: "nowrap" }
+  : { fontSize: "22px", letterSpacing: "-0.03em" }}>{c.v}</strong><span style={{ fontSize: "14px", color: `${c.subColor}`, fontWeight: "600" }}>{c.sub}</span></span>
 </a>
 </Fragment>))}
 </div>
