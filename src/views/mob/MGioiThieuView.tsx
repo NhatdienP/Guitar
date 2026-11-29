@@ -12,7 +12,7 @@ export default function MGioiThieuView({ vm }: { vm: any }) {
 <div style={{ display: "block", position: "sticky", top: "0", zIndex: "60" }}><MHeader go={vm.go} /></div>
 <section style={{ padding: "4px 16px 0" }}>
 <div style={{ position: "relative", height: "460px", borderRadius: "24px", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "24px", boxSizing: "border-box", backgroundColor: "#2a1e18" }}>
-<img src="/images/gioi-thieu-hero.jpg" alt="Góc shop J.guitar với đàn acoustic và classic treo tường" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
+<img src="/images/shop-trong-hem.jpg" alt="Shop đàn nhỏ trong hẻm với đàn acoustic và classic treo tường" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
 <span style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(28,23,20,0.15) 10%, rgba(28,23,20,0.92) 100%)" }}></span>
 <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "14px", color: "#fff" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", opacity: "0.85" }}>VỀ CHÚNG TÔI</span>
