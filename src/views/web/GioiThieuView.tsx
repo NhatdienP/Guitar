@@ -85,7 +85,6 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 <p className="jg-d" style={{ margin: "0", fontSize: "38px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.03em" }}>Âm nhạc không cần hoàn hảo. Chỉ cần một cây đàn đúng, và một người chơi tự do.</p>
 <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
 <Link href="/lien-he" style={{ padding: "14px 24px", borderRadius: "999px", background: "#fff", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Ghé shop thử đàn</Link>
-<Link href="/san-pham" style={{ padding: "13px 23px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.5)", color: "#fff", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Xem các cây đàn</Link>
 </div>
 </div>
 </div>

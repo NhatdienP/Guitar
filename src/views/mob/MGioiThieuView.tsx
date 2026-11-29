@@ -80,7 +80,6 @@ export default function MGioiThieuView({ vm }: { vm: any }) {
 <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "18px", width: "100%", color: "#fff" }}>
 <p className="jg-d" style={{ margin: "0", fontSize: "25px", lineHeight: "1.2", fontWeight: "700", letterSpacing: "-0.03em" }}>Âm nhạc không cần hoàn hảo. Chỉ cần một cây đàn đúng, và một người chơi tự do.</p>
 <Link href="/lien-he" style={{ padding: "14px", borderRadius: "999px", background: "#fff", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Ghé shop thử đàn</Link>
-<Link href="/san-pham" style={{ padding: "13px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.5)", color: "#fff", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Xem các cây đàn</Link>
 </div>
 </div>
 </section>
