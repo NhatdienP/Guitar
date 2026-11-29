@@ -23,8 +23,8 @@ export default function LienHeView({ vm }: { vm: any }) {
 </section>
 <section style={{ padding: "72px 24px 48px" }}>
 <div style={{ maxWidth: "860px", margin: "0 auto", textAlign: "center", display: "flex", flexDirection: "column", gap: "16px" }}>
-<h2 style={{ margin: "0", fontSize: "29px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.04em" }}>Cứ hỏi thoải mái, không cần mua</h2>
-<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Dù bạn mới tập hay đang tìm cây đàn tiếp theo, J.guitar luôn sẵn lòng gợi ý cây đàn hợp tay và hợp túi tiền của bạn.</p>
+<h2 style={{ margin: "0", fontSize: "29px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.04em" }}>Ghé chơi với tụi mình nhé</h2>
+<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#6b6157" }}>Mới tập hay chơi lâu năm đều được. Cứ ghé shop hoặc nhắn tin, tụi mình luôn sẵn lòng cùng bạn tìm cây đàn ưng ý.</p>
 </div>
 </section>
 <section style={{ padding: "0 24px 88px" }}>
