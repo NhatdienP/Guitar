@@ -28,7 +28,7 @@ export default function MGioiThieuView({ vm }: { vm: any }) {
 <section style={{ padding: "0 16px 24px", display: "flex", flexDirection: "column", gap: "56px" }}>
 <article style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/f3ba41d582ce6f4126af6007183bae59.jpg" alt="Cận cảnh một cây đàn acoustic trong ánh sáng tối" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "22px", display: "block" }} />
+<img src="/images/tap-dan-buoi-toi.jpg" alt="Đôi tay đang tập đàn acoustic trong ánh đèn tối" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "22px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 1 · CÂY ĐÀN ĐẦU TIÊN</span>
@@ -49,7 +49,7 @@ export default function MGioiThieuView({ vm }: { vm: any }) {
 </article>
 <article style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/ddeb6e14c8feeb4a4b1e9e61c162874a.jpg" alt="Một người đang chơi guitar điện trên sân khấu" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "22px", display: "block" }} />
+<img src="/images/choi-dan-cung-ban.jpg" alt="Hai người bạn ngồi chơi đàn ngoài trời" style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "22px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · HÔM NAY</span>

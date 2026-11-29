@@ -31,7 +31,7 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 <div style={{ maxWidth: "1180px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "96px" }}>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/f3ba41d582ce6f4126af6007183bae59.jpg" alt="Cận cảnh một cây đàn acoustic trong ánh sáng tối" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/tap-dan-buoi-toi.jpg" alt="Đôi tay đang tập đàn acoustic trong ánh đèn tối" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 1 · CÂY ĐÀN ĐẦU TIÊN</span>
@@ -50,7 +50,7 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/ddeb6e14c8feeb4a4b1e9e61c162874a.jpg" alt="Một người đang chơi guitar điện trên sân khấu" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/choi-dan-cung-ban.jpg" alt="Hai người bạn ngồi chơi đàn ngoài trời" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · HÔM NAY</span>
