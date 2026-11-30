@@ -173,10 +173,6 @@ function Checkout({ vm }: { vm: VM }) {
 function Empty() {
   return (
     <div className="jg-cart-empty">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#b0471a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M6 7h12l-1 13H7L6 7z" />
-        <path d="M9 7V6a3 3 0 0 1 6 0v1" />
-      </svg>
       <strong>Giỏ hàng đang trống.</strong>
       <span>Chọn một cây đàn bạn thích rồi bấm “Thêm vào giỏ”.</span>
       <Link href="/san-pham" className="jg-cart-cta">

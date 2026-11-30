@@ -802,3 +802,9 @@ button[disabled][aria-busy="true"] {
   padding: 13px 14px;
   line-height: 1.5;
 }
+.jg-cart-empty {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 24px 0;
+}
