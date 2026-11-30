@@ -57,7 +57,9 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 | `ten` | **có** | Tên đàn |
 | `hang` | nên có | Thương hiệu — dùng cho bộ lọc |
 | `loai` | nên có | `Acoustic`, `Classic` hoặc `Phụ kiện` |
-| `gia` | **có** | Số tiền, ví dụ `4300000` hoặc `4.300.000` |
+| `gia` | **có** | Giá gốc, ví dụ `4300000` hoặc `4.300.000` |
+| `khuyen_mai` | | % giảm giá, ví dụ `11` hoặc `11%`. Để trống = không giảm. Xem mục **Khuyến mãi** bên dưới |
+| `gia_moi` | | Giá sau giảm — ô công thức, Sheet tự tính từ `gia` và `khuyen_mai`. Không cần gõ tay |
 | `mo_ta_ngan` | | 1 dòng dưới tên ở thẻ sản phẩm |
 | `mo_ta` | | Đoạn "Âm thanh & cảm giác chơi" ở trang chi tiết |
 | `anh` | nên có | Link ảnh (xem bên dưới). **Nhiều ảnh: cách nhau bằng dấu phẩy**, ảnh đầu là ảnh chính. Trống thì hiện ảnh mặc định |
@@ -71,6 +73,25 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 - **Ẩn tạm:** đặt `hien_thi` = `FALSE`. **Xoá hẳn:** xoá dòng.
 - Thay đổi lên web sau **khoảng 1 phút** (lượt xem đầu tiên sau 1 phút sẽ kích hoạt cập nhật, lượt sau thấy dữ liệu mới).
 - **Không đổi tên các cột ở dòng 1** — web dựa vào tên cột để đọc.
+
+### Khuyến mãi (giảm giá theo %)
+Thêm 2 cột ngay bên phải cột **Giá** (thứ tự cột không quan trọng, chỉ cần đúng tên ở dòng 1):
+
+1. Bấm chuột phải vào tiêu đề cột ngay sau cột Giá → **Insert 2 columns left** (Chèn 2 cột bên trái).
+2. Dòng 1 ghi tên cột: `khuyen_mai` và `gia_moi` (hoặc tiếng Việt: `Khuyến mãi` và `Giá mới`).
+3. Ô `gia_moi` của dòng 2 dán công thức dưới đây, **đổi `E` thành chữ cột Giá và `F` thành chữ cột khuyen_mai** của Sheet bạn, rồi kéo ô đó xuống hết các dòng:
+
+   ```
+   =IF(N(F2)<=0;"";ROUND(E2*(1-IF(F2<1;F2;F2/100));-3))
+   ```
+   Nếu Sheet báo lỗi công thức, thay các dấu `;` bằng dấu `,` (tuỳ cài đặt ngôn ngữ của Sheet).
+
+Cách dùng: gõ số % vào `khuyen_mai` (ví dụ `11`), cột `gia_moi` tự hiện giá sau giảm (làm tròn đến 1.000đ). Khoảng 1 phút sau web tự cập nhật:
+- Thẻ đàn: nhãn đỏ **-11%** ở góc ảnh, giá mới màu cam và giá cũ gạch ngang.
+- Trang chi tiết: giá mới, giá cũ gạch ngang và ô **-11%**.
+- Giỏ hàng, đơn hàng và email báo đơn dùng **giá mới**.
+
+Hết khuyến mãi: xoá số ở `khuyen_mai`. Web tự tính lại giá theo % nên cột `gia_moi` chỉ để bạn nhìn trong Sheet; nếu để trống `khuyen_mai` mà gõ tay một giá thấp hơn vào `gia_moi`, web cũng dùng giá đó.
 
 ### Ảnh sản phẩm
 - **Google Drive:** tải ảnh lên Drive → chuột phải → **Share** → *General access*: **Anyone with the link** → **Copy link** → dán vào cột `anh`. Web tự chuyển link Drive thành ảnh.

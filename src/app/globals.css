@@ -808,3 +808,47 @@ button[disabled][aria-busy="true"] {
   border-radius: 0;
   padding: 24px 0;
 }
+
+/* Sale prices (column "khuyen_mai" in the Sheet) */
+.jg-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+.jg-price-now {
+  font-weight: 800;
+  color: #b0471a;
+}
+.jg-price-old {
+  color: #9a8f82;
+  font-weight: 500;
+  text-decoration-thickness: 1.5px;
+  font-variant-numeric: tabular-nums;
+}
+.jg-sale-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #d92d20;
+  color: #fff;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(217, 45, 32, 0.3);
+}
+.jg-sale-pill {
+  align-self: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fdecea;
+  border: 1px solid #f7c6c1;
+  color: #d92d20;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

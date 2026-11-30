@@ -8,8 +8,14 @@ export type Product = {
   title: string;
   brand: string;
   type: 'Acoustic' | 'Classic' | 'Phụ kiện';
+  /** Selling price (after the discount, if any). This is what the cart and orders use. */
   price: number;
   priceText: string;
+  /** Price before the discount; null = no discount. */
+  oldPrice: number | null;
+  oldPriceText: string;
+  /** Discount in percent (e.g. 11), 0 = none. */
+  discount: number;
   short: string;
   /** Main image (= imgs[0]). */
   img: string;
@@ -31,7 +37,7 @@ export function fmt(n: number) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
 }
 
-type Raw = Omit<Product, 'priceText' | 'specs' | 'rank' | 'imgs' | 'video' | 'featured'> & { specs: string[] };
+type Raw = Omit<Product, 'priceText' | 'oldPrice' | 'oldPriceText' | 'discount' | 'specs' | 'rank' | 'imgs' | 'video' | 'featured'> & { specs: string[] };
 
 const RAW: Raw[] = [
   {
@@ -996,6 +1002,9 @@ const RAW: Raw[] = [
 export const products: Product[] = RAW.map((r, i) => ({
   ...r,
   priceText: fmt(r.price),
+  oldPrice: null,
+  oldPriceText: '',
+  discount: 0,
   imgs: [r.img],
   video: '',
   featured: i < 12 ? i + 1 : null,

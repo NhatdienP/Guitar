@@ -18,8 +18,12 @@ export default function MChiTietView({ vm }: { vm: any }) {
 <Gallery images={vm.p.imgs} title={vm.p.title} variant="mob" radius={20} />
 <span style={{ alignSelf: "flex-start", padding: "6px 12px", borderRadius: "999px", background: "#fbe9dd", color: "#8a3612", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.1em", marginTop: "6px" }}>{vm.typeUp}</span>
 <h1 style={{ margin: "0", fontSize: "27px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em" }}>{vm.p.title}</h1>
-<div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+<div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "12px" }}>
 <span style={{ fontSize: "23px", fontWeight: "800", color: "#b0471a", letterSpacing: "-0.03em" }}>{vm.p.priceText}</span>
+{vm.p.oldPrice ? (<>
+<s className="jg-price-old" style={{ fontSize: "16px" }}>{vm.p.oldPriceText}</s>
+<span className="jg-sale-pill">-{vm.p.discount}%</span>
+</>) : null}
 </div>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.55", color: "#6b6157" }}>{vm.p.short}</p>
 {(vm.hasPoints) && (<>

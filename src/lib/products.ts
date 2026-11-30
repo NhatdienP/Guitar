@@ -79,6 +79,31 @@ function featuredPos(v: unknown) {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+/** "11", "11%", 0.11 (a cell formatted as %) → 11. Anything outside 0–99 → 0. */
+function parsePercent(v: unknown) {
+  if (v === '' || v == null) return 0;
+  let n = typeof v === 'number' ? v : Number(str(v).replace('%', '').replace(',', '.').trim());
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  if (n < 1) n *= 100; // 0.11 = 11%
+  return n < 100 ? Math.round(n * 10) / 10 : 0;
+}
+
+/**
+ * Sale price: "khuyen_mai" (%) wins and is computed here (rounded to 1.000đ, same as the Sheet
+ * formula); otherwise a lower number typed straight into "gia_moi" is used.
+ */
+export function salePrice(price: number, pctCell: unknown, newCell: unknown) {
+  const pct = parsePercent(pctCell);
+  if (pct > 0) {
+    const now = Math.round((price * (1 - pct / 100)) / 1000) * 1000;
+    if (now > 0 && now < price) return { price: now, oldPrice: price, discount: Math.round(pct) };
+  }
+  const typed = str(newCell) ? parsePrice(newCell) : NaN;
+  if (Number.isFinite(typed) && typed > 0 && typed < price)
+    return { price: typed, oldPrice: price, discount: Math.round((1 - typed / price) * 100) };
+  return { price, oldPrice: null, discount: 0 };
+}
+
 const hidden = (v: unknown) => v === false || /^(false|0|no|không|an|ẩn)$/i.test(str(v));
 
 /**
@@ -99,6 +124,13 @@ const HEADER_ALIASES: Record<string, string> = {
   dan_moi_ve: 'moi_ve',
   thu_tu_moi_ve: 'moi_ve',
   trang_chu: 'moi_ve',
+  giam_gia: 'khuyen_mai',
+  khuyen_mai_phan_tram: 'khuyen_mai',
+  phan_tram_khuyen_mai: 'khuyen_mai',
+  km: 'khuyen_mai',
+  gia_khuyen_mai: 'gia_moi',
+  gia_sau_giam: 'gia_moi',
+  gia_sau_khuyen_mai: 'gia_moi',
 };
 
 function normalizeRow(r: Row): Row {
@@ -123,13 +155,17 @@ export function rowsToProducts(rows: Row[]): Product[] {
     while (seen.has(id)) id += '-2';
     seen.add(id);
     const imgs = imageList(r.anh);
+    const sale = salePrice(price, r.khuyen_mai, r.gia_moi);
     out.push({
       id,
       title,
       brand: str(r.hang) || 'Khác',
       type: parseType(r.loai),
-      price,
-      priceText: fmt(price),
+      price: sale.price,
+      priceText: fmt(sale.price),
+      oldPrice: sale.oldPrice,
+      oldPriceText: sale.oldPrice ? fmt(sale.oldPrice) : '',
+      discount: sale.discount,
       short: str(r.mo_ta_ngan),
       desc: str(r.mo_ta),
       img: imgs[0],

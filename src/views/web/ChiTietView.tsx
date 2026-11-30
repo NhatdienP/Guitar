@@ -20,8 +20,12 @@ export default function ChiTietView({ vm }: { vm: any }) {
 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "16px", paddingTop: "4px" }}>
 <span style={{ padding: "6px 14px", borderRadius: "999px", background: "#fbe9dd", color: "#8a3612", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.1em" }}>{vm.typeUp}</span>
 <h1 style={{ margin: "0", fontSize: "40px", lineHeight: "1.05", fontWeight: "800", letterSpacing: "-0.035em" }}>{vm.p.title}</h1>
-<div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+<div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "14px" }}>
 <span style={{ fontSize: "27px", fontWeight: "800", color: "#b0471a", letterSpacing: "-0.03em" }}>{vm.p.priceText}</span>
+{vm.p.oldPrice ? (<>
+<s className="jg-price-old" style={{ fontSize: "18px" }}>{vm.p.oldPriceText}</s>
+<span className="jg-sale-pill">-{vm.p.discount}%</span>
+</>) : null}
 </div>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#6b6157" }}>{vm.p.short}</p>
 {(vm.hasPoints) && (<>

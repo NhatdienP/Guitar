@@ -23,6 +23,11 @@ export default function Card({ item, compact = false }: Props) {
         >
           {item.type}
         </span>
+        {item.discount > 0 && (
+          <span className="jg-sale-tag" style={{ fontSize: c ? 12 : 13 }}>
+            -{item.discount}%
+          </span>
+        )}
         <span
           className="jg-arr"
           aria-hidden="true"
@@ -41,7 +46,14 @@ export default function Card({ item, compact = false }: Props) {
           {item.title}
         </div>
         <div title={item.short} style={{ fontSize: c ? 12 : 13, color: '#6b6157', lineHeight: 1.45, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{item.short}</div>
-        <div style={{ fontSize: c ? 14 : 15, fontWeight: 800, marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>{item.priceText}</div>
+        {item.oldPrice ? (
+          <div className="jg-price jg-price-card" style={{ marginTop: 2 }}>
+            <span className="jg-price-now" style={{ fontSize: c ? 14 : 15 }}>{item.priceText}</span>
+            <s className="jg-price-old" style={{ fontSize: c ? 12 : 13 }}>{item.oldPriceText}</s>
+          </div>
+        ) : (
+          <div style={{ fontSize: c ? 14 : 15, fontWeight: 800, marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>{item.priceText}</div>
+        )}
       </div>
     </Link>
   );
