@@ -26,7 +26,6 @@ export default function HeaderView({ vm }: { vm: any }) {
 </>)}
 <SearchSuggest s={vm.suggest} variant="web" />
 </form>
-<CartButton />
 <a className="jg-hl" href="tel:0834777123" aria-label="Gọi hotline 0834 777 123" style={{ display: "flex", alignItems: "center", gap: "12px", flex: "none", height: "40px", color: "#1c1714", textDecoration: "none" }}>
 <span className="jg-hl-i" style={{ width: "38px", height: "38px", borderRadius: "999px", background: "#fbe9dd", display: "flex", alignItems: "center", justifyContent: "center" }} aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b0471a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg></span>
 <span className="jg-hl-t" style={{ display: "flex", flexDirection: "column", lineHeight: "1.15" }}>
@@ -37,6 +36,7 @@ export default function HeaderView({ vm }: { vm: any }) {
 <a className="jg-zl" aria-label="Chat Zalo" href="https://zalo.me/0834777123" target="_blank" rel="noopener" style={{ flex: "none", display: "flex", alignItems: "center", gap: "8px", height: "42px", padding: "0 18px", boxSizing: "border-box", background: "#0068ff", borderRadius: "12px", color: "#fff", fontWeight: "700", fontSize: "14px", textDecoration: "none" }}>
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5A8.5 8.5 0 1 1 21 12z" /></svg>
 <span className="jg-zl-t">Chat Zalo</span></a>
+<CartButton />
 </div>
 </header>
 </>

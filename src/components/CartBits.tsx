@@ -6,8 +6,9 @@ import { MAX_QTY, useCartCount } from '@/lib/cart';
 
 const BagIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M6 7h12l-1 13H7L6 7z" />
-    <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+    <path d="M2.5 4h2.2l2.4 10.3a1 1 0 0 0 1 .7h9.2a1 1 0 0 0 1-.7L20.5 7.5H6" />
+    <circle cx="9.5" cy="19" r="1.5" />
+    <circle cx="16.5" cy="19" r="1.5" />
   </svg>
 );
 
@@ -31,7 +32,7 @@ export function CartButton() {
   const n = useCartCount();
   return (
     <Link href="/gio-hang" className="jg-cartbtn" aria-label={n ? `Giỏ hàng, ${n} sản phẩm` : 'Giỏ hàng'}>
-      <BagIcon />
+      <BagIcon size={26} />
       {n > 0 && <span className="jg-cartbadge">{n > 99 ? '99+' : n}</span>}
     </Link>
   );

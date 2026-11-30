@@ -410,28 +410,27 @@ button[disabled][aria-busy="true"] {
   flex: none;
   width: 42px;
   height: 42px;
-  border-radius: 999px;
-  background: #fbe9dd;
-  color: #b0471a !important;
+  margin-right: -6px;
+  color: #1c1714 !important;
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  transition: background 0.2s;
+  transition: color 0.2s;
 }
 .jg-cartbtn:hover {
-  background: #f6dccb;
+  color: #b0471a !important;
 }
 .jg-cartbadge {
   position: absolute;
-  top: -4px;
-  right: -6px;
+  top: 0;
+  right: -4px;
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
   box-sizing: border-box;
   border-radius: 999px;
-  background: #b0471a;
+  background: #d92d20;
   border: 2px solid #fbf8f2;
   color: #fff;
   font-family: 'Be Vietnam Pro', sans-serif;
@@ -751,4 +750,12 @@ button[disabled][aria-busy="true"] {
 }
 .jg-cart-m .jg-cart-total strong {
   font-size: 22px;
+}
+.jg-cartbtn .jg-cartbadge {
+  top: -1px;
+  right: -7px;
+  min-width: 20px;
+  height: 20px;
+  line-height: 16px;
+  font-size: 11.5px;
 }
