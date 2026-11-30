@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import ChiTietView from '@/views/web/ChiTietView';
 import MChiTietView from '@/views/mob/MChiTietView';
 import { QtyStepper } from '@/components/CartBits';
@@ -16,9 +15,8 @@ const TRUST = [
   { t: 'Bảo hành 12 tháng', d: '1 đổi 1 trong 7 ngày' },
 ];
 
-/** Product page: quantity, "Thêm vào giỏ" and "Mua ngay" (checkout happens on /gio-hang). */
+/** Product page: quantity and "Thêm vào giỏ" (checkout happens on /gio-hang). */
 function useDetail(p: Product, products: Product[], onAdded: (n: number) => void) {
-  const router = useRouter();
   const [qty, setQty] = useState(1);
   const clampQty = (n: number) => setQty(Math.max(1, Math.min(MAX_QTY, n)));
 
@@ -36,10 +34,6 @@ function useDetail(p: Product, products: Product[], onAdded: (n: number) => void
     addToCart: () => {
       cart.add(p.id, qty);
       onAdded(qty);
-    },
-    buyNow: () => {
-      cart.add(p.id, qty);
-      router.push('/gio-hang');
     },
     related: products.filter((x) => x.type === p.type && x.id !== p.id).slice(0, 4),
   };
