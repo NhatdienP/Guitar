@@ -75,14 +75,16 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 - **Không đổi tên các cột ở dòng 1** — web dựa vào tên cột để đọc.
 
 ### Khuyến mãi (giảm giá theo %)
+Sheet `sanpham_guitar` của shop **đã có sẵn 2 cột này** (F `Khuyến mãi (%)`, G `Giá mới` có công thức đến dòng 200). Các bước dưới chỉ cần khi tạo Sheet mới.
+
 Thêm 2 cột ngay bên phải cột **Giá** (thứ tự cột không quan trọng, chỉ cần đúng tên ở dòng 1):
 
 1. Bấm chuột phải vào tiêu đề cột ngay sau cột Giá → **Insert 2 columns left** (Chèn 2 cột bên trái).
-2. Dòng 1 ghi tên cột: `khuyen_mai` và `gia_moi` (hoặc tiếng Việt: `Khuyến mãi` và `Giá mới`).
+2. Dòng 1 ghi tên cột: `khuyen_mai` và `gia_moi` (hoặc tiếng Việt: `Khuyến mãi (%)` và `Giá mới`).
 3. Ô `gia_moi` của dòng 2 dán công thức dưới đây, **đổi `E` thành chữ cột Giá và `F` thành chữ cột khuyen_mai** của Sheet bạn, rồi kéo ô đó xuống hết các dòng:
 
    ```
-   =IF(N(F2)<=0;"";ROUND(E2*(1-IF(F2<1;F2;F2/100));-3))
+   =IF(N(F2)<=0;"";ROUND(VALUE(REGEXREPLACE(TO_TEXT(E2);"[^0-9]";""))*(1-IF(F2<1;F2;F2/100));-3))
    ```
    Nếu Sheet báo lỗi công thức, thay các dấu `;` bằng dấu `,` (tuỳ cài đặt ngôn ngữ của Sheet).
 
