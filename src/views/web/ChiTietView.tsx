@@ -32,10 +32,15 @@ export default function ChiTietView({ vm }: { vm: any }) {
 </Fragment>))}
 </div>
 </>)}
-<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%", marginTop: "4px" }}>
-<a className="jg-btn" href="#dat-hang" style={{ padding: "14px", borderRadius: "999px", background: "#b0471a", color: "#fff", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none", boxShadow: "0 10px 24px rgba(176,71,26,0.3)" }}>Đặt hàng ngay</a>
-<a className="jg-btn" href="https://zalo.me/0834777123" data-zalo-ask={vm.p.title} target="_blank" rel="noopener" style={{ padding: "13px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Hỏi qua Zalo</a>
+<div style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "4px" }}>
+<span style={{ fontSize: "14px", fontWeight: "600", color: "#6b6157" }}>Số lượng</span>
+{vm.qtyEl}
 </div>
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
+<button type="button" className="jg-btn" onClick={vm.addToCart} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", padding: "13px", borderRadius: "999px", background: "#fff", border: "1.5px solid #b0471a", color: "#b0471a", font: "inherit", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7V6a3 3 0 0 1 6 0v1" /></svg>Thêm vào giỏ</button>
+<button type="button" className="jg-btn" onClick={vm.buyNow} style={{ padding: "14px", border: "0", borderRadius: "999px", background: "#b0471a", color: "#fff", font: "inherit", fontWeight: "700", fontSize: "15px", cursor: "pointer", boxShadow: "0 10px 24px rgba(176,71,26,0.3)" }}>Mua ngay</button>
+</div>
+<a className="jg-btn" href="https://zalo.me/0834777123" data-zalo-ask={vm.p.title} target="_blank" rel="noopener" style={{ width: "100%", boxSizing: "border-box", padding: "13px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Hỏi qua Zalo</a>
 {vm.hasVideo && (
 <a className="jg-btn" href={vm.yt} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", width: "100%", boxSizing: "border-box", padding: "9px 18px", borderRadius: "999px", background: "#1c1714", color: "#fff", fontWeight: "600", fontSize: "15px", textDecoration: "none", boxShadow: "0 10px 24px rgba(28,23,20,0.22)" }}>
 <span style={{ width: "32px", height: "32px", borderRadius: "999px", background: "#ff0033", display: "flex", alignItems: "center", justifyContent: "center" }} aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z" /></svg></span>Xem video test âm thanh</a>
@@ -73,50 +78,6 @@ export default function ChiTietView({ vm }: { vm: any }) {
 </>)}
 {(vm.noSpecs) && (<>
 <p style={{ margin: "0", color: "#6b6157", fontSize: "15px" }}>Nhắn Zalo để nhận bảng thông số chi tiết của cây đàn này.</p>
-</>)}
-</div>
-</div>
-</section>
-<section id="dat-hang" style={{ padding: "88px 24px" }}>
-<div className="jg-2col" style={{ maxWidth: "1280px", margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.3fr)", gap: "52px", alignItems: "start" }}>
-<div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-<span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>ĐẶT HÀNG</span>
-<h2 style={{ margin: "0", fontSize: "33px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Đặt cây đàn này ngay hôm nay.</h2>
-<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#6b6157" }}>Chọn đúng tên đàn trong form, để lại số điện thoại. Shop gọi xác nhận trong 15 phút. Bạn chưa cần thanh toán gì.</p>
-<div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "8px", fontSize: "15px" }}>
-<span>✓  Không cần trả trước</span><span>✓  Giao toàn quốc, kiểm tra trước khi nhận</span><span>✓  Đổi trả 7 ngày nếu lỗi kỹ thuật</span>
-</div>
-</div>
-<div style={{ padding: "28px", background: "#fbf8f2", border: "1px solid #e2d8c7", borderRadius: "28px" }}>
-{(vm.sent) && (<>
-<div role="status" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "14px", padding: "24px 8px" }}>
-<span style={{ width: "56px", height: "56px", borderRadius: "999px", background: "#e5f3e8", display: "flex", alignItems: "center", justifyContent: "center" }} aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1e7a3c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span>
-<strong className="jg-d" style={{ fontSize: "21px", letterSpacing: "-0.02em" }}>Cảm ơn {vm.nameOk}! Shop đã nhận đơn.</strong>
-<span style={{ color: "#6b6157", fontSize: "15px", lineHeight: "1.6" }}>Chuyên viên sẽ gọi số {vm.f.phone} trong 15 phút để xác nhận cây {vm.f.guitar}.</span>
-<button type="button" onClick={vm.again} style={{ marginTop: "8px", padding: "12px 22px", borderRadius: "999px", border: "1px solid #e2d8c7", background: "#fff", font: "inherit", fontWeight: "600", cursor: "pointer" }}>Gửi đơn khác</button>
-</div>
-</>)}
-{(vm.notSent) && (<>
-<form onSubmit={vm.submit} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "18px" }} noValidate>
-<label className="jg-lb">Họ và tên *<input className="jg-in" value={vm.f.name} onChange={vm.on.name} placeholder="Nguyễn Văn A" /></label>
-<label className="jg-lb">Số điện thoại *<input className="jg-in" type="tel" value={vm.f.phone} onChange={vm.on.phone} placeholder="09xx xxx xxx" /></label>
-<label className="jg-lb" style={{ gridColumn: "1 / -1" }}>Cây đàn muốn đặt *
-<select className="jg-in" value={vm.f.guitar} onChange={vm.on.guitar}>
-<option value="">Chọn cây đàn…</option>
-{(vm.options || []).map((o: any, _i4: number) => (<Fragment key={_i4}><option value={o.v}>{o.l}</option></Fragment>))}
-</select></label>
-<label className="jg-lb">Số lượng
-<select className="jg-in" value={vm.f.qty} onChange={vm.on.qty}><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="3+">Nhiều hơn 3</option></select></label>
-<label className="jg-lb">Hình thức nhận *
-<select className="jg-in" value={vm.f.ship} onChange={vm.on.ship}><option value="">Chọn...</option><option>Giao tận nơi – COD</option><option>Nhận tại shop</option><option>Chuyển khoản trước</option></select></label>
-<label className="jg-lb" style={{ gridColumn: "1 / -1" }}>Địa chỉ nhận hàng<input className="jg-in" value={vm.f.addr} onChange={vm.on.addr} placeholder="Số nhà, đường, phường, quận, tỉnh" /></label>
-<label className="jg-lb" style={{ gridColumn: "1 / -1" }}>Ghi chú<textarea className="jg-in" onChange={vm.on.note} value={vm.f.note} placeholder="Màu, thời gian giao, yêu cầu setup..." style={{ height: "96px", padding: "14px 16px", resize: "vertical" }} /></label>
-{(vm.hasErr) && (<>
-<p role="alert" style={{ gridColumn: "1 / -1", margin: "0", padding: "12px 16px", borderRadius: "12px", background: "#fdecea", color: "#b42318", fontSize: "14px" }}>{vm.err}</p>
-</>)}
-<input ref={vm.hp} type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }} />
-<button type="submit" disabled={vm.sending} aria-busy={vm.sending} className="jg-btn" style={{ gridColumn: "1 / -1", height: "50px", border: "0", borderRadius: "999px", background: "#b0471a", color: "#fff", font: "inherit", fontSize: "16px", fontWeight: "700", cursor: "pointer" }}>{vm.submitLabel}</button>
-</form>
 </>)}
 </div>
 </div>

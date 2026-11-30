@@ -59,7 +59,7 @@ function doPost(e) {
     var o = body.order || {};
     var name = clean_(o.name, 120);
     var phone = clean_(o.phone, 20).replace(/\s/g, '');
-    if (!name || !/^0\d{9}$/.test(phone) || !clean_(o.guitar, 200) || !clean_(o.ship, 60)) {
+    if (!name || !/^0\d{9}$/.test(phone) || !clean_(o.guitar, 2000) || !clean_(o.ship, 60)) {
       return json_({ ok: false, error: 'invalid' });
     }
 
@@ -67,12 +67,24 @@ function doPost(e) {
       time: new Date(),
       name: name,
       phone: phone,
-      guitar: clean_(o.guitar, 200),
-      productId: clean_(o.productId, 120),
+      guitar: clean_(o.guitar, 2000),
+      productId: clean_(o.productId, 1000),
       qty: clean_(o.qty, 10) || '1',
       ship: clean_(o.ship, 60),
       addr: clean_(o.addr, 300),
       note: clean_(o.note, 1000),
+      // Giỏ hàng: danh sách đàn (tên, giá, số lượng) do website gửi kèm, dùng để trình bày email.
+      items: (Array.isArray(o.items) ? o.items : []).slice(0, 30).map(function (it) {
+        return {
+          id: clean_(it && it.id, 120),
+          title: clean_(it && it.title, 200),
+          type: clean_(it && it.type, 40),
+          priceText: clean_(it && it.priceText, 40),
+          lineText: clean_(it && it.lineText, 40),
+          qty: clean_(it && it.qty, 4) || '1',
+        };
+      }).filter(function (it) { return it.title; }),
+      totalText: clean_(o.totalText, 40),
     };
 
     var lock = LockService.getScriptLock();
@@ -358,14 +370,18 @@ function getSiteUrl_() {
 }
 
 function sendOrderEmail_(to, order, sheetUrl) {
-  // "Classic · Matsuoka C-40 4/4 – 4.300.000đ" → loại, tên đàn, giá
+  // Một cây: "Classic · Matsuoka C-40 4/4 – 4.300.000đ" → loại, tên đàn, giá.
+  // Nhiều cây (giỏ hàng): order.items có từng dòng; tiêu đề email ghi cây đầu + "và N cây khác".
+  var items = order.items || [];
+  var multi = items.length > 1;
   var m = order.guitar.match(/^(.+?) · (.+) – ([\d.]+đ)$/);
-  var type = m ? m[1] : '';
-  var title = m ? m[2] : order.guitar;
-  var price = m ? m[3] : '';
+  var type = multi ? '' : items.length ? items[0].type : m ? m[1] : '';
+  var title = multi ? items[0].title + ' và ' + (items.length - 1) + ' cây khác' : items.length ? items[0].title : m ? m[2] : order.guitar;
+  var price = multi ? order.totalText : items.length ? items[0].priceText : m ? m[3] : '';
   var phoneText = order.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
   var when = Utilities.formatDate(order.time, 'Asia/Ho_Chi_Minh', 'HH:mm · dd/MM/yyyy');
-  var productUrl = order.productId ? getSiteUrl_() + '/san-pham/' + encodeURIComponent(order.productId) : '';
+  var firstId = items.length ? items[0].id : order.productId.split(',')[0].trim();
+  var productUrl = !multi && firstId ? getSiteUrl_() + '/san-pham/' + encodeURIComponent(firstId) : '';
   var shop = /showroom|tại shop/i.test(order.ship);
 
   var subject = 'Đơn mới #' + order.no + ' · ' + title + ' · ' + order.name;
@@ -389,13 +405,28 @@ function sendOrderEmail_(to, order, sheetUrl) {
       '<div style="color:#f4eee3;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700">J.guitar · Đơn đặt hàng mới</div>' +
       '<div style="color:#c2b2a1;font-size:13px;margin-top:4px">Đơn #' + order.no + ' · ' + when + '</div>' +
     '</td></tr>' +
-    // guitar
-    '<tr><td style="padding:22px 24px 6px">' +
-      (type ? '<div style="display:inline-block;padding:4px 10px;border-radius:999px;background:#fbe9dd;color:' + C.brand + ';font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">' + esc_(type) + '</div>' : '') +
-      '<div style="margin-top:10px;color:' + C.ink + ';font-size:22px;font-weight:800;line-height:1.25">' + esc_(title) + '</div>' +
-      '<div style="margin-top:4px;color:' + C.brand + ';font-size:20px;font-weight:800">' + esc_(price) +
-        (order.qty !== '1' ? ' <span style="color:' + C.muted + ';font-size:14px;font-weight:600">× ' + esc_(order.qty) + '</span>' : '') + '</div>' +
-    '</td></tr>' +
+    // guitar(s)
+    (multi
+      ? '<tr><td style="padding:22px 24px 6px">' +
+          '<div style="color:' + C.muted + ';font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">' + items.length + ' mẫu đàn · ' + esc_(order.qty) + ' sản phẩm</div>' +
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px">' +
+          items.map(function (it) {
+            var url = getSiteUrl_() + '/san-pham/' + encodeURIComponent(it.id);
+            return '<tr><td style="padding:10px 0;border-bottom:1px solid ' + C.line + ';font-size:15px;color:' + C.ink + '">' +
+              '<a href="' + esc_(url) + '" style="color:' + C.ink + ';font-weight:700;text-decoration:none">' + esc_(it.title) + '</a>' +
+              '<div style="color:' + C.muted + ';font-size:13px;margin-top:2px">' + esc_(it.type) + ' · ' + esc_(it.priceText) + ' × ' + esc_(it.qty) + '</div></td>' +
+              '<td style="padding:10px 0;border-bottom:1px solid ' + C.line + ';text-align:right;white-space:nowrap;font-weight:800;color:' + C.brand + ';font-size:15px">' + esc_(it.lineText) + '</td></tr>';
+          }).join('') +
+          '<tr><td style="padding:12px 0 0;font-size:14px;color:' + C.muted + '">Tổng cộng</td>' +
+          '<td style="padding:12px 0 0;text-align:right;font-size:20px;font-weight:800;color:' + C.brand + '">' + esc_(order.totalText) + '</td></tr>' +
+          '</table></td></tr>'
+      : '<tr><td style="padding:22px 24px 6px">' +
+          (type ? '<div style="display:inline-block;padding:4px 10px;border-radius:999px;background:#fbe9dd;color:' + C.brand + ';font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">' + esc_(type) + '</div>' : '') +
+          '<div style="margin-top:10px;color:' + C.ink + ';font-size:22px;font-weight:800;line-height:1.25">' + esc_(title) + '</div>' +
+          '<div style="margin-top:4px;color:' + C.brand + ';font-size:20px;font-weight:800">' + esc_(price) +
+            (order.qty !== '1' ? ' <span style="color:' + C.muted + ';font-size:14px;font-weight:600">× ' + esc_(order.qty) + '</span>' : '') + '</div>' +
+          (order.qty !== '1' && order.totalText ? '<div style="margin-top:2px;color:' + C.muted + ';font-size:14px">Tổng: <b style="color:' + C.ink + '">' + esc_(order.totalText) + '</b></div>' : '') +
+        '</td></tr>') +
     // details
     '<tr><td style="padding:10px 24px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
       row('Khách hàng', '<b>' + esc_(order.name) + '</b>') +
@@ -419,8 +450,11 @@ function sendOrderEmail_(to, order, sheetUrl) {
 
   var text =
     'J.GUITAR – ĐƠN MỚI #' + order.no + ' (' + when + ')\n\n' +
-    'Đàn:        ' + title + (price ? ' – ' + price : '') + '\n' +
-    'Số lượng:   ' + order.qty + '\n\n' +
+    (multi
+      ? 'Đàn:\n' + items.map(function (it) { return '  - ' + it.title + ' × ' + it.qty + ' – ' + it.lineText; }).join('\n') + '\n' +
+        'Tổng:       ' + order.totalText + '\n\n'
+      : 'Đàn:        ' + title + (price ? ' – ' + price : '') + '\n' +
+        'Số lượng:   ' + order.qty + '\n' + (order.totalText ? 'Tổng:       ' + order.totalText + '\n' : '') + '\n') +
     'Khách:      ' + order.name + '\n' +
     'Điện thoại: ' + phoneText + '\n' +
     'Nhận hàng:  ' + order.ship + '\n' +

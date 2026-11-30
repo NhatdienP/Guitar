@@ -1,14 +1,14 @@
 'use client';
 
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import ChiTietView from '@/views/web/ChiTietView';
 import MChiTietView from '@/views/mob/MChiTietView';
+import { QtyStepper } from '@/components/CartBits';
+import { cart, MAX_QTY } from '@/lib/cart';
 import type { Product } from '@/lib/data';
 
-type Form = { name: string; phone: string; guitar: string; qty: string; ship: string; addr: string; note: string };
-type Field = keyof Form;
-
-const label = (x: Product) => `${x.type} · ${x.title} – ${x.priceText}`;
 const TRUST = [
   { t: 'Giao toàn quốc', d: 'Kiểm tra trước khi nhận' },
   { t: 'Trả tiền khi nhận', d: 'COD hoặc tại shop' },
@@ -16,19 +16,11 @@ const TRUST = [
   { t: 'Bảo hành 12 tháng', d: '1 đổi 1 trong 7 ngày' },
 ];
 
-/** Product page + order form ("Đặt hàng", COD — no online payment). */
-function useDetail(p: Product, products: Product[]) {
-  const blank: Form = { name: '', phone: '', guitar: label(p), qty: '1', ship: '', addr: '', note: '' };
-  const [f, setF] = useState<Form>(blank);
-  const [err, setErr] = useState('');
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const hp = useRef<HTMLInputElement>(null); // honeypot: bots fill it, people never see it
-
-  const set = (k: Field) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setF((prev) => ({ ...prev, [k]: e.target.value }));
-    setErr('');
-  };
+/** Product page: quantity, "Thêm vào giỏ" and "Mua ngay" (checkout happens on /gio-hang). */
+function useDetail(p: Product, products: Product[], onAdded: (n: number) => void) {
+  const router = useRouter();
+  const [qty, setQty] = useState(1);
+  const clampQty = (n: number) => setQty(Math.max(1, Math.min(MAX_QTY, n)));
 
   return {
     yes: true,
@@ -40,76 +32,30 @@ function useDetail(p: Product, products: Product[]) {
     yt: p.video,
     hasVideo: !!p.video,
     trust: TRUST,
-    options: products
-      .slice()
-      .sort((a, b) => a.price - b.price)
-      .map((x) => ({ v: label(x), l: label(x) })),
-    f,
-    on: {
-      name: set('name'),
-      phone: set('phone'),
-      guitar: set('guitar'),
-      qty: set('qty'),
-      ship: set('ship'),
-      addr: set('addr'),
-      note: set('note'),
+    qtyEl: <QtyStepper value={qty} onChange={clampQty} />,
+    addToCart: () => {
+      cart.add(p.id, qty);
+      onAdded(qty);
     },
-    hasErr: !!err,
-    err,
-    sent,
-    notSent: !sent,
-    nameOk: f.name || 'bạn',
-    sending,
-    submitLabel: sending ? 'Đang gửi đơn…' : 'Gửi đơn đặt hàng',
-    submit: async (e: FormEvent) => {
-      e.preventDefault();
-      if (sending) return;
-      const phoneOk = /^0\d{9}$/.test(f.phone.replace(/\s/g, ''));
-      if (!f.name.trim() || !phoneOk || !f.guitar || !f.ship) {
-        setErr(
-          !f.name.trim()
-            ? 'Vui lòng nhập họ và tên.'
-            : !phoneOk
-              ? 'Số điện thoại cần đủ 10 số, bắt đầu bằng 0.'
-              : !f.guitar
-                ? 'Vui lòng chọn cây đàn muốn đặt.'
-                : 'Vui lòng chọn hình thức nhận.',
-        );
-        return;
-      }
-      setSending(true);
-      setErr('');
-      try {
-        const picked = products.find((x) => label(x) === f.guitar);
-        const res = await fetch('/api/dat-hang', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...f, productId: picked?.id || '', website: hp.current?.value || '' }),
-        });
-        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Gửi đơn chưa được.');
-        setSent(true);
-      } catch (error) {
-        setErr(
-          (error instanceof Error && error.message !== 'Failed to fetch' ? error.message : 'Mất kết nối.') +
-            ' Vui lòng thử lại hoặc gọi 0834 777 123 / nhắn Zalo để đặt nhanh.',
-        );
-      } finally {
-        setSending(false);
-      }
+    buyNow: () => {
+      cart.add(p.id, qty);
+      router.push('/gio-hang');
     },
-    again: () => {
-      setSent(false);
-      setF(blank);
-    },
-    hp,
     related: products.filter((x) => x.type === p.type && x.id !== p.id).slice(0, 4),
   };
 }
 
 export default function DetailScreen({ product, products }: { product: Product; products: Product[] }) {
-  const web = useDetail(product, products);
-  const mob = useDetail(product, products);
+  const [added, setAdded] = useState<{ n: number; key: number } | null>(null);
+  const onAdded = (n: number) => setAdded({ n, key: Date.now() });
+  useEffect(() => {
+    if (!added) return;
+    const t = window.setTimeout(() => setAdded(null), 4000);
+    return () => window.clearTimeout(t);
+  }, [added]);
+
+  const web = useDetail(product, products, onAdded);
+  const mob = useDetail(product, products, onAdded);
   return (
     <>
       <div className="v-web">
@@ -118,6 +64,15 @@ export default function DetailScreen({ product, products }: { product: Product; 
       <div className="v-mob">
         <MChiTietView vm={mob} />
       </div>
+      {added && (
+        <div key={added.key} className="jg-zl-toast jg-cart-toast" role="status">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          Đã thêm {added.n > 1 ? `${added.n} cây ` : ''}vào giỏ hàng.
+          <Link href="/gio-hang">Xem giỏ hàng →</Link>
+        </div>
+      )}
     </>
   );
 }

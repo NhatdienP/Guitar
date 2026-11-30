@@ -84,6 +84,7 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 
 ### Tab DonHang — đơn từ website
 Mỗi đơn là 1 dòng: thời gian, họ tên, SĐT, cây đàn, mã đàn, số lượng, hình thức nhận, địa chỉ, ghi chú, **Trạng thái** (`Mới`).
+Khách đặt nhiều cây trong **giỏ hàng** thì vẫn là 1 dòng: cột *Cây đàn* ghi mỗi cây một dòng (`Tên × số lượng – thành tiền`) và dòng cuối `Tổng: …`; cột *Mã đàn* ghi các mã cách nhau bằng dấu phẩy; cột *Số lượng* là tổng số cây.
 Cột Trạng thái để bạn tự cập nhật (Đã gọi, Đã giao, Huỷ…). Có thể thêm cột riêng ở bên phải, nhưng **đừng chèn cột vào giữa**.
 
 ## Khi sửa code Apps Script

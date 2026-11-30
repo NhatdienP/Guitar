@@ -353,9 +353,402 @@ button[disabled][aria-busy="true"] {
 }
 .v-web .jg-hdr.searching .jg-hl,
 .v-web .jg-hdr.searching .jg-zl {
-  margin-left: -24px; /* 40px row gap -> even 16px: box | phone | Zalo */
+  margin-left: -16px; /* 32px row gap -> even 16px: box | cart | phone | Zalo */
 }
 .v-web .jg-hdr.searching .jg-zl {
   padding: 0 !important;
   justify-content: center;
+}
+
+/* Cart (src/lib/cart.ts, src/components/CartBits.tsx, src/screens/CartScreen.tsx) */
+.jg-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e2d8c7;
+  border-radius: 999px;
+  background: #fff;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+.jg-qty button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #1c1714;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.jg-qty button:hover:not(:disabled) {
+  background: #f1e9dc;
+}
+.jg-qty button:disabled {
+  color: #c9bdad;
+  cursor: default;
+}
+.jg-qty span {
+  min-width: 28px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.jg-qty-sm button {
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+}
+.jg-qty-sm span {
+  min-width: 22px;
+  font-size: 15px;
+}
+.jg-cartbtn {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #fbe9dd;
+  color: #b0471a !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.jg-cartbtn:hover {
+  background: #f6dccb;
+}
+.jg-cartbadge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: #b0471a;
+  border: 2px solid #fbf8f2;
+  color: #fff;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.jg-cartnav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 0 7px;
+  color: #6b6157 !important;
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.jg-cartnav.on {
+  color: #b0471a !important;
+  font-weight: 700;
+}
+.jg-cartnav-bar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 0 0 3px 3px;
+  background: #b0471a;
+}
+.jg-cartnav .jg-cartbadge {
+  top: -5px;
+  right: -10px;
+}
+.v-web .jg-hdr.searching .jg-cartbtn {
+  margin-left: -16px;
+}
+/* Narrower desktops: hotline shows as a round icon only, so the header never wraps. */
+@media (max-width: 1319px) {
+  .v-web .jg-hl-t {
+    display: none !important;
+  }
+  .v-web .jg-hl-i {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+.jg-cart-toast a {
+  margin-left: 4px;
+  color: #f6b48c !important;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.jg-cart {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 88px;
+}
+.jg-cart-m {
+  padding: 8px 16px 48px;
+}
+.jg-cart-h1 {
+  margin: 0 0 28px;
+  font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.jg-cart-h1 span {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #74695d;
+}
+.jg-cart-m .jg-cart-h1 {
+  margin-bottom: 16px;
+  font-size: 27px;
+}
+.jg-cart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.jg-cart-m .jg-cart-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.jg-cart-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #e2d8c7;
+}
+.jg-cart-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e2d8c7;
+}
+.jg-cart-m .jg-cart-row {
+  position: relative;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 0;
+}
+.jg-cart-img {
+  flex: none;
+  display: block;
+  width: 92px;
+  height: 112px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9dfcf;
+}
+.jg-cart-m .jg-cart-img {
+  width: 76px;
+  height: 94px;
+  border-radius: 12px;
+}
+.jg-cart-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.jg-cart-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.jg-cart-title {
+  font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1c1714 !important;
+  text-decoration: none;
+}
+.jg-cart-m .jg-cart-title {
+  font-size: 16px;
+  padding-right: 4px;
+}
+.jg-cart-meta {
+  font-size: 13.5px;
+  color: #74695d;
+}
+.jg-cart-act {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.jg-cart-rm {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: #74695d;
+  font: inherit;
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.jg-cart-rm:hover {
+  color: #b42318;
+}
+.jg-cart-sum {
+  flex: none;
+  font-size: 18px;
+  font-weight: 800;
+  color: #b0471a;
+  font-variant-numeric: tabular-nums;
+}
+.jg-cart-sum-m {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  font-size: 15px;
+}
+.jg-cart-more {
+  display: inline-block;
+  margin-top: 18px;
+  color: #6b6157 !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.jg-cart-form {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: #fbf8f2;
+  border: 1px solid #e2d8c7;
+  border-radius: 24px;
+}
+.jg-cart-m .jg-cart-form {
+  position: static;
+  padding: 18px;
+  border-radius: 20px;
+}
+.jg-cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  color: #4a4038;
+}
+.jg-cart-total strong {
+  font-size: 26px;
+  font-weight: 800;
+  color: #b0471a;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.jg-cart-note {
+  margin: -6px 0 4px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2d8c7;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #74695d;
+}
+.jg-cart-err {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #b42318;
+  font-size: 14px;
+}
+.jg-cart-submit {
+  height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: #b0471a;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(176, 71, 26, 0.28);
+  transition: background 0.2s;
+}
+.jg-cart-submit:hover {
+  background: #9a3d16;
+}
+.jg-cart-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.jg-cart-small {
+  font-size: 12.5px;
+  color: #74695d;
+  text-align: center;
+}
+.jg-cart-empty,
+.jg-cart-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 40px 24px;
+  text-align: center;
+  background: #fbf8f2;
+  border: 1px solid #e2d8c7;
+  border-radius: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6b6157;
+}
+.jg-cart-empty strong,
+.jg-cart-done strong {
+  font-family: 'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  color: #1c1714;
+}
+.jg-cart-tick {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #e5f3e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.jg-cart-cta {
+  margin-top: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: #b0471a;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+.jg-cart-total span {
+  white-space: nowrap;
+}
+.jg-cart-m .jg-cart-total strong {
+  font-size: 22px;
 }

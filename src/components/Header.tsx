@@ -6,7 +6,7 @@ import { img } from '@/lib/data';
 import { useSearchBox } from '@/lib/useSearchBox';
 
 type Props = {
-  active?: 'home' | 'sp' | 'gt' | 'lh';
+  active?: 'home' | 'sp' | 'gt' | 'lh' | 'cart';
   query?: string;
   onQuery?: (q: string) => void;
   go?: unknown;
@@ -22,7 +22,7 @@ export default function Header({ active = 'home', query, onQuery }: Props) {
   const focus = (e: FocusEvent<HTMLInputElement>) => {
     const form = e.currentTarget.form;
     const nav = form?.parentElement?.querySelector('nav');
-    if (form && nav && !search.expanded) setSrMl(Math.max(0, form.getBoundingClientRect().left - nav.getBoundingClientRect().right - 40));
+    if (form && nav && !search.expanded) setSrMl(Math.max(0, form.getBoundingClientRect().left - nav.getBoundingClientRect().right - 32));
     search.focus();
   };
   const vm = {
