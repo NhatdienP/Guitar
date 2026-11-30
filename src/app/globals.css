@@ -337,7 +337,7 @@ button[disabled][aria-busy="true"] {
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 .v-web .jg-hdr.searching .jg-sr {
-  flex: 1 1 auto;
+  flex: 1 1 auto !important;
   width: auto !important;
   margin-left: var(--jg-sr-ml, auto) !important;
 }
