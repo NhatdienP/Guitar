@@ -200,6 +200,10 @@ button[disabled][aria-busy="true"] {
 .jg-zl-phone{font-size:13px;font-weight:600;color:#1c1714}
 .jg-zl-web{font-size:13px;color:#6b6157 !important;text-decoration:underline;text-underline-offset:3px}
 .jg-zl-web:hover{color:#b0471a !important}
+.jg-zl-toast{position:fixed;left:50%;bottom:24px;z-index:1200;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 18px;border-radius:14px;background:#1c1714;color:#fbf8f2;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:14px;line-height:1.45;box-shadow:0 12px 32px rgba(28,23,20,.28);cursor:pointer;animation:jgzltoast .25s ease}
+.jg-zl-toast svg{flex:none;color:#7fd49a}
+@media (max-width:1099px){.jg-zl-toast{bottom:calc(88px + env(safe-area-inset-bottom))}}
+@keyframes jgzltoast{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* Header search suggestions (src/components/SearchSuggest.tsx) */
 .jg-sug {
@@ -307,17 +311,17 @@ button[disabled][aria-busy="true"] {
 .v-web .jg-hdr.searching .jg-zl-t {
   display: none !important;
 }
-.v-web .jg-hdr.searching .jg-hl {
-  padding-left: 20px !important;
-}
 .v-web .jg-hdr.searching .jg-hl-i,
 .v-web .jg-hdr.searching .jg-zl {
   width: 42px !important;
   height: 42px !important;
   border-radius: 999px !important;
 }
+.v-web .jg-hdr.searching .jg-hl,
 .v-web .jg-hdr.searching .jg-zl {
-  margin-left: -30px; /* 40px row gap -> 10px between the two icons */
+  margin-left: -24px; /* 40px row gap -> even 16px: box | phone | Zalo */
+}
+.v-web .jg-hdr.searching .jg-zl {
   padding: 0 !important;
   justify-content: center;
 }

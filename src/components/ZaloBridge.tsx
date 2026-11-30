@@ -13,6 +13,10 @@ import { ZALO_QR } from '@/lib/zaloQr';
  *  2. only if nothing happened (app not installed), show a small dialog with a QR code to
  *     continue on the phone and Zalo Web as a last resort.
  * On phones the original link is kept: it opens the Zalo app directly.
+ *
+ * Zalo links cannot pre-fill a message. So a link with `data-zalo-ask="<product title>"`
+ * (the "Hỏi qua Zalo" button on a product page) first copies a ready-made question with the
+ * product link to the clipboard and shows a toast: the visitor only has to paste it in the chat.
  */
 const isMobile = () =>
   /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
@@ -22,16 +26,54 @@ const appLink = (phone: string) => `zalo://conversation?phone=${phone}`;
 const webLink = (phone: string) => `https://chat.zalo.me/?phone=${phone}`;
 const pretty = (phone: string) => phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
 
+const askText = (title: string) => {
+  const url = window.location.origin + window.location.pathname;
+  return `Chào J.Guitar, mình muốn hỏi về cây đàn ${title}:\n${url}`;
+};
+
+/** Copy inside the click (a user gesture), with a fallback for browsers without the Clipboard API. */
+const copy = (text: string) => {
+  const legacy = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {}
+    ta.remove();
+    return ok;
+  };
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text).then(() => true, legacy);
+  return Promise.resolve(legacy());
+};
+
 export default function ZaloBridge() {
   const [phone, setPhone] = useState<string | null>(null);
   const close = useCallback(() => setPhone(null), []);
+  const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 7000);
+    return () => window.clearTimeout(t);
+  }, [toast]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       const m = a?.href.match(/^https?:\/\/zalo\.me\/(0\d{9})\/?$/);
-      if (!m || isMobile()) return;
+      if (!m) return;
+      const title = a?.dataset.zaloAsk;
+      if (title)
+        copy(askText(title)).then((ok) =>
+          setToast(ok ? 'Đã copy link cây đàn – dán vào khung chat Zalo để gửi cho shop.' : null),
+        );
+      if (isMobile()) return;
       e.preventDefault();
       const ph = m[1];
       // Ask the browser to open the Zalo PC app. If Zalo is installed, the browser shows its own
@@ -66,9 +108,20 @@ export default function ZaloBridge() {
     };
   }, [phone, close]);
 
-  if (!phone) return null;
+  const toastEl = toast && (
+    <div className="jg-zl-toast" role="status" onClick={() => setToast(null)}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+      {toast}
+    </div>
+  );
+
+  if (!phone) return toastEl || null;
 
   return (
+    <>
+    {toastEl}
     <div className="jg-zl-wrap" onClick={close}>
       <div className="jg-zl-card" role="dialog" aria-modal="true" aria-labelledby="jg-zl-title" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="jg-zl-x" aria-label="Đóng" onClick={close}>
@@ -96,5 +149,6 @@ export default function ZaloBridge() {
         </a>
       </div>
     </div>
+    </>
   );
 }
