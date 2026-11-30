@@ -773,3 +773,32 @@ button[disabled][aria-busy="true"] {
   background-size: 14px;
   cursor: pointer;
 }
+
+/* Form fields: light, regular-weight placeholders; an unchosen select looks like a placeholder too. */
+.v-web .jg-in,
+.v-mob .jg-in {
+  font-weight: 500;
+}
+.v-web .jg-in::placeholder,
+.v-mob .jg-in::placeholder {
+  color: #ab9f90;
+  font-weight: 400;
+  opacity: 1;
+}
+.v-web select.jg-in.jg-empty,
+.v-mob select.jg-in.jg-empty {
+  color: #ab9f90;
+  font-weight: 400;
+}
+.v-web select.jg-in option,
+.v-mob select.jg-in option {
+  color: #1c1714;
+}
+.v-web textarea.jg-in {
+  padding: 13px 16px;
+  line-height: 1.5;
+}
+.v-mob textarea.jg-in {
+  padding: 13px 14px;
+  line-height: 1.5;
+}

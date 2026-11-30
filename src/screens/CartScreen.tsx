@@ -139,7 +139,7 @@ function Checkout({ vm }: { vm: VM }) {
       </label>
       <label className="jg-lb">
         Hình thức nhận *
-        <select className="jg-in" value={f.ship} onChange={set('ship')}>
+        <select className={'jg-in' + (f.ship ? '' : ' jg-empty')} value={f.ship} onChange={set('ship')}>
           <option value="">Chọn…</option>
           {SHIP.map((s) => (
             <option key={s}>{s}</option>
@@ -154,7 +154,7 @@ function Checkout({ vm }: { vm: VM }) {
       )}
       <label className="jg-lb">
         Ghi chú
-        <textarea className="jg-in" value={f.note} onChange={set('note')} placeholder="Thời gian giao, yêu cầu setup…" style={{ height: '84px', padding: '12px 14px', resize: 'vertical' }} />
+        <textarea className="jg-in" value={f.note} onChange={set('note')} placeholder="Thời gian giao, yêu cầu setup…" style={{ height: '84px', resize: 'vertical' }} />
       </label>
       {vm.err && (
         <p role="alert" className="jg-cart-err">
