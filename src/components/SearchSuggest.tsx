@@ -12,11 +12,19 @@ type Suggest = {
   allHref: string;
   hover: (i: number) => void;
   pick: () => void;
+  /** Full-screen search on phones: replace the history entry so Back returns to the page. */
+  replace?: boolean;
 };
 
 /** Dropdown under the header search box: up to 5 matching guitars + "see all results". */
-export default function SearchSuggest({ s, variant }: { s?: Suggest; variant: 'web' | 'mob' }) {
+export default function SearchSuggest({ s, variant }: { s?: Suggest; variant: 'web' | 'mob' | 'page' }) {
   if (!s?.show) return null;
+  if (!s.q)
+    return (
+      <div className={`jg-sug jg-sug-${variant}`}>
+        <div className="jg-sug-msg" style={{ color: '#74695d' }}>Gõ tên đàn hoặc thương hiệu để tìm.</div>
+      </div>
+    );
   const none = !s.loading && s.matches.length === 0;
   // Keep focus in the input while clicking, so the list doesn't close before the click lands.
   const keepFocus = (e: React.MouseEvent) => e.preventDefault();
@@ -35,6 +43,7 @@ export default function SearchSuggest({ s, variant }: { s?: Suggest; variant: 'w
         <Link
           key={p.id}
           href={`/san-pham/${p.id}`}
+          replace={s.replace}
           role="option"
           aria-selected={s.active === i}
           className={'jg-sug-item' + (s.active === i ? ' on' : '')}
@@ -54,6 +63,7 @@ export default function SearchSuggest({ s, variant }: { s?: Suggest; variant: 'w
       {!s.loading && (
         <Link
           href={s.allHref}
+          replace={s.replace}
           role="option"
           aria-selected={s.active === s.matches.length}
           className={'jg-sug-all' + (s.active === s.matches.length ? ' on' : '')}

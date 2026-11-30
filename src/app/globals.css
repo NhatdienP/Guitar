@@ -296,6 +296,40 @@ button[disabled][aria-busy="true"] {
   line-height: 1.5;
 }
 
+/* Full-screen search on phones (src/components/MHeader.tsx) */
+.jg-mh.open {
+  background: #fbf8f2;
+}
+.jg-msr {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 12px calc(24px + env(safe-area-inset-bottom));
+  background: #fbf8f2;
+  animation: jgzlfade 0.15s ease;
+}
+.jg-sug-page {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.jg-sug-page .jg-sug-item {
+  padding: 10px 6px;
+}
+.jg-sug-page .jg-sug-item img {
+  width: 52px;
+  height: 64px;
+}
+
 /* Desktop header while showing search suggestions: the search box keeps its
    left edge and grows to the right; hotline and Zalo collapse to matching
    round icons so the dropdown (same width as the box) has room. */

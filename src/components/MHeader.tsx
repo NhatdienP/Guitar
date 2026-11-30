@@ -1,24 +1,89 @@
 'use client';
 
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
+import { useRouter } from 'next/navigation';
 import MHeaderView from '@/views/mob/MHeaderView';
+import SearchSuggest from '@/components/SearchSuggest';
 import { useSearchBox } from '@/lib/useSearchBox';
 
 type Props = { query?: string; onQuery?: (q: string) => void; go?: unknown };
 
 /**
  * Mobile header pill: logo, search, call and Zalo buttons.
- * No suggestion dropdown on phones: Enter / the magnifier opens the results page (/san-pham?q=…);
- * on /san-pham itself typing filters the list directly.
+ *
+ * Search on phones: as soon as the visitor types, the header turns into a full-screen search page
+ * (back arrow + the same input, so the keyboard stays open) with the matching guitars below.
+ * It adds a history entry, so the phone's Back button / gesture closes it. Picking a guitar or
+ * "Xem tất cả" replaces that entry, so Back from the guitar returns to the page the visitor was on.
+ * On /san-pham itself typing filters the list directly, as before.
  */
 export default function MHeader({ query, onQuery }: Props) {
   const search = useSearchBox(query, onQuery);
+  const router = useRouter();
+  const hdrRef = useRef<HTMLElement>(null);
+  const [page, setPage] = useState(false);
+  const [top, setTop] = useState(0);
+
+  const openPage = () => {
+    if (page) return;
+    setTop(hdrRef.current?.getBoundingClientRect().bottom ?? 64);
+    window.history.pushState(window.history.state, '');
+    setPage(true);
+  };
+
+  useEffect(() => {
+    if (!page) return;
+    const onPop = () => setPage(false);
+    window.addEventListener('popstate', onPop);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      document.body.style.overflow = overflow;
+    };
+  }, [page]);
+
+  const go = (href: string) => {
+    setPage(false);
+    router.replace(href);
+  };
+
   const vm = {
     ...search,
-    // Close the phone keyboard, then search (on /san-pham the list is already filtered).
-    submit: (e: React.FormEvent) => {
+    hdrRef,
+    page,
+    back: () => window.history.back(),
+    // Tapping the box again with a query still in it reopens the search page.
+    focus: () => {
+      search.focus();
+      if (!search.live && search.q.trim()) openPage();
+    },
+    typeQ: (e: ChangeEvent<HTMLInputElement>) => {
+      search.typeQ(e);
+      if (!search.live && e.target.value.trim()) openPage();
+    },
+    submit: (e: FormEvent) => {
+      e.preventDefault();
       (document.activeElement as HTMLElement | null)?.blur();
-      search.submit(e);
+      if (search.live) return;
+      if (page) go(search.searchHref);
+      else router.push(search.searchHref);
     },
   };
-  return <MHeaderView vm={vm} />;
+
+  const suggest = { ...search.suggest, show: true, replace: true, pick: () => setPage(false) };
+
+  return (
+    <>
+      <MHeaderView vm={vm} />
+      {page &&
+        createPortal(
+          <div className="jg-msr" style={{ top }}>
+            <SearchSuggest s={suggest} variant="page" />
+          </div>,
+          document.body,
+        )}
+    </>
+  );
 }
