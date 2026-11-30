@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import ChiTietView from '@/views/web/ChiTietView';
 import MChiTietView from '@/views/mob/MChiTietView';
 import { QtyStepper } from '@/components/CartBits';
 import { cart, MAX_QTY } from '@/lib/cart';
+import { flyToCart } from '@/lib/flyToCart';
 import type { Product } from '@/lib/data';
 
 const TRUST = [
@@ -31,9 +32,13 @@ function useDetail(p: Product, products: Product[], onAdded: (n: number) => void
     hasVideo: !!p.video,
     trust: TRUST,
     qtyEl: <QtyStepper value={qty} onChange={clampQty} />,
-    addToCart: () => {
-      cart.add(p.id, qty);
-      onAdded(qty);
+    // The guitar photo flies from the button into the cart icon; the count goes up when it lands.
+    addToCart: (e: MouseEvent<HTMLElement>) => {
+      const n = qty;
+      flyToCart(e.currentTarget, p.img).then(() => {
+        cart.add(p.id, n);
+        onAdded(n);
+      });
     },
     related: products.filter((x) => x.type === p.type && x.id !== p.id).slice(0, 4),
   };
