@@ -165,7 +165,7 @@ function Checkout({ vm }: { vm: VM }) {
       <button type="submit" className="jg-cart-submit" disabled={vm.sending} aria-busy={vm.sending}>
         {vm.sending ? 'Đang gửi đơn…' : `Đặt hàng · ${fmt(vm.total)}`}
       </button>
-      <span className="jg-cart-small">Shop gọi xác nhận trong 15 phút · Trả tiền khi nhận hàng</span>
+      <span className="jg-cart-small">Shop gọi xác nhận · Trả tiền khi nhận hàng</span>
     </form>
   );
 }
@@ -196,7 +196,7 @@ function Thanks({ d, again }: { d: Done; again: () => void }) {
       </span>
       <strong>Cảm ơn {d.name}! Shop đã nhận đơn.</strong>
       <span>
-        Shop sẽ gọi số {d.phone} trong 15 phút để xác nhận{' '}
+        Shop sẽ gọi số {d.phone} để xác nhận{' '}
         {d.rows.map((r) => `${r.p.title}${r.qty > 1 ? ` × ${r.qty}` : ''}`).join(', ')} · tổng {fmt(d.total)}.
       </span>
       <Link href="/san-pham" className="jg-cart-cta" onClick={again}>

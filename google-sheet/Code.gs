@@ -444,7 +444,7 @@ function sendOrderEmail_(to, order, sheetUrl) {
       (productUrl ? button(productUrl, 'Xem đàn trên web', '#ffffff', C.ink, C.line) : '') +
     '</td></tr>' +
     '<tr><td style="padding:14px 24px 20px;border-top:1px solid ' + C.line + ';color:' + C.muted + ';font-size:12px;line-height:1.5">' +
-      'Gọi xác nhận cho khách trong 15 phút như cam kết trên web. Cập nhật cột <b>Trạng thái</b> trong bảng đơn hàng sau khi xử lý.' +
+      'Gọi xác nhận cho khách sớm. Cập nhật cột <b>Trạng thái</b> trong bảng đơn hàng sau khi xử lý.' +
     '</td></tr>' +
     '</table></div>';
 

@@ -150,7 +150,7 @@ export default function MainView({ vm }: { vm: any }) {
 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "20px" }}>
 <span style={{ padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>HỎI ĐÁP</span>
 <h2 style={{ margin: "0", fontSize: "33px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Câu hỏi thường gặp.</h2>
-<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#6b6157" }}>Không thấy câu trả lời bạn cần? Nhắn Zalo, chúng tôi phản hồi trong vài phút.</p>
+<p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#6b6157" }}>Không thấy câu trả lời bạn cần? Nhắn Zalo để shop tư vấn thêm cho bạn.</p>
 <div style={{ display: "flex", gap: "12px", marginTop: "12px" }}>
 <a className="jg-btn" href="https://zalo.me/0834777123" target="_blank" rel="noopener" style={{ padding: "14px 24px", borderRadius: "999px", background: "#b0471a", color: "#fff", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Chat Zalo</a>
 <Link className="jg-btn" href="/lien-he" style={{ padding: "13px 23px", borderRadius: "999px", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Liên hệ</Link>
