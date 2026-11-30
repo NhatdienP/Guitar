@@ -89,13 +89,13 @@ function parsePercent(v: unknown) {
 }
 
 /**
- * Sale price: "khuyen_mai" (%) wins and is computed here (rounded to 1.000đ, same as the Sheet
+ * Sale price: "khuyen_mai" (%) wins and is computed here (rounded to 10.000đ, same as the Sheet
  * formula); otherwise a lower number typed straight into "gia_moi" is used.
  */
 export function salePrice(price: number, pctCell: unknown, newCell: unknown) {
   const pct = parsePercent(pctCell);
   if (pct > 0) {
-    const now = Math.round((price * (1 - pct / 100)) / 1000) * 1000;
+    const now = Math.round((price * (1 - pct / 100)) / 10000) * 10000;
     if (now > 0 && now < price) return { price: now, oldPrice: price, discount: Math.round(pct) };
   }
   const typed = str(newCell) ? parsePrice(newCell) : NaN;

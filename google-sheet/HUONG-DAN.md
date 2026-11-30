@@ -84,11 +84,11 @@ Thêm 2 cột ngay bên phải cột **Giá** (thứ tự cột không quan tr�
 3. Ô `gia_moi` của dòng 2 dán công thức dưới đây, **đổi `E` thành chữ cột Giá và `F` thành chữ cột khuyen_mai** của Sheet bạn, rồi kéo ô đó xuống hết các dòng:
 
    ```
-   =IF(N(F2)<=0;"";ROUND(VALUE(REGEXREPLACE(TO_TEXT(E2);"[^0-9]";""))*(1-IF(F2<1;F2;F2/100));-3))
+   =IF(N(F2)<=0;"";ROUND(VALUE(REGEXREPLACE(TO_TEXT(E2);"[^0-9]";""))*(1-IF(F2<1;F2;F2/100));-4))
    ```
    Nếu Sheet báo lỗi công thức, thay các dấu `;` bằng dấu `,` (tuỳ cài đặt ngôn ngữ của Sheet).
 
-Cách dùng: gõ số % vào `khuyen_mai` (ví dụ `11`), cột `gia_moi` tự hiện giá sau giảm (làm tròn đến 1.000đ). Khoảng 1 phút sau web tự cập nhật:
+Cách dùng: gõ số % vào `khuyen_mai` (ví dụ `15` hoặc `15%`, ô sẽ hiện `15%`), cột `gia_moi` tự hiện giá sau giảm (làm tròn đến 10.000đ). Khoảng 1 phút sau web tự cập nhật:
 - Thẻ đàn: nhãn đỏ **-11%** ở góc ảnh, giá mới màu cam và giá cũ gạch ngang.
 - Trang chi tiết: giá mới, giá cũ gạch ngang và ô **-11%**.
 - Giỏ hàng, đơn hàng và email báo đơn dùng **giá mới**.
