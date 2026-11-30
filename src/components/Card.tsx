@@ -52,7 +52,7 @@ export default function Card({ item, compact = false }: Props) {
             <s className="jg-price-old" style={{ fontSize: c ? 12 : 13 }}>{item.oldPriceText}</s>
           </div>
         ) : (
-          <div style={{ fontSize: c ? 14 : 15, fontWeight: 800, marginTop: 2, fontVariantNumeric: 'tabular-nums' }}>{item.priceText}</div>
+          <div style={{ fontSize: c ? 14 : 15, fontWeight: 800, marginTop: 2, color: '#b0471a', fontVariantNumeric: 'tabular-nums' }}>{item.priceText}</div>
         )}
       </div>
     </Link>
