@@ -16,7 +16,7 @@ type Form = { name: string; phone: string; ship: string; addr: string; note: str
 type Row = { p: Product; qty: number };
 type Done = { name: string; phone: string; rows: Row[]; total: number };
 
-const SHIP = ['Giao tận nơi – COD', 'Nhận tại shop', 'Chuyển khoản trước'];
+const SHIP = ['Giao tận nơi', 'Nhận tại shop'];
 const BLANK: Form = { name: '', phone: '', ship: '', addr: '', note: '' };
 const noop = () => () => {};
 
