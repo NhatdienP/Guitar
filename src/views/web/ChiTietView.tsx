@@ -32,13 +32,13 @@ export default function ChiTietView({ vm }: { vm: any }) {
 </Fragment>))}
 </div>
 </>)}
-<div style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "4px" }}>
-<span style={{ fontSize: "14px", fontWeight: "600", color: "#6b6157" }}>Số lượng</span>
-{vm.qtyEl}
-</div>
 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
 <button type="button" className="jg-btn" onClick={vm.addToCart} style={{ padding: "14px", border: "0", borderRadius: "999px", background: "#b0471a", color: "#fff", font: "inherit", fontWeight: "600", fontSize: "15px", textAlign: "center", cursor: "pointer", boxShadow: "0 10px 24px rgba(176,71,26,0.3)" }}>Thêm vào giỏ</button>
 <a className="jg-btn" href="https://zalo.me/0834777123" data-zalo-ask={vm.p.title} target="_blank" rel="noopener" style={{ padding: "13px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Hỏi qua Zalo</a>
+</div>
+<div style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "4px" }}>
+<span style={{ fontSize: "14px", fontWeight: "600", color: "#6b6157" }}>Số lượng</span>
+{vm.qtyEl}
 </div>
 {vm.hasVideo && (
 <a className="jg-btn" href={vm.yt} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", width: "100%", boxSizing: "border-box", padding: "9px 18px", borderRadius: "999px", background: "#1c1714", color: "#fff", fontWeight: "600", fontSize: "15px", textDecoration: "none", boxShadow: "0 10px 24px rgba(28,23,20,0.22)" }}>
