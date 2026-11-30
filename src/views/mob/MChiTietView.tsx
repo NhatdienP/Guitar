@@ -20,7 +20,6 @@ export default function MChiTietView({ vm }: { vm: any }) {
 <h1 style={{ margin: "0", fontSize: "27px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em" }}>{vm.p.title}</h1>
 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
 <span style={{ fontSize: "23px", fontWeight: "800", color: "#b0471a", letterSpacing: "-0.03em" }}>{vm.p.priceText}</span>
-<span style={{ padding: "4px 10px", borderRadius: "999px", background: "#e5f3e8", color: "#1e7a3c", fontSize: "12px", fontWeight: "600" }}>● Còn hàng</span>
 </div>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.55", color: "#6b6157" }}>{vm.p.short}</p>
 {(vm.hasPoints) && (<>

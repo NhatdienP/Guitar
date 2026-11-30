@@ -22,7 +22,6 @@ export default function ChiTietView({ vm }: { vm: any }) {
 <h1 style={{ margin: "0", fontSize: "40px", lineHeight: "1.05", fontWeight: "800", letterSpacing: "-0.035em" }}>{vm.p.title}</h1>
 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
 <span style={{ fontSize: "27px", fontWeight: "800", color: "#b0471a", letterSpacing: "-0.03em" }}>{vm.p.priceText}</span>
-<span style={{ padding: "5px 12px", borderRadius: "999px", background: "#e5f3e8", color: "#1e7a3c", fontSize: "13px", fontWeight: "600" }}>● Còn hàng</span>
 </div>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#6b6157" }}>{vm.p.short}</p>
 {(vm.hasPoints) && (<>
