@@ -1,27 +1,12 @@
-/* "Ghé thử đàn" photo card on the Liên hệ page (address and hours are already in the cards next to it). */
-const MAP = 'https://maps.app.goo.gl/7j8eoVuhq3MCX4qh8';
-
-const Arrow = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
-);
-
+/* Photo card on the Liên hệ page: the shop's guitar wall with a short invitation (contact details are in the cards beside it). */
 export default function VisitCard({ mob = false }: { mob?: boolean }) {
   return (
     <div className={'jg-visit' + (mob ? ' jg-visit-m' : '')}>
       <img src="/images/shop-tuong-dan.jpg" alt="Tường đàn trong shop J.guitar" />
       <span className="jg-visit-shade" aria-hidden="true" />
       <div className="jg-visit-body">
-        <strong className="jg-d">
-          Ghé thử đàn,
-          <br />
-          miễn phí và không ép mua.
-        </strong>
-        <a className="jg-btn" href={MAP} target="_blank" rel="noopener">
-          Chỉ đường
-          <Arrow />
-        </a>
+        <strong className="jg-d">Cứ đến, cứ đàn thử.</strong>
+        <p>Đàn treo sẵn trên tường, cứ lấy xuống chơi thoải mái. Ưng cây nào, kỹ thuật viên setup theo tay bạn ngay tại chỗ.</p>
       </div>
     </div>
   );
