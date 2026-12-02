@@ -40,13 +40,6 @@ img {
 .jg-card:hover img {
   transform: scale(1.05);
 }
-.jg-arr {
-  color: #1c1714;
-}
-.jg-card:hover .jg-arr {
-  background: #b0471a !important;
-  color: #fff;
-}
 
 /* Keep in-page anchors clear of the sticky header */
 [id] {
