@@ -3,6 +3,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { CartNavLink } from '@/components/CartBits';
+import VisitCard from '@/components/VisitCard';
 import MFooter from '@/components/MFooter';
 import MHeader from '@/components/MHeader';
 
@@ -35,14 +36,7 @@ export default function MLienHeView({ vm }: { vm: any }) {
 </Fragment>))}
 </section>
 <section style={{ padding: "0 16px 48px" }}>
-<div style={{ position: "relative", height: "300px", borderRadius: "24px", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "22px", boxSizing: "border-box", backgroundColor: "#2a1e18" }}>
-<img src="/images/shop-tuong-dan.jpg" alt="" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
-<span style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(28,23,20,0.1), rgba(28,23,20,0.85))" }}></span>
-<div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "14px", color: "#fff", width: "100%" }}>
-<strong style={{ fontSize: "21px", letterSpacing: "-0.03em", lineHeight: "1.25" }}>Ghé thử đàn, miễn phí và không ép mua.</strong>
-<a href="https://maps.app.goo.gl/7j8eoVuhq3MCX4qh8" target="_blank" rel="noopener" style={{ padding: "14px", borderRadius: "999px", background: "#fff", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Chỉ đường Google Maps</a>
-</div>
-</div>
+<VisitCard mob />
 </section>
 <div style={{ display: "block", flex: "1 0 auto", background: "#2a1e18" }}><MFooter go={vm.go} /></div>
 <nav aria-label="Thanh điều hướng dưới" style={{ position: "sticky", bottom: "0", zIndex: "60", display: "grid", gridTemplateColumns: "repeat(5, minmax(0, 1fr))", padding: "0 8px 8px", background: "rgba(251,248,242,0.97)", backdropFilter: "blur(14px)", borderTop: "1px solid #e2d8c7", boxShadow: "0 -8px 24px rgba(28,23,20,0.06)" }}>

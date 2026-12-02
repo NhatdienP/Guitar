@@ -1,6 +1,7 @@
 /* Auto-generated from the J.guitar prototype (LienHe.dc.html). */
 /* eslint-disable @next/next/no-img-element */
 import { Fragment } from 'react';
+import VisitCard from '@/components/VisitCard';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
@@ -39,16 +40,7 @@ export default function LienHeView({ vm }: { vm: any }) {
 </a>
 </Fragment>))}
 </div>
-<div style={{ position: "relative", minHeight: "360px", borderRadius: "28px", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "36px", boxSizing: "border-box", backgroundColor: "#2a1e18" }}>
-<img src="/images/shop-tuong-dan.jpg" alt="" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
-<span style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(28,23,20,0.1), rgba(28,23,20,0.8))" }}></span>
-<div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "18px", color: "#fff" }}>
-<strong className="jg-d" style={{ fontSize: "25px", letterSpacing: "-0.03em", lineHeight: "1.2" }}>Ghé thử đàn, miễn phí và không ép mua.</strong>
-<div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-<a href="https://maps.app.goo.gl/7j8eoVuhq3MCX4qh8" target="_blank" rel="noopener" style={{ padding: "14px 22px", borderRadius: "999px", background: "#fff", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Chỉ đường Google Maps</a>
-</div>
-</div>
-</div>
+<VisitCard />
 </div>
 </section>
 <div style={{ display: "block", flex: "1 0 auto", background: "#2a1e18" }}><Footer go={vm.go} /></div>
