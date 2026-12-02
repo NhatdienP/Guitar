@@ -84,7 +84,6 @@ export default function MainView({ vm }: { vm: any }) {
 <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "48px" }}>
 <RelatedRow items={vm.fresh || []}
 head={<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
-<span style={{ padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>MỚI VỀ</span>
 <h2 style={{ margin: "0", fontSize: "33px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Đàn mới về</h2>
 </div>}
 action={<Link className="jg-btn" href="/san-pham" style={{ padding: "13px 23px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Xem tất cả</Link>} />

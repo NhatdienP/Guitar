@@ -48,7 +48,6 @@ export default function MHomeView({ vm }: { vm: any }) {
 <section id="m-dan-moi-ve" style={{ padding: "52px 20px", background: "#fbf8f2", display: "flex", flexDirection: "column", gap: "16px" }}>
 <RelatedRow compact={vm.yes} items={vm.fresh || []}
 head={<div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-<span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>MỚI VỀ</span>
 <h2 style={{ margin: "0", fontSize: "24px", lineHeight: "1.12", fontWeight: "700", letterSpacing: "-0.03em" }}>Đàn mới về</h2>
 </div>} />
 <Link href="/san-pham" style={{ padding: "14px", borderRadius: "999px", background: "#fff", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none", marginTop: "8px" }}>Xem tất cả</Link>
