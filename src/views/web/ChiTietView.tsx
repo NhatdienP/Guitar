@@ -85,8 +85,12 @@ export default function ChiTietView({ vm }: { vm: any }) {
 </div>
 </section>
 <section style={{ padding: "0 24px 88px" }}>
-<div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "48px" }}>
-<RelatedRow items={vm.related || []} title="Có thể bạn cũng thích." />
+<div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
+<RelatedRow items={vm.related || []}
+head={<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
+<h2 style={{ margin: "0", fontSize: "33px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Có thể bạn cũng thích.</h2>
+</div>}
+action={<Link className="jg-btn" href="/san-pham" style={{ padding: "13px 23px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Xem tất cả</Link>} />
 </div>
 </section>
 <div style={{ display: "block", flex: "1 0 auto", background: "#2a1e18" }}><Footer go={vm.go} /></div>

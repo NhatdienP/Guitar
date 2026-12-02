@@ -18,33 +18,18 @@ const CATS = [
   { t: 'Phụ kiện', d: 'Capo · Dây đàn · Bao đàn', img: img.catPk, href: '/san-pham?loai=Ph%E1%BB%A5+ki%E1%BB%87n' },
 ];
 
-/** "Đàn mới về" slider (3 pages × 4) + FAQ accordion — shared state shape for both layouts. */
-function useHome(products: Product[], activeDot: string) {
-  const [page, setPage] = useState(0);
+/** "Đàn mới về" row + FAQ accordion — shared state shape for both layouts. */
+function useHome(products: Product[]) {
   const [open, setOpen] = useState(0);
   // Picked in the Sheet's "Mới về" column (1, 2, 3…); if none is picked, the first 12 rows.
   const picked = products.filter((p) => p.featured != null).sort((a, b) => (a.featured as number) - (b.featured as number) || a.rank - b.rank);
   const fresh = picked.length ? picked : products.slice(0, 12);
-  const nPages = Math.max(1, Math.ceil(fresh.length / 4));
-  const idx = [...Array(nPages).keys()];
-  const go = (n: number) => setPage(Math.max(0, Math.min(nPages - 1, n)));
   return {
     yes: true,
     strip: STRIP.concat(STRIP),
     svc: SVC,
     cats: CATS,
-    pages: idx.map((i) => ({ items: fresh.slice(i * 4, i * 4 + 4) })),
-    shift: `translateX(-${page * 100}%)`,
-    prev: () => go(page - 1),
-    next: () => go(page + 1),
-    atStart: page === 0,
-    atEnd: page >= nPages - 1,
-    dots: idx.map((i) => ({
-      go: () => go(i),
-      label: 'Trang ' + (i + 1),
-      w: i === page ? activeDot : '8px',
-      bg: i === page ? '#b0471a' : '#d4c8b4',
-    })),
+    fresh,
     faq: FAQ.map(([q, a], i) => ({
       q,
       a,
@@ -56,8 +41,8 @@ function useHome(products: Product[], activeDot: string) {
 }
 
 export default function HomeScreen({ products }: { products: Product[] }) {
-  const web = useHome(products, '28px');
-  const mob = useHome(products, '24px');
+  const web = useHome(products);
+  const mob = useHome(products);
   return (
     <>
       <div className="v-web">

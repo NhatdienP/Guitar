@@ -3,7 +3,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { CartNavLink } from '@/components/CartBits';
-import Card from '@/components/Card';
+import RelatedRow from '@/components/RelatedRow';
 import MFooter from '@/components/MFooter';
 import MHeader from '@/components/MHeader';
 
@@ -46,33 +46,12 @@ export default function MHomeView({ vm }: { vm: any }) {
 </Fragment>))}
 </section>
 <section id="m-dan-moi-ve" style={{ padding: "52px 20px", background: "#fbf8f2", display: "flex", flexDirection: "column", gap: "16px" }}>
+<RelatedRow compact={vm.yes} items={vm.fresh || []}
+head={<div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
 <span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>MỚI VỀ</span>
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px", margin: "0 0 12px" }}>
 <h2 style={{ margin: "0", fontSize: "24px", lineHeight: "1.12", fontWeight: "700", letterSpacing: "-0.03em" }}>Đàn mới về</h2>
-<Link href="/san-pham" className="jg-more" style={{ flex: "none", color: "#1c1714", fontWeight: "600", fontSize: "14px", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationThickness: "1.5px" }}>Xem tất cả</Link>
-</div>
-<div style={{ position: "relative" }}>
-<div style={{ overflow: "hidden" }}>
-<div style={{ display: "flex", transition: "transform .5s cubic-bezier(.2,.7,.2,1)", transform: `${vm.shift}` }}>
-{(vm.pages || []).map((pg: any, _i3: number) => (<Fragment key={_i3}>
-<div style={{ flex: "0 0 100%", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", columnGap: "12px", rowGap: "24px" }}>
-{(pg.items || []).map((it: any, _i4: number) => (<Fragment key={_i4}>
-<Card item={it} onPick={vm.openP} compact={vm.yes} />
-</Fragment>))}
-</div>
-</Fragment>))}
-</div>
-</div>
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "24px" }}>
-<button className="jg-arrow" type="button" onClick={vm.prev} disabled={vm.atStart} aria-label="Xem đàn trước" style={{ width: "44px", height: "44px", borderRadius: "999px", border: "1px solid #e2d8c7", background: "#fff", color: "#1c1714", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
-<div style={{ display: "flex", gap: "8px" }}>
-{(vm.dots || []).map((d: any, _i5: number) => (<Fragment key={_i5}>
-<button type="button" onClick={d.go} aria-label={d.label} style={{ width: `${d.w}`, height: "8px", borderRadius: "999px", border: "0", padding: "0", background: `${d.bg}`, transition: "all .3s" }}></button>
-</Fragment>))}
-</div>
-<button className="jg-arrow" type="button" onClick={vm.next} disabled={vm.atEnd} aria-label="Xem đàn tiếp theo" style={{ width: "44px", height: "44px", borderRadius: "999px", border: "1px solid #e2d8c7", background: "#fff", color: "#1c1714", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></button>
-</div>
-</div>
+</div>} />
+<Link href="/san-pham" style={{ padding: "14px", borderRadius: "999px", background: "#fff", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none", marginTop: "8px" }}>Xem tất cả</Link>
 </section>
 <section style={{ padding: "52px 20px", background: "#2a1e18", color: "#f4eee3", display: "flex", flexDirection: "column", gap: "16px" }}>
 <span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #5a473b", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.12em", color: "#c2b2a1" }}>VÌ SAO CHỌN J.GUITAR</span>

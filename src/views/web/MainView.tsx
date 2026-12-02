@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { Fragment } from 'react';
 import Link from 'next/link';
-import Card from '@/components/Card';
+import RelatedRow from '@/components/RelatedRow';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
@@ -82,35 +82,12 @@ export default function MainView({ vm }: { vm: any }) {
 </section>
 <section id="dan-moi-ve" style={{ padding: "88px 24px", background: "#fbf8f2" }}>
 <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "48px" }}>
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "24px", flexWrap: "wrap" }}>
-<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
+<RelatedRow items={vm.fresh || []}
+head={<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
 <span style={{ padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>MỚI VỀ</span>
 <h2 style={{ margin: "0", fontSize: "33px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Đàn mới về</h2>
-</div>
-<Link href="/san-pham" className="jg-more" style={{ marginRight: "60px", paddingBottom: "4px", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "underline", textUnderlineOffset: "5px", textDecorationThickness: "1.5px" }}>Xem tất cả</Link>
-</div>
-<div style={{ position: "relative", padding: "0 60px" }}>
-<button className="jg-arrow" type="button" onClick={vm.prev} disabled={vm.atStart} aria-label="Xem đàn trước" style={{ position: "absolute", left: "0", top: "38%", width: "46px", height: "46px", borderRadius: "999px", border: "1px solid #e2d8c7", background: "#fff", color: "#1c1714", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: "2" }}>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
-<button className="jg-arrow" type="button" onClick={vm.next} disabled={vm.atEnd} aria-label="Xem đàn tiếp theo" style={{ position: "absolute", right: "0", top: "38%", width: "46px", height: "46px", borderRadius: "999px", border: "1px solid #e2d8c7", background: "#fff", color: "#1c1714", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: "2" }}>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></button>
-<div style={{ overflow: "hidden" }}>
-<div style={{ display: "flex", transition: "transform .55s cubic-bezier(.2,.7,.2,1)", transform: `${vm.shift}` }}>
-{(vm.pages || []).map((pg: any, _i2: number) => (<Fragment key={_i2}>
-<div className="jg-4" style={{ flex: "0 0 100%", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "24px", boxSizing: "border-box" }}>
-{(pg.items || []).map((it: any, _i3: number) => (<Fragment key={_i3}>
-<Card onPick={vm.openP} item={it} />
-</Fragment>))}
-</div>
-</Fragment>))}
-</div>
-</div>
-<div style={{ display: "flex", justifyContent: "center", gap: "8px", marginTop: "32px" }}>
-{(vm.dots || []).map((d: any, _i4: number) => (<Fragment key={_i4}>
-<button type="button" onClick={d.go} aria-label={d.label} style={{ width: `${d.w}`, height: "8px", borderRadius: "999px", border: "0", padding: "0", cursor: "pointer", background: `${d.bg}`, transition: "all .3s" }}></button>
-</Fragment>))}
-</div>
-</div>
+</div>}
+action={<Link className="jg-btn" href="/san-pham" style={{ padding: "13px 23px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Xem tất cả</Link>} />
 </div>
 </section>
 <section style={{ padding: "88px 24px", background: "#2a1e18", color: "#f4eee3" }}>
