@@ -7,9 +7,9 @@ export default function VisitCard({ mob = false }: { mob?: boolean }) {
       <div className="jg-visit-body">
         <span className="jg-visit-bar" aria-hidden="true" />
         <p className="jg-d">
-          <span className="jg-visit-l1">Ghé cửa hàng, trải nghiệm</span>
+          Ghé cửa hàng, trải nghiệm
           <br />
-          và tìm cây đàn mang <em>chất âm của riêng bạn.</em>
+          và tìm cây đàn mang chất âm của riêng bạn.
         </p>
       </div>
     </div>
