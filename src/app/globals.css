@@ -899,25 +899,15 @@ button[disabled][aria-busy="true"] {
 }
 .jg-visit > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
 .jg-visit:hover > img { transform: scale(1.03); }
-.jg-visit-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,23,20,0) 30%, rgba(28,23,20,.2) 45%, rgba(28,23,20,.82) 72%, rgba(28,23,20,.92) 100%); }
-.jg-visit-body { position: relative; display: flex; flex-direction: column; gap: 16px; }
-.jg-visit-body strong { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; }
-.jg-visit-body ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: rgba(255,255,255,.88); }
-.jg-visit-body li { display: inline-flex; align-items: center; gap: 7px; }
-.jg-visit-body li svg { color: #f5a77a; }
-.jg-visit-foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; padding-top: 18px;
-  border-top: 1px solid rgba(255,255,255,.18);
-}
-.jg-visit-foot a {
-  flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 999px;
+.jg-visit-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,23,20,0) 40%, rgba(28,23,20,.25) 55%, rgba(28,23,20,.85) 100%); }
+.jg-visit-body { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.jg-visit-body strong { font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; }
+.jg-visit-body a {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px;
   background: #b0471a; color: #fff !important; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: 0 10px 24px rgba(176,71,26,.35);
 }
-.jg-visit-foot a:hover { background: #c4521f; }
-.jg-visit-m { min-height: 0; height: 420px; border-radius: 24px; padding: 20px; }
-.jg-visit-m .jg-visit-body { gap: 12px; }
-.jg-visit-m .jg-visit-body strong { font-size: 22px; }
-.jg-visit-m .jg-visit-body ul { font-size: 13px; flex-direction: column; }
-.jg-visit-m .jg-visit-foot { flex-direction: column; align-items: stretch; gap: 14px; padding-top: 14px; }
-.jg-visit-m .jg-visit-foot a { justify-content: center; padding: 14px; }
-.jg-visit-foot ul { flex-direction: column; gap: 6px; }
+.jg-visit-body a:hover { background: #c4521f; }
+.jg-visit-m { min-height: 0; height: 380px; border-radius: 24px; padding: 20px; }
+.jg-visit-m .jg-visit-body { flex-direction: column; align-items: stretch; gap: 18px; }
+.jg-visit-m .jg-visit-body strong { font-size: 23px; }
+.jg-visit-m .jg-visit-body a { justify-content: center; padding: 15px; }
