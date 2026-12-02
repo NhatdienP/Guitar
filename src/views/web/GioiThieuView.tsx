@@ -17,7 +17,7 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "20px", color: "#fff", minWidth: "0" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", opacity: "0.85" }}>VỀ CHÚNG TÔI</span>
 <h1 className="jg-h1" style={{ margin: "0", fontSize: "clamp(32px, 3.6vw, 46px)", whiteSpace: "nowrap", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em" }}>Một cửa hàng nhỏ, một tình yêu lớn với tiếng đàn.</h1>
-<p style={{ margin: "0", maxWidth: "640px", fontSize: "16px", lineHeight: "1.65", opacity: "0.88" }}>J.guitar là một shop đàn nhỏ ở Sài Gòn, nơi bạn có thể ghé chơi, thử đàn và tìm cây đàn hợp với mình.</p>
+<p style={{ margin: "0", maxWidth: "900px", fontSize: "16px", textWrap: "pretty", lineHeight: "1.65", opacity: "0.88" }}>J.guitar là một shop đàn nhỏ ở Sài Gòn, chuyên guitar nội địa Nhật. Ở đây bạn có thể ghé chơi, thử từng cây thật thoải mái và tìm cây đàn hợp với mình, không vội vàng, không ép mua.</p>
 </div>
 </div>
 </section>
