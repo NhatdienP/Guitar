@@ -914,31 +914,23 @@ button[disabled][aria-busy="true"] {
 
 /* Liên hệ info cards (components/ContactCard.tsx) */
 .jg-cc {
-  position: relative; display: flex; flex-direction: column; gap: 18px; padding: 24px 26px; border-radius: 24px;
+  display: flex; flex-direction: column; gap: 18px; padding: 26px 28px; border-radius: 24px;
   background: #fbf8f2; border: 1px solid #e2d8c7; color: #1c1714 !important; text-decoration: none; min-width: 0;
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
-.jg-cc-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.jg-cc-ic { width: 44px; height: 44px; border-radius: 14px; background: #fbe9dd; color: #b0471a; display: flex; align-items: center; justify-content: center; }
-.jg-cc-go {
-  width: 36px; height: 36px; border-radius: 999px; border: 1px solid #e2d8c7; background: #fff; color: #1c1714;
-  display: flex; align-items: center; justify-content: center; transition: background .25s, color .25s, border-color .25s, transform .25s;
-}
-.jg-cc-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.jg-cc-k { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .08em; color: #74695d; }
+.jg-cc-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.jg-cc-ic { width: 44px; height: 44px; border-radius: 14px; background: #fbe9dd; color: #b0471a; display: flex; align-items: center; justify-content: center; margin-bottom: -4px; }
 .jg-cc strong { font-size: 22px; letter-spacing: -0.03em; line-height: 1.2; }
 .jg-cc strong.jg-cc-one { font-size: clamp(16px, calc(2.05vw - 7px), 20.5px); white-space: nowrap; }
 .jg-cc-sub { font-size: 14px; color: #6b6157; line-height: 1.4; }
-.jg-cc-cta { margin-top: auto; font-size: 14px; font-weight: 700; color: #b0471a; }
-.jg-cc-info { background: transparent; border-style: dashed; }
-.jg-cc-info .jg-cc-ic { background: #efe7da; color: #6b6157; }
+.jg-cc-btn {
+  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+  background: #1c1714; color: #fff; font-size: 14px; font-weight: 600; transition: background .25s;
+}
 .jg-cc-link:hover { transform: translateY(-4px); border-color: #b0471a; box-shadow: 0 14px 30px rgba(28,23,20,.08); }
-.jg-cc-link:hover .jg-cc-go { background: #b0471a; border-color: #b0471a; color: #fff; transform: rotate(45deg); }
-.jg-cc-link:active { transform: translateY(-1px); }
-.jg-cc-m { gap: 14px; padding: 16px; border-radius: 20px; }
+.jg-cc-link:hover .jg-cc-btn { background: #b0471a; }
+.jg-cc-m { gap: 16px; padding: 16px; border-radius: 20px; }
 .jg-cc-m .jg-cc-ic { width: 38px; height: 38px; border-radius: 12px; }
-.jg-cc-m .jg-cc-go { width: 30px; height: 30px; }
-.jg-cc-m .jg-cc-k { font-size: 12.5px; }
 .jg-cc-m strong { font-size: 16.5px; letter-spacing: -0.02em; }
 .jg-cc-m .jg-cc-sub { font-size: 12px; }
-.jg-cc-m .jg-cc-cta { font-size: 13px; }
+.jg-cc-m .jg-cc-btn { align-self: stretch; justify-content: center; padding: 10px 12px; font-size: 13px; }

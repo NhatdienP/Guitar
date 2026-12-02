@@ -1,10 +1,8 @@
-/* Liên hệ info card. Cards with a link get an arrow badge, an orange action line and a hover lift,
-   so people can tell they can be tapped; the opening-hours card is plain info. */
+/* Liên hệ info card. All four look alike (icon, main line, sub line); the ones that link somewhere end with a button. */
 import type { ReactNode } from 'react';
 
 export type ContactItem = {
   icon: 'pin' | 'phone' | 'chat' | 'clock';
-  k: string;
   v: string;
   sub: string;
   cta?: string;
@@ -30,13 +28,8 @@ const ICONS: Record<ContactItem['icon'], ReactNode> = {
   ),
 };
 
-const Icon = ({ name, size }: { name: ContactItem['icon']; size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {ICONS[name]}
-  </svg>
-);
-const Arrow = ({ size }: { size: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+const Arrow = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17 17 7M8 7h9v9" />
   </svg>
 );
@@ -44,22 +37,21 @@ const Arrow = ({ size }: { size: number }) => (
 export default function ContactCard({ c, mob = false }: { c: ContactItem; mob?: boolean }) {
   const inner = (
     <>
-      <span className="jg-cc-top">
-        <span className="jg-cc-ic">
-          <Icon name={c.icon} size={mob ? 18 : 20} />
-        </span>
-        {c.href && (
-          <span className="jg-cc-go" aria-hidden="true">
-            <Arrow size={mob ? 14 : 16} />
-          </span>
-        )}
+      <span className="jg-cc-ic">
+        <svg width={mob ? 18 : 20} height={mob ? 18 : 20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {ICONS[c.icon]}
+        </svg>
       </span>
       <span className="jg-cc-txt">
-        <span className="jg-cc-k">{c.k}</span>
         <strong className={'jg-d' + (c.oneLine && !mob ? ' jg-cc-one' : '')}>{c.v}</strong>
         <span className="jg-cc-sub">{c.sub}</span>
       </span>
-      {c.cta && <span className="jg-cc-cta">{c.cta} →</span>}
+      {c.cta && (
+        <span className="jg-cc-btn">
+          {c.cta}
+          <Arrow />
+        </span>
+      )}
     </>
   );
   const cls = 'jg-cc' + (mob ? ' jg-cc-m' : '');
@@ -68,6 +60,6 @@ export default function ContactCard({ c, mob = false }: { c: ContactItem; mob?: 
       {inner}
     </a>
   ) : (
-    <div className={cls + ' jg-cc-info'}>{inner}</div>
+    <div className={cls}>{inner}</div>
   );
 }

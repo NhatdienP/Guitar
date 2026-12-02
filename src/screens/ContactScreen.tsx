@@ -6,10 +6,10 @@ import type { ContactItem } from '@/components/ContactCard';
 const MAP = 'https://maps.app.goo.gl/7j8eoVuhq3MCX4qh8';
 
 const cards = (daysLabel: string): ContactItem[] => [
-  { icon: 'pin', k: 'ĐỊA CHỈ', v: '720/98/10E Lạc Long Quân', sub: 'Phường Tân Hòa, TP. Hồ Chí Minh', cta: 'Xem bản đồ', href: MAP, target: '_blank', oneLine: true },
-  { icon: 'phone', k: 'HOTLINE', v: '0834 777 123', sub: 'Tư vấn chọn đàn, đặt hàng', cta: 'Gọi ngay', href: TEL, target: '_self' },
-  { icon: 'chat', k: 'ZALO', v: 'Chat tư vấn', sub: 'Nhắn tin trực tiếp với shop', cta: 'Nhắn Zalo', href: ZALO, target: '_blank' },
-  { icon: 'clock', k: 'GIỜ MỞ CỬA', v: '9:00 – 21:00', sub: daysLabel },
+  { icon: 'pin', v: '720/98/10E Lạc Long Quân', sub: 'Phường Tân Hòa, TP. Hồ Chí Minh', cta: 'Xem bản đồ', href: MAP, target: '_blank', oneLine: true },
+  { icon: 'phone', v: '0834 777 123', sub: 'Tư vấn chọn đàn, đặt hàng', cta: 'Gọi ngay', href: TEL, target: '_self' },
+  { icon: 'chat', v: 'Chat tư vấn', sub: 'Nhắn tin trực tiếp với shop', cta: 'Nhắn Zalo', href: ZALO, target: '_blank' },
+  { icon: 'clock', v: '9:00 – 21:00', sub: daysLabel },
 ];
 
 export default function ContactScreen() {
