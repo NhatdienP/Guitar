@@ -934,8 +934,8 @@ button[disabled][aria-busy="true"] {
 
 /* Footer social logos (components/SocialLinks.tsx) */
 .jg-social { display: flex; align-items: center; gap: 14px; }
-.jg-social a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; transition: transform .2s, opacity .2s; }
+.jg-social a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; transition: transform .2s, opacity .2s; }
 .jg-social a:hover { transform: translateY(-2px); opacity: .9; }
-.jg-social img { width: 34px; height: 34px; object-fit: contain; display: block; }
-.jg-social a:last-child { width: 44px; }
-.jg-social a:last-child img { width: 42px; height: 30px; }
+.jg-social img { width: 36px; height: 36px; object-fit: contain; display: block; }
+.jg-social a:last-child { background: #fff; border-radius: 10px; }
+.jg-social a:last-child img { width: 26px; height: 26px; }
