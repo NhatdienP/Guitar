@@ -14,9 +14,9 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 <div style={{ maxWidth: "1280px", margin: "0 auto", position: "relative", minHeight: "480px", borderRadius: "32px", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "48px", boxSizing: "border-box", backgroundColor: "#2a1e18" }}>
 <img src="/images/shop-trong-hem.jpg" alt="Shop đàn nhỏ trong hẻm với đàn acoustic và classic treo tường" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover" }} />
 <span style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(28,23,20,0.15) 10%, rgba(28,23,20,0.9) 100%)" }}></span>
-<div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "20px", color: "#fff", maxWidth: "860px" }}>
+<div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "20px", color: "#fff", minWidth: "0" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", opacity: "0.85" }}>VỀ CHÚNG TÔI</span>
-<h1 className="jg-h1" style={{ margin: "0", fontSize: "43px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em" }}>Một cửa hàng nhỏ, một tình yêu lớn với tiếng đàn.</h1>
+<h1 className="jg-h1" style={{ margin: "0", fontSize: "clamp(32px, 3.6vw, 46px)", whiteSpace: "nowrap", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em" }}>Một cửa hàng nhỏ, một tình yêu lớn với tiếng đàn.</h1>
 <p style={{ margin: "0", maxWidth: "640px", fontSize: "16px", lineHeight: "1.65", opacity: "0.88" }}>J.guitar là một shop đàn nhỏ ở Sài Gòn, nơi bạn có thể ghé chơi, thử đàn và tìm cây đàn hợp với mình.</p>
 </div>
 </div>
@@ -50,7 +50,7 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/choi-dan-cung-ban.jpg" alt="Hai người bạn ngồi chơi đàn ngoài trời" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/ddeb6e14c8feeb4a4b1e9e61c162874a.jpg" alt="Người chơi guitar trên sân khấu" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · HÔM NAY</span>
