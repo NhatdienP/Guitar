@@ -1,4 +1,4 @@
-/* Liên hệ info card. All four look alike (icon, main line, sub line); the ones that link somewhere end with a button. */
+/* Liên hệ info card. All four look alike (icon, main line, sub line); the ones that link somewhere end with an orange action line. */
 import type { ReactNode } from 'react';
 
 export type ContactItem = {
@@ -28,12 +28,6 @@ const ICONS: Record<ContactItem['icon'], ReactNode> = {
   ),
 };
 
-const Arrow = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
-);
-
 export default function ContactCard({ c, mob = false }: { c: ContactItem; mob?: boolean }) {
   const inner = (
     <>
@@ -47,10 +41,7 @@ export default function ContactCard({ c, mob = false }: { c: ContactItem; mob?: 
         <span className="jg-cc-sub">{c.sub}</span>
       </span>
       {c.cta && (
-        <span className="jg-cc-btn">
-          {c.cta}
-          <Arrow />
-        </span>
+        <span className="jg-cc-btn">{c.cta} →</span>
       )}
     </>
   );
