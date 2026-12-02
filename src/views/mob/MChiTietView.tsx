@@ -27,7 +27,11 @@ export default function MChiTietView({ vm }: { vm: any }) {
 </div>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.55", color: "#6b6157" }}>{vm.p.short}</p>
 {(vm.hasPoints) && (
-<p style={{ margin: "0", fontSize: "13px", lineHeight: "1.6", fontWeight: "500", color: "#74695d" }}>{(vm.p.points || []).join(' · ')}</p>
+<ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", gap: "6px", flexWrap: "wrap" }}>
+{(vm.p.points || []).map((pt: any, _i1: number) => (
+<li key={_i1} style={{ padding: "4px 9px", borderRadius: "6px", background: "#ebe2d3", color: "#6b6157", fontSize: "12px", fontWeight: "500", lineHeight: "1.4" }}>{pt}</li>
+))}
+</ul>
 )}
 <button type="button" onClick={vm.addToCart} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", padding: "14px", border: "0", borderRadius: "999px", background: "#b0471a", color: "#fff", font: "inherit", fontWeight: "700", fontSize: "16px", textAlign: "center" }}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 4h2.2l2.4 10.3a1 1 0 0 0 1 .7h9.2a1 1 0 0 0 1-.7L20.5 7.5H6" /><circle cx="9.5" cy="19" r="1.5" /><circle cx="16.5" cy="19" r="1.5" /></svg>Thêm vào giỏ</button>
 <a href="https://zalo.me/0834777123" data-zalo-ask={vm.p.title} target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", padding: "13px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "700", fontSize: "16px", textAlign: "center", textDecoration: "none" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5A8.5 8.5 0 1 1 21 12z" /></svg>Hỏi qua Zalo</a>
