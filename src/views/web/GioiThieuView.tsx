@@ -50,7 +50,7 @@ export default function GioiThieuView({ vm }: { vm: any }) {
 </article>
 <article className="jg-2col" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.1fr) minmax(0, 1fr)", gap: "64px", alignItems: "center" }}>
 <div style={{ position: "relative" }}>
-<img src="/images/ddeb6e14c8feeb4a4b1e9e61c162874a.jpg" alt="Người chơi guitar trên sân khấu" style={{ width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
+<img src="/images/choi-dan-ben-cua-so.jpg" alt="Cô gái ngồi chơi đàn acoustic bên cửa sổ" style={{ objectPosition: "center 58%", width: "100%", aspectRatio: "5 / 4", objectFit: "cover", borderRadius: "28px", display: "block" }} />
 </div>
 <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.14em", color: "#74695d" }}>CHƯƠNG 3 · HÔM NAY</span>
