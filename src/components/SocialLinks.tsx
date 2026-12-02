@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { ZALO } from '@/lib/data';
 
-export const FACEBOOK = ''; // TODO: shop Facebook page link
+export const FACEBOOK = 'https://www.facebook.com/share/1Cs6nktREK/';
 export const YOUTUBE = 'https://www.youtube.com/@ShopJ-guitar';
 
 const ITEMS: { name: string; href: string; icon: ReactNode }[] = [
