@@ -5,7 +5,11 @@ export default function VisitCard({ mob = false }: { mob?: boolean }) {
       <img src="/images/shop-tuong-dan.jpg" alt="Tường đàn trong shop J.guitar" />
       <span className="jg-visit-shade" aria-hidden="true" />
       <div className="jg-visit-body">
-        <strong className="jg-d">Ghé cửa hàng, trải nghiệm và tìm thấy cây đàn mang chất âm của riêng bạn.</strong>
+        <strong className="jg-d">
+          Ghé cửa hàng, trải nghiệm
+          <br />
+          và tìm cây đàn mang chất âm của riêng bạn.
+        </strong>
       </div>
     </div>
   );
