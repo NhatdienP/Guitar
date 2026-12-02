@@ -932,10 +932,13 @@ button[disabled][aria-busy="true"] {
 .jg-cc-m .jg-cc-sub { font-size: 12px; }
 .jg-cc-m .jg-cc-btn { font-size: 13px; }
 
-/* Footer social logos (components/SocialLinks.tsx) */
-.jg-social { display: flex; align-items: center; gap: 14px; }
-.jg-social a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; transition: transform .2s, opacity .2s; }
-.jg-social a:hover { transform: translateY(-2px); opacity: .9; }
-.jg-social img { width: 36px; height: 36px; object-fit: contain; display: block; }
-.jg-social a:last-child { background: #fff; border-radius: 10px; }
-.jg-social a:last-child img { width: 26px; height: 26px; }
+/* Footer social icons (components/SocialLinks.tsx) */
+.jg-social { display: flex; gap: 10px; }
+.jg-social a,
+.jg-social span {
+  width: 42px; height: 42px; border-radius: 999px; border: 1px solid #4a3a30; color: #f4eee3 !important;
+  display: flex; align-items: center; justify-content: center; text-decoration: none;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.jg-social a:hover { background: #b0471a; border-color: #b0471a; transform: translateY(-2px); }
+.jg-social span { cursor: default; }
