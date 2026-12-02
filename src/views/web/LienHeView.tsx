@@ -1,6 +1,7 @@
 /* Auto-generated from the J.guitar prototype (LienHe.dc.html). */
 /* eslint-disable @next/next/no-img-element */
 import { Fragment } from 'react';
+import ContactCard from '@/components/ContactCard';
 import VisitCard from '@/components/VisitCard';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -31,13 +32,7 @@ export default function LienHeView({ vm }: { vm: any }) {
 <div className="jg-2col" style={{ maxWidth: "1280px", margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "20px" }}>
 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "16px" }}>
 {(vm.cards || []).map((c: any, _i1: number) => (<Fragment key={_i1}>
-<a className="jg-ct" href={c.href} target={c.target} rel="noopener" style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "18px", padding: "28px 32px", borderRadius: "24px", background: "#fbf8f2", border: "1px solid #e2d8c7", textDecoration: "none", color: "#1c1714" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "15px", fontWeight: "600", letterSpacing: "0.08em", color: "#74695d" }}>{c.k}</span>
-<span style={{ display: "flex", flexDirection: "column", gap: "6px" }}><strong className="jg-d" style={c.oneLine
-  // Địa chỉ dài: giữ 1 hàng, cỡ chữ co theo độ rộng màn hình (16px ở 1100px → 20.5px ở màn rộng)
-  ? { fontSize: "clamp(16px, calc(2.05vw - 7px), 20.5px)", letterSpacing: "-0.03em", whiteSpace: "nowrap" }
-  : { fontSize: "22px", letterSpacing: "-0.03em" }}>{c.v}</strong><span style={{ fontSize: "14px", color: `${c.subColor}`, fontWeight: "600" }}>{c.sub}</span></span>
-</a>
+<ContactCard c={c} />
 </Fragment>))}
 </div>
 <VisitCard />
