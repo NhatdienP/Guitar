@@ -1,7 +1,6 @@
 /* Auto-generated from the J.guitar prototype (LienHe.dc.html). */
 /* eslint-disable @next/next/no-img-element */
 import { Fragment } from 'react';
-import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
@@ -47,7 +46,6 @@ export default function LienHeView({ vm }: { vm: any }) {
 <strong className="jg-d" style={{ fontSize: "25px", letterSpacing: "-0.03em", lineHeight: "1.2" }}>Ghé thử đàn, miễn phí và không ép mua.</strong>
 <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
 <a href="https://maps.app.goo.gl/7j8eoVuhq3MCX4qh8" target="_blank" rel="noopener" style={{ padding: "14px 22px", borderRadius: "999px", background: "#fff", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Chỉ đường Google Maps</a>
-<Link href="/san-pham" style={{ padding: "13px 21px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.5)", color: "#fff", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Đặt lịch / đặt hàng</Link>
 </div>
 </div>
 </div>

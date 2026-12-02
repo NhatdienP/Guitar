@@ -41,7 +41,6 @@ export default function MLienHeView({ vm }: { vm: any }) {
 <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "14px", color: "#fff", width: "100%" }}>
 <strong style={{ fontSize: "21px", letterSpacing: "-0.03em", lineHeight: "1.25" }}>Ghé thử đàn, miễn phí và không ép mua.</strong>
 <a href="https://maps.app.goo.gl/7j8eoVuhq3MCX4qh8" target="_blank" rel="noopener" style={{ padding: "14px", borderRadius: "999px", background: "#fff", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Chỉ đường Google Maps</a>
-<Link href="/san-pham" style={{ padding: "13px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.5)", color: "#fff", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none" }}>Đặt lịch / đặt hàng</Link>
 </div>
 </div>
 </section>
