@@ -54,7 +54,6 @@ export default function MChiTietView({ vm }: { vm: any }) {
 </div>
 </section>
 <section style={{ padding: "48px 16px", background: "#fbf8f2", display: "flex", flexDirection: "column", gap: "14px" }}>
-<span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>VỀ CÂY ĐÀN NÀY</span>
 <h2 style={{ margin: "0", fontSize: "23px", lineHeight: "1.15", fontWeight: "700", letterSpacing: "-0.04em" }}>Âm thanh & cảm giác chơi</h2>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.7", color: "#4a4038" }}>{vm.p.desc}</p>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157", marginTop: "14px" }}>THÔNG SỐ KỸ THUẬT</span>

@@ -63,7 +63,6 @@ export default function ChiTietView({ vm }: { vm: any }) {
 <section style={{ padding: "72px 24px", background: "#fbf8f2" }}>
 <div className="jg-2col" style={{ maxWidth: "1280px", margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, 1fr)", gap: "52px" }}>
 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "20px" }}>
-<span style={{ padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>VỀ CÂY ĐÀN NÀY</span>
 <h2 style={{ margin: "0", fontSize: "30px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Âm thanh & cảm giác chơi</h2>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.75", color: "#4a4038" }}>{vm.p.desc}</p>
 </div>

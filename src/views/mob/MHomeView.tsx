@@ -32,7 +32,6 @@ export default function MHomeView({ vm }: { vm: any }) {
 </div>
 </div>
 <section style={{ padding: "52px 20px", display: "flex", flexDirection: "column", gap: "16px" }}>
-<span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", background: "#fbf8f2", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>DANH MỤC</span>
 <h2 style={{ margin: "0", fontSize: "24px", lineHeight: "1.12", fontWeight: "700", letterSpacing: "-0.03em" }}>Chọn theo cách bạn chơi nhạc.</h2>
 {(vm.cats || []).map((c: any, _i2: number) => (<Fragment key={_i2}>
 <Link href={c.href} style={{ position: "relative", height: "176px", borderRadius: "24px", overflow: "hidden", display: "flex", alignItems: "flex-end", padding: "22px", boxSizing: "border-box", textDecoration: "none", color: "#fff", backgroundColor: "#2a1e18" }}>
@@ -53,7 +52,6 @@ head={<div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
 <Link href="/san-pham" style={{ padding: "14px", borderRadius: "999px", background: "#fff", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none", marginTop: "8px" }}>Xem tất cả</Link>
 </section>
 <section style={{ padding: "52px 20px", background: "#2a1e18", color: "#f4eee3", display: "flex", flexDirection: "column", gap: "16px" }}>
-<span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #5a473b", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.12em", color: "#c2b2a1" }}>VÌ SAO CHỌN J.GUITAR</span>
 <h2 style={{ margin: "0 0 12px", fontSize: "27px", lineHeight: "1.08", fontWeight: "700", letterSpacing: "-0.035em" }}>Mua đàn an tâm. Chơi đàn trọn vẹn.</h2>
 <img src="/images/setup-dan-v2.jpg" alt="Kỹ thuật viên thay dây, lên dây đàn acoustic" style={{ width: "100%", height: "240px", objectFit: "cover", borderRadius: "24px", display: "block" }} />
 {(vm.svc || []).map((v: any, _i6: number) => (<Fragment key={_i6}>
@@ -73,7 +71,6 @@ head={<div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
 </div>
 </section>
 <section style={{ padding: "52px 20px", display: "flex", flexDirection: "column", gap: "14px" }}>
-<span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>HỎI ĐÁP</span>
 <h2 style={{ margin: "0", fontSize: "24px", lineHeight: "1.12", fontWeight: "700", letterSpacing: "-0.03em" }}>Câu hỏi thường gặp.</h2>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#6b6157" }}>Không thấy câu trả lời bạn cần? Nhắn Zalo để shop tư vấn thêm cho bạn.</p>
 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", margin: "6px 0 12px" }}>
