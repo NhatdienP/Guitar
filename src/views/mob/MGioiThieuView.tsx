@@ -18,7 +18,7 @@ export default function MGioiThieuView({ vm }: { vm: any }) {
 <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "14px", color: "#fff" }}>
 <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", opacity: "0.85" }}>VỀ CHÚNG TÔI</span>
 <h1 style={{ margin: "0", fontSize: "26px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em" }}>Một cửa hàng nhỏ, một tình yêu lớn với tiếng đàn.</h1>
-<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.6", opacity: "0.88" }}>J.guitar là một shop đàn nhỏ ở Sài Gòn, chuyên guitar nội địa Nhật. Ở đây bạn có thể ghé chơi, thử từng cây thật thoải mái và tìm cây đàn hợp với mình, không vội vàng, không ép mua.</p>
+<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.6", opacity: "0.88" }}>J.guitar là một shop đàn nhỏ ở Sài Gòn, nơi bạn có thể ghé chơi, thử từng cây thật thoải mái và tìm cây đàn hợp với mình, không vội vàng, không ép mua.</p>
 </div>
 </div>
 </section>
