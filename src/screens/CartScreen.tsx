@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from 'react';
+import Dropdown from '@/components/Dropdown';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -35,7 +36,7 @@ function useCheckout(products: Product[], onDone: (d: Done) => void) {
   const [err, setErr] = useState('');
   const [sending, setSending] = useState(false);
   const hp = useRef<HTMLInputElement>(null); // honeypot: bots fill it, people never see it
-  const set = (k: keyof Form) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const set = (k: keyof Form) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setF((prev) => ({ ...prev, [k]: e.target.value }));
     setErr('');
   };
@@ -83,7 +84,12 @@ function useCheckout(products: Product[], onDone: (d: Done) => void) {
     }
   };
 
-  return { rows, total, count, f, set, err, sending, submit, hp, needAddr: f.ship !== 'Nhận tại shop' };
+  const setShip = (v: string) => {
+    setF((prev) => ({ ...prev, ship: v }));
+    setErr('');
+  };
+
+  return { rows, total, count, f, set, setShip, err, sending, submit, hp, needAddr: f.ship !== 'Nhận tại shop' };
 }
 
 type VM = ReturnType<typeof useCheckout>;
@@ -137,15 +143,10 @@ function Checkout({ vm }: { vm: VM }) {
         Số điện thoại *
         <input className="jg-in" type="tel" value={f.phone} onChange={set('phone')} placeholder="09xx xxx xxx" autoComplete="tel" />
       </label>
-      <label className="jg-lb">
-        Hình thức nhận *
-        <select className={'jg-in' + (f.ship ? '' : ' jg-empty')} value={f.ship} onChange={set('ship')}>
-          <option value="">Chọn…</option>
-          {SHIP.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </label>
+      <div className="jg-lb">
+        <span id="jg-ship-lb">Hình thức nhận *</span>
+        <Dropdown labelledBy="jg-ship-lb" value={f.ship} options={SHIP} onChange={vm.setShip} />
+      </div>
       {vm.needAddr && (
         <label className="jg-lb">
           Địa chỉ nhận hàng *

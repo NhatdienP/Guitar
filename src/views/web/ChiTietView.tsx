@@ -3,7 +3,7 @@
 import { Fragment } from 'react';
 import Gallery from '@/components/Gallery';
 import Link from 'next/link';
-import Card from '@/components/Card';
+import RelatedRow from '@/components/RelatedRow';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 
@@ -86,18 +86,12 @@ export default function ChiTietView({ vm }: { vm: any }) {
 </section>
 <section style={{ padding: "0 24px 88px" }}>
 <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
-<div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "24px", flexWrap: "wrap" }}>
-<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
+<RelatedRow items={vm.related || []}
+head={<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
 <span style={{ padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>GỢI Ý CHO BẠN</span>
 <h2 style={{ margin: "0", fontSize: "33px", lineHeight: "1.1", fontWeight: "700", letterSpacing: "-0.03em" }}>Có thể bạn cũng thích.</h2>
-</div>
-<Link className="jg-btn" href="/san-pham" style={{ padding: "13px 23px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Xem tất cả</Link>
-</div>
-<div className="jg-4" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "24px" }}>
-{(vm.related || []).map((it: any, _i5: number) => (<Fragment key={_i5}>
-<Card item={it} onPick={vm.pickP} />
-</Fragment>))}
-</div>
+</div>}
+action={<Link className="jg-btn" href="/san-pham" style={{ padding: "13px 23px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textDecoration: "none" }}>Xem tất cả</Link>} />
 </div>
 </section>
 <div style={{ display: "block", flex: "1 0 auto", background: "#2a1e18" }}><Footer go={vm.go} /></div>

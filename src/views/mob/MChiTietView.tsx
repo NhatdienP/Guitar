@@ -4,7 +4,7 @@ import { Fragment } from 'react';
 import Gallery from '@/components/Gallery';
 import Link from 'next/link';
 import { CartNavLink } from '@/components/CartBits';
-import Card from '@/components/Card';
+import RelatedRow from '@/components/RelatedRow';
 import MFooter from '@/components/MFooter';
 import MHeader from '@/components/MHeader';
 
@@ -72,13 +72,11 @@ export default function MChiTietView({ vm }: { vm: any }) {
 </>)}
 </section>
 <section style={{ padding: "0 16px 48px", display: "flex", flexDirection: "column", gap: "14px" }}>
+<RelatedRow compact={vm.yes} items={vm.related || []}
+head={<div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
 <span style={{ alignSelf: "flex-start", padding: "7px 14px", border: "1px solid #e2d8c7", borderRadius: "999px", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}>GỢI Ý CHO BẠN</span>
-<h2 style={{ margin: "0 0 8px", fontSize: "25px", lineHeight: "1.12", fontWeight: "700", letterSpacing: "-0.03em" }}>Có thể bạn cũng thích.</h2>
-<div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", columnGap: "12px", rowGap: "24px" }}>
-{(vm.related || []).map((it: any, _i5: number) => (<Fragment key={_i5}>
-<Card item={it} compact={vm.yes} onPick={vm.pickP} />
-</Fragment>))}
-</div>
+<h2 style={{ margin: "0", fontSize: "25px", lineHeight: "1.12", fontWeight: "700", letterSpacing: "-0.03em" }}>Có thể bạn cũng thích.</h2>
+</div>} />
 <Link href="/san-pham" style={{ padding: "14px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "600", fontSize: "15px", textAlign: "center", textDecoration: "none", marginTop: "8px" }}>Xem tất cả</Link>
 </section>
 <div style={{ display: "block", flex: "1 0 auto", background: "#2a1e18" }}><MFooter go={vm.go} /></div>

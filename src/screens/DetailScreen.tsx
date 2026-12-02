@@ -40,7 +40,8 @@ function useDetail(p: Product, products: Product[], onAdded: (n: number) => void
         onAdded(n);
       });
     },
-    related: products.filter((x) => x.type === p.type && x.id !== p.id).slice(0, 4),
+    // Same type first, then the rest of the shop, so the row has enough guitars to scroll.
+    related: [...products.filter((x) => x.id !== p.id && x.type === p.type), ...products.filter((x) => x.id !== p.id && x.type !== p.type)].slice(0, 10),
   };
 }
 
