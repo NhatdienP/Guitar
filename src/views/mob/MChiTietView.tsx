@@ -71,7 +71,7 @@ export default function MChiTietView({ vm }: { vm: any }) {
 <p style={{ margin: "0", color: "#6b6157", fontSize: "14px" }}>Nhắn Zalo để nhận bảng thông số chi tiết của cây đàn này.</p>
 </>)}
 </section>
-<section style={{ padding: "0 16px 48px", display: "flex", flexDirection: "column", gap: "14px" }}>
+<section style={{ padding: "48px 16px", display: "flex", flexDirection: "column", gap: "14px" }}>
 <RelatedRow compact={vm.yes} items={vm.related || []}
 head={<div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
 <h2 style={{ margin: "0", fontSize: "25px", lineHeight: "1.12", fontWeight: "700", letterSpacing: "-0.03em" }}>Có thể bạn cũng thích.</h2>

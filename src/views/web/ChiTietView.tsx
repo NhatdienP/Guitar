@@ -84,7 +84,7 @@ export default function ChiTietView({ vm }: { vm: any }) {
 </div>
 </div>
 </section>
-<section style={{ padding: "0 24px 88px" }}>
+<section style={{ padding: "72px 24px 88px" }}>
 <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
 <RelatedRow items={vm.related || []}
 head={<div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "18px" }}>
