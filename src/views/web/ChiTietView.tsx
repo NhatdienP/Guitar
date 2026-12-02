@@ -31,7 +31,7 @@ export default function ChiTietView({ vm }: { vm: any }) {
 {(vm.hasPoints) && (
 <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", gap: "6px", flexWrap: "wrap" }}>
 {(vm.p.points || []).map((pt: any, _i1: number) => (
-<li key={_i1} style={{ padding: "4px 11px", borderRadius: "999px", background: "#f9dcc9", border: "1px solid #f0c3a6", color: "#8a3612", fontSize: "12.5px", fontWeight: "500", lineHeight: "1.4" }}>{pt}</li>
+<li key={_i1} style={{ padding: "4px 10px", borderRadius: "999px", background: "#fbe9dd", color: "#8a3612", fontSize: "12.5px", fontWeight: "500", lineHeight: "1.4" }}>{pt}</li>
 ))}
 </ul>
 )}
