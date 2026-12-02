@@ -863,7 +863,7 @@ button[disabled][aria-busy="true"] {
   width: 46px; height: 46px; border-radius: 999px; border: 1px solid #e2d8c7; background: #fbf8f2; color: #1c1714;
   display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background .2s, color .2s, border-color .2s;
 }
-.jg-rel-btns button:hover:not(:disabled) { background: #1c1714; border-color: #1c1714; color: #fff; }
+.jg-rel-btns button:hover:not(:disabled) { background: #efe7da; border-color: #d6cab6; }
 .jg-rel-btns button:disabled { opacity: .35; cursor: default; }
 .jg-rel-track {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px;
