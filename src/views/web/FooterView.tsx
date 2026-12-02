@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { Fragment } from 'react';
 import Link from 'next/link';
+import SocialLinks from '@/components/SocialLinks';
 
 export default function FooterView({ vm }: { vm: any }) {
   return (
@@ -12,6 +13,7 @@ export default function FooterView({ vm }: { vm: any }) {
 <div className="jg-fb" style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "360px" }}>
 <img src="/images/5cac1cd4a07fc3a45c150383698de507.png" alt="J.guitar – Chuyên guitar nội địa Nhật" style={{ width: "168px", height: "auto", display: "block" }} />
 <p className="jg-d" style={{ margin: "0", fontSize: "22px", lineHeight: "1.3", fontWeight: "700", letterSpacing: "-0.02em" }}>Tìm cây đàn của bạn, chúng tôi lo phần còn lại.</p>
+<SocialLinks />
 </div>
 <nav aria-label="Cửa hàng" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
 <h3 className="jg-fh">Cửa hàng</h3>

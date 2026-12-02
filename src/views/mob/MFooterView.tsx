@@ -2,13 +2,16 @@
 /* eslint-disable @next/next/no-img-element */
 import { Fragment } from 'react';
 import Link from 'next/link';
+import SocialLinks from '@/components/SocialLinks';
 
 export default function MFooterView({ vm }: { vm: any }) {
   return (
 <>
 <footer style={{ background: "#2a1e18", color: "#f4eee3", fontFamily: "'Be Vietnam Pro', sans-serif", padding: "52px 20px 32px", display: "flex", flexDirection: "column", gap: "32px" }}>
 <img src="/images/5cac1cd4a07fc3a45c150383698de507.png" alt="J.guitar" style={{ width: "160px", height: "auto", display: "block" }} />
-<h2 style={{ margin: "0", fontSize: "23px", lineHeight: "1.22", fontWeight: "700", letterSpacing: "-0.03em" }}>Tìm cây đàn của bạn, chúng tôi lo phần còn lại.</h2><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "28px 16px" }}>
+<h2 style={{ margin: "0", fontSize: "23px", lineHeight: "1.22", fontWeight: "700", letterSpacing: "-0.03em" }}>Tìm cây đàn của bạn, chúng tôi lo phần còn lại.</h2>
+<SocialLinks />
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "28px 16px" }}>
 <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
 <strong style={{ fontSize: "15px", color: "#fff" }}>Cửa hàng</strong>
 <Link href="/" style={{ color: "#c2b2a1", textDecoration: "none", fontSize: "15px" }}>Trang chủ</Link>
