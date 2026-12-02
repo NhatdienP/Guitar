@@ -363,8 +363,9 @@ button[disabled][aria-busy="true"] {
   font-family: 'Be Vietnam Pro', sans-serif;
 }
 .jg-qty button {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
+  margin: 4px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -374,9 +375,14 @@ button[disabled][aria-busy="true"] {
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
+  transition: background .2s, color .2s, transform .15s;
 }
 .jg-qty button:hover:not(:disabled) {
-  background: #f1e9dc;
+  background: #fbe9dd;
+  color: #b0471a;
+}
+.jg-qty button:active:not(:disabled) {
+  transform: scale(.9);
 }
 .jg-qty button:disabled {
   color: #c9bdad;
@@ -390,8 +396,9 @@ button[disabled][aria-busy="true"] {
   font-variant-numeric: tabular-nums;
 }
 .jg-qty-sm button {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
+  margin: 3px;
   font-size: 17px;
 }
 .jg-qty-sm span {
