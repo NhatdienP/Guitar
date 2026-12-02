@@ -29,11 +29,11 @@ export default function ChiTietView({ vm }: { vm: any }) {
 </div>
 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#6b6157" }}>{vm.p.short}</p>
 {(vm.hasPoints) && (<>
-<div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+<ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", gap: "8px 22px", flexWrap: "wrap" }}>
 {(vm.p.points || []).map((pt: any, _i1: number) => (<Fragment key={_i1}>
-<span style={{ padding: "8px 14px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", fontSize: "13px", fontWeight: "600" }}>{pt}</span>
+<li style={{ display: "flex", alignItems: "center", gap: "7px", fontSize: "14px", fontWeight: "500", color: "#4a4038" }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none", color: "#b0471a" }}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{pt}</li>
 </Fragment>))}
-</div>
+</ul>
 </>)}
 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
 <button type="button" className="jg-btn" onClick={vm.addToCart} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", padding: "14px", border: "0", borderRadius: "999px", background: "#b0471a", color: "#fff", font: "inherit", fontWeight: "600", fontSize: "15px", textAlign: "center", cursor: "pointer", boxShadow: "0 10px 24px rgba(176,71,26,0.3)" }}><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 4h2.2l2.4 10.3a1 1 0 0 0 1 .7h9.2a1 1 0 0 0 1-.7L20.5 7.5H6" /><circle cx="9.5" cy="19" r="1.5" /><circle cx="16.5" cy="19" r="1.5" /></svg>Thêm vào giỏ</button>
