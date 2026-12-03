@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { MAX_QTY, useCartCount } from '@/lib/cart';
 
 const BagIcon = ({ size = 18 }: { size?: number }) => (
@@ -34,22 +33,6 @@ export function CartButton() {
     <Link href="/gio-hang" className="jg-cartbtn" aria-label={n ? `Giỏ hàng, ${n} sản phẩm` : 'Giỏ hàng'}>
       <BagIcon size={26} />
       {n > 0 && <span className="jg-cartbadge">{n > 99 ? '99+' : n}</span>}
-    </Link>
-  );
-}
-
-/** "Giỏ hàng" tab in the mobile bottom navigation. */
-export function CartNavLink() {
-  const n = useCartCount();
-  const on = usePathname() === '/gio-hang';
-  return (
-    <Link href="/gio-hang" className={'jg-cartnav' + (on ? ' on' : '')} aria-current={on ? 'page' : undefined}>
-      {on && <span className="jg-cartnav-bar" aria-hidden="true" />}
-      <span style={{ position: 'relative', display: 'flex' }}>
-        <BagIcon size={22} />
-        {n > 0 && <span className="jg-cartbadge">{n > 99 ? '99+' : n}</span>}
-      </span>
-      Giỏ hàng
     </Link>
   );
 }
