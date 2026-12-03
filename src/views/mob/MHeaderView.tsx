@@ -9,7 +9,7 @@ export default function MHeaderView({ vm }: { vm: any }) {
   return (
 <>
 <header ref={vm.hdrRef} className={vm.page ? "jg-mh open" : "jg-mh"} style={{ fontFamily: "'Be Vietnam Pro', sans-serif", color: "#1c1714", background: vm.page ? "#fbf8f2" : "rgba(251,248,242,0.92)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", borderBottom: "1px solid #e2d8c7" }}>
-<div style={{ display: "flex", alignItems: "center", gap: "10px", height: "60px", padding: vm.page ? "0 16px 0 8px" : "0 12px 0 16px" }}>
+<div style={{ display: "flex", alignItems: "center", gap: "10px", height: "60px", padding: vm.page ? "0 16px 0 8px" : "0 18px 0 16px" }}>
 {vm.page ? (
 <button type="button" onClick={vm.back} aria-label="Quay lại" style={{ flex: "none", width: "34px", height: "34px", padding: "0", border: "0", background: "transparent", color: "#1c1714", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
 ) : (

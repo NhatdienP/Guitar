@@ -982,3 +982,9 @@ button[disabled][aria-busy="true"] {
   font-size: 14px;
   font-weight: 700;
 }
+
+/* Cart icon in the mobile header: no negative margin, keep it (and its badge) off the screen edge. */
+.jg-mh .jg-cartbtn {
+  width: 36px;
+  margin-right: 0;
+}

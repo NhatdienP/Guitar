@@ -13,7 +13,7 @@ type Props = { query?: string; onQuery?: (q: string) => void; go?: unknown };
 /**
  * Mobile header in one row: logo, search, cart. Hotline + Zalo float in a corner (MFloatContact).
  *
- * Search on phones: as soon as the visitor types, the header turns into a full-screen search page
+ * Search on phones: as soon as the visitor taps the search box, the header turns into a full-screen search page
  * (back arrow + the same input, so the keyboard stays open) with the matching guitars below.
  * It adds a history entry, so the phone's Back button / gesture closes it. Picking a guitar or
  * "Xem tất cả" replaces that entry, so Back from the guitar returns to the page the visitor was on.
@@ -59,10 +59,10 @@ export default function MHeader({ query, onQuery }: Props) {
     hdrRef,
     page,
     back: () => window.history.back(),
-    // Tapping the box again with a query still in it reopens the search page.
+    // Tapping the box opens the search page right away (except on /san-pham, which filters in place).
     focus: () => {
       search.focus();
-      if (!search.live && search.q.trim()) openPage();
+      if (!search.live) openPage();
     },
     typeQ: (e: ChangeEvent<HTMLInputElement>) => {
       search.typeQ(e);
