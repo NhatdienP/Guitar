@@ -12,6 +12,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#f4eee3',
+  // Let the page reach under the phone's bottom bar / home indicator, so the bottom navigation
+  // (padded by env(safe-area-inset-bottom)) colours that strip too.
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
