@@ -30,6 +30,13 @@ img {
   }
   .v-mob {
     display: block;
+    background: #f4eee3;
+  }
+  /* Phones: the page's own background shows behind the browser's bottom bar (iOS Safari),
+     so give it the bottom navigation's colour; the content keeps its beige via .v-mob. */
+  html,
+  body {
+    background: #fbf8f2;
   }
 }
 
