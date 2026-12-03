@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import MHeaderView from '@/views/mob/MHeaderView';
@@ -10,7 +10,7 @@ import { useSearchBox } from '@/lib/useSearchBox';
 type Props = { query?: string; onQuery?: (q: string) => void; go?: unknown };
 
 /**
- * Mobile header pill: logo, search, call and Zalo buttons.
+ * Mobile header, two rows: logo, call, Zalo and cart on top; search below.
  *
  * Search on phones: as soon as the visitor types, the header turns into a full-screen search page
  * (back arrow + the same input, so the keyboard stays open) with the matching guitars below.
@@ -27,10 +27,14 @@ export default function MHeader({ query, onQuery }: Props) {
 
   const openPage = () => {
     if (page) return;
-    setTop(hdrRef.current?.getBoundingClientRect().bottom ?? 64);
     window.history.pushState(window.history.state, '');
     setPage(true);
   };
+
+  // The header is shorter on the search page (search row only), so measure it once that is shown.
+  useLayoutEffect(() => {
+    if (page) setTop(hdrRef.current?.getBoundingClientRect().bottom ?? 64);
+  }, [page]);
 
   useEffect(() => {
     if (!page) return;
