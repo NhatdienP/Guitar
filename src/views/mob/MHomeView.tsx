@@ -16,12 +16,17 @@ export default function MHomeView({ vm }: { vm: any }) {
 <img src="/images/shop-tuong-dan.jpg" alt="Góc shop J.guitar với các cây đàn treo tường" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
 <span style={{ position: "absolute", left: "12px", bottom: "12px", padding: "8px 12px", borderRadius: "999px", background: "rgba(251,248,242,0.94)", fontSize: "12px", fontWeight: "700" }}>★ 4.9 · Setup miễn phí từng cây</span>
 </div>
-<span style={{ textAlign: "center", textWrap: "balance", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#74695d", marginTop: "6px" }}>SHOP SÀI GÒN · TỪ 2014</span>
-<h1 style={{ textAlign: "center", textWrap: "balance", margin: "0", fontSize: "27px", lineHeight: "1.12", fontWeight: "800", letterSpacing: "-0.035em" }}>Đàn Guitar Nhật Bãi Tuyển Chọn</h1>
-<p style={{ textAlign: "center", textWrap: "balance", margin: "-6px 0 0", fontSize: "19px", lineHeight: "1.3", fontWeight: "700", color: "#b0471a", letterSpacing: "-0.02em" }}>Âm Thanh Chuẩn Nhật, Giá Trị Vượt Thời Gian</p>
-<p style={{ textAlign: "center", textWrap: "balance", margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#6b6157" }}>Mỗi cây đàn là một tuyệt phẩm độc bản được tuyển chọn trực tiếp từ Nhật Bản, kiểm định kỹ càng và test âm thực tế trước khi đến tay người chơi.</p>
-<a href="#m-dan-moi-ve" style={{ marginTop: "6px", padding: "14px", borderRadius: "999px", background: "#b0471a", color: "#fff", fontWeight: "700", fontSize: "16px", textAlign: "center", textDecoration: "none" }}>Khám Phá Đàn Mới Về</a>
+<div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "10px 4px 4px" }}>
+<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.16em", color: "#74695d" }}>SHOP SÀI GÒN · TỪ 2014</span>
+<h1 style={{ margin: "12px 0 0", fontSize: "30px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", textWrap: "balance" }}>Đàn Guitar Nhật Bãi Tuyển Chọn</h1>
+<p style={{ margin: "12px 0 0", fontSize: "17px", lineHeight: "1.35", fontWeight: "700", color: "#b0471a", letterSpacing: "-0.015em", textWrap: "balance" }}>Âm Thanh Chuẩn Nhật, Giá Trị Vượt Thời Gian</p>
+<span aria-hidden="true" style={{ width: "36px", height: "2px", borderRadius: "2px", background: "#e2d8c7", margin: "18px 0" }}></span>
+<p style={{ margin: "0", maxWidth: "320px", fontSize: "15.5px", lineHeight: "1.65", color: "#6b6157", textWrap: "pretty" }}>Mỗi cây đàn là một tuyệt phẩm độc bản được tuyển chọn trực tiếp từ Nhật Bản, kiểm định kỹ càng và test âm thực tế trước khi đến tay người chơi.</p>
+</div>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "6px" }}>
+<a href="#m-dan-moi-ve" style={{ padding: "14px", borderRadius: "999px", background: "#b0471a", color: "#fff", fontWeight: "700", fontSize: "16px", textAlign: "center", textDecoration: "none" }}>Khám Phá Đàn Mới Về</a>
 <a href="https://zalo.me/0834777123" target="_blank" rel="noopener" style={{ padding: "13px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "700", fontSize: "16px", textAlign: "center", textDecoration: "none" }}>Tư Vấn Trực Tiếp Zalo</a>
+</div>
 </section>
 <div style={{ borderTop: "1px solid #e2d8c7", borderBottom: "1px solid #e2d8c7", overflow: "hidden", padding: "20px 0" }}>
 <div className="jg-marq" style={{ display: "flex", width: "max-content", gap: "36px", fontSize: "21px", fontWeight: "700", letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>
