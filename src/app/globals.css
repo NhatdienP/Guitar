@@ -985,6 +985,12 @@ button[disabled][aria-busy="true"] {
 
 /* Cart icon in the mobile header: no negative margin, keep it (and its badge) off the screen edge. */
 .jg-mh .jg-cartbtn {
-  width: 36px;
+  width: 30px;
   margin-right: 0;
+}
+
+/* Bottom navigation slides down out of view while scrolling down, back up when scrolling up
+   (class set by src/components/MHeader.tsx). */
+.jg-nav-hide .v-mob nav[aria-label="Thanh điều hướng dưới"] {
+  transform: translateY(100%);
 }

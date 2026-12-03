@@ -37,6 +37,26 @@ export default function MHeader({ query, onQuery }: Props) {
     if (page) setTop(hdrRef.current?.getBoundingClientRect().bottom ?? 64);
   }, [page]);
 
+  // Bottom navigation: hide while scrolling down, show again when scrolling up (or near the top/bottom).
+  useEffect(() => {
+    const root = document.documentElement;
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const atEnd = y + window.innerHeight >= root.scrollHeight - 4;
+      if (y < 60 || atEnd) root.classList.remove('jg-nav-hide');
+      else if (y > last + 6) root.classList.add('jg-nav-hide');
+      else if (y < last - 6) root.classList.remove('jg-nav-hide');
+      else return;
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      root.classList.remove('jg-nav-hide');
+    };
+  }, []);
+
   useEffect(() => {
     if (!page) return;
     const onPop = () => setPage(false);
