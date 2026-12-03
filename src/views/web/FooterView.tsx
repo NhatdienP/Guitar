@@ -11,7 +11,7 @@ export default function FooterView({ vm }: { vm: any }) {
 <div style={{ maxWidth: "1280px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "48px" }}>
 <div className="jg-fg" style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) repeat(2, minmax(0, 1fr))", gap: "40px", alignItems: "start" }}>
 <div className="jg-fb" style={{ display: "flex", flexDirection: "column", gap: "20px", maxWidth: "360px" }}>
-<img src="/images/5cac1cd4a07fc3a45c150383698de507.png" alt="J.guitar – Chuyên guitar nội địa Nhật" style={{ width: "168px", height: "auto", display: "block" }} />
+<Link href="/" aria-label="J.guitar – Trang chủ" style={{ alignSelf: "flex-start", display: "block" }}><img src="/images/5cac1cd4a07fc3a45c150383698de507.png" alt="J.guitar – Chuyên guitar nội địa Nhật" style={{ width: "168px", height: "auto", display: "block" }} /></Link>
 <p className="jg-d" style={{ margin: "0", fontSize: "22px", lineHeight: "1.3", fontWeight: "700", letterSpacing: "-0.02em" }}>Tìm cây đàn của bạn, chúng tôi lo phần còn lại.</p>
 <SocialLinks />
 </div>

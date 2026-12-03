@@ -8,7 +8,7 @@ export default function MFooterView({ vm }: { vm: any }) {
   return (
 <>
 <footer style={{ background: "#2a1e18", color: "#f4eee3", fontFamily: "'Be Vietnam Pro', sans-serif", padding: "52px 20px 32px", display: "flex", flexDirection: "column", gap: "32px" }}>
-<img src="/images/5cac1cd4a07fc3a45c150383698de507.png" alt="J.guitar" style={{ width: "160px", height: "auto", display: "block" }} />
+<Link href="/" aria-label="J.guitar – Trang chủ" style={{ alignSelf: "flex-start", display: "block" }}><img src="/images/5cac1cd4a07fc3a45c150383698de507.png" alt="J.guitar" style={{ width: "160px", height: "auto", display: "block" }} /></Link>
 <h2 style={{ margin: "0", fontSize: "23px", lineHeight: "1.22", fontWeight: "700", letterSpacing: "-0.03em" }}>Tìm cây đàn của bạn, chúng tôi lo phần còn lại.</h2>
 <SocialLinks />
 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "28px 16px" }}>
