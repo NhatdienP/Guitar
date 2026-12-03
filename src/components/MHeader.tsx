@@ -5,12 +5,13 @@ import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import MHeaderView from '@/views/mob/MHeaderView';
 import SearchSuggest from '@/components/SearchSuggest';
+import MFloatContact from '@/components/MFloatContact';
 import { useSearchBox } from '@/lib/useSearchBox';
 
 type Props = { query?: string; onQuery?: (q: string) => void; go?: unknown };
 
 /**
- * Mobile header, two rows: logo, call, Zalo and cart on top; search below.
+ * Mobile header in one row: logo, search, cart. Hotline + Zalo float in a corner (MFloatContact).
  *
  * Search on phones: as soon as the visitor types, the header turns into a full-screen search page
  * (back arrow + the same input, so the keyboard stays open) with the matching guitars below.
@@ -81,6 +82,7 @@ export default function MHeader({ query, onQuery }: Props) {
   return (
     <>
       <MHeaderView vm={vm} />
+      {!page && <MFloatContact />}
       {page &&
         createPortal(
           <div className="jg-msr" style={{ top }}>

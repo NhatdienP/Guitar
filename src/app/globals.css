@@ -942,3 +942,43 @@ button[disabled][aria-busy="true"] {
 }
 .jg-social a:hover { background: #b0471a; border-color: #b0471a; transform: translateY(-2px); }
 .jg-social span { cursor: default; }
+
+/* Floating hotline + Zalo buttons on phones (src/components/MFloatContact.tsx) */
+.jg-fc {
+  position: fixed;
+  z-index: 55; /* above the page, below the header / bottom navigation (60) */
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (max-width: 1099px) {
+  .jg-fc {
+    display: flex;
+  }
+}
+.jg-fc-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(28, 23, 20, 0.22);
+  -webkit-tap-highlight-color: transparent;
+}
+.jg-fc-call {
+  background: #b0471a;
+  color: #fff;
+}
+.jg-fc-zalo {
+  background: #0068ff;
+  color: #fff;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
