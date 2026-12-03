@@ -17,7 +17,7 @@ export default function HeaderView({ vm }: { vm: any }) {
 <Link className={vm.c2} href="/gioi-thieu">Giới thiệu</Link>
 <Link className={vm.c3} href="/lien-he">Liên hệ</Link>
 </nav>
-<form className="jg-sr" onSubmit={vm.submit} role="search" style={{ position: "relative", marginLeft: "auto", display: "flex", alignItems: "center", gap: "10px", width: "280px", flex: "0 1 280px", minWidth: "170px", height: "42px", boxSizing: "border-box", padding: "0 16px", background: "#f4eee3", border: "1px solid #e2d8c7", borderRadius: "12px" }}>
+<form className="jg-sr" onSubmit={vm.submit} role="search" style={{ position: "relative", marginLeft: "auto", display: "flex", alignItems: "center", gap: "10px", width: "280px", flex: "0 1 280px", minWidth: "170px", height: "42px", boxSizing: "border-box", padding: "0 16px", background: "#fff", border: "1px solid #e2d8c7", borderRadius: "12px" }}>
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6157" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
 <label htmlFor="jg-q" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>Tìm model, thương hiệu</label>
 <input id="jg-q" type="search" value={vm.q} onChange={vm.typeQ} onKeyDown={vm.key} onFocus={vm.focus} onBlur={vm.blur} autoComplete="off" aria-autocomplete="list" aria-expanded={!!vm.suggest?.show} placeholder="Tìm model, thương hiệu…" style={{ flex: "1", minWidth: "0", border: "0", outline: "none", background: "transparent", font: "inherit", fontSize: "14px", color: "#1c1714" }} />
