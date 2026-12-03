@@ -149,6 +149,19 @@ button[disabled][aria-busy="true"] {
   object-fit: cover;
   display: block;
 }
+/* Phones: smaller thumbnails, no scrollbar (swipe the row). */
+.jg-gal-thumbs-sm {
+  gap: 8px;
+  scrollbar-width: none;
+}
+.jg-gal-thumbs-sm::-webkit-scrollbar {
+  display: none;
+}
+.jg-gal-thumbs-sm .jg-gal-thumb {
+  flex-basis: 60px;
+  height: 60px;
+  border-radius: 10px;
+}
 .jg-gal-zoom {
   position: fixed;
   inset: 0;

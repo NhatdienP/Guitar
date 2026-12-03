@@ -11,21 +11,22 @@ export default function MHomeView({ vm }: { vm: any }) {
 <>
 <div style={{ width: "100%", fontFamily: "'Be Vietnam Pro', sans-serif", color: "#1c1714", background: "#f4eee3", position: "relative", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
 <div style={{ display: "block", position: "sticky", top: "0", zIndex: "60" }}><MHeader go={vm.go} /></div>
-<section style={{ padding: "8px 20px 40px", display: "flex", flexDirection: "column", gap: "18px" }}>
-<div style={{ position: "relative", height: "200px", borderRadius: "24px", overflow: "hidden", background: "#2a1e18" }}>
+<section style={{ padding: "8px 20px 40px", display: "flex", flexDirection: "column" }}>
+<div style={{ position: "relative", height: "260px", borderRadius: "26px", overflow: "hidden", background: "#2a1e18" }}>
 <img src="/images/shop-tuong-dan.jpg" alt="Góc shop J.guitar với các cây đàn treo tường" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-<span style={{ position: "absolute", left: "12px", bottom: "12px", padding: "8px 12px", borderRadius: "999px", background: "rgba(251,248,242,0.94)", fontSize: "12px", fontWeight: "700" }}>★ 4.9 · Setup miễn phí từng cây</span>
+<span aria-hidden="true" style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(28,23,20,0) 45%, rgba(28,23,20,0.45) 100%)" }}></span>
+<span style={{ position: "absolute", left: "14px", top: "14px", display: "flex", alignItems: "center", gap: "6px", padding: "7px 12px", borderRadius: "999px", background: "rgba(251,248,242,0.94)", backdropFilter: "blur(6px)", fontSize: "12px", fontWeight: "700", color: "#1c1714" }}><span style={{ color: "#e0a526" }}>★</span>4.9 · Setup miễn phí từng cây</span>
 </div>
-<div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "10px 4px 4px" }}>
-<span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: "0.16em", color: "#74695d" }}>SHOP SÀI GÒN · TỪ 2014</span>
-<h1 style={{ margin: "12px 0 0", fontSize: "30px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", textWrap: "balance" }}>Đàn Guitar Nhật Bãi Tuyển Chọn</h1>
-<p style={{ margin: "12px 0 0", fontSize: "17px", lineHeight: "1.35", fontWeight: "700", color: "#b0471a", letterSpacing: "-0.015em", textWrap: "balance" }}>Âm Thanh Chuẩn Nhật, Giá Trị Vượt Thời Gian</p>
-<span aria-hidden="true" style={{ width: "36px", height: "2px", borderRadius: "2px", background: "#e2d8c7", margin: "18px 0" }}></span>
-<p style={{ margin: "0", maxWidth: "320px", fontSize: "15.5px", lineHeight: "1.65", color: "#6b6157", textWrap: "pretty" }}>Mỗi cây đàn là một tuyệt phẩm độc bản được tuyển chọn trực tiếp từ Nhật Bản, kiểm định kỹ càng và test âm thực tế trước khi đến tay người chơi.</p>
+<div style={{ position: "relative", margin: "-64px 12px 0", padding: "24px 20px 26px", borderRadius: "24px", background: "#fbf8f2", border: "1px solid #e2d8c7", boxShadow: "0 18px 40px rgba(28,23,20,0.10)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+<span style={{ padding: "5px 12px", borderRadius: "999px", background: "#fbe9dd", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "12.5px", fontWeight: "600", letterSpacing: "0.16em", color: "#b0471a" }}>SHOP SÀI GÒN · TỪ 2014</span>
+<h1 style={{ margin: "14px 0 0", fontSize: "30px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", textWrap: "balance" }}>Đàn Guitar Nhật Bãi Tuyển Chọn</h1>
+<p style={{ margin: "10px 0 0", fontSize: "16.5px", lineHeight: "1.35", fontWeight: "700", color: "#b0471a", letterSpacing: "-0.015em", textWrap: "balance" }}>Âm Thanh Chuẩn Nhật, Giá Trị Vượt Thời Gian</p>
+<span aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: "8px", margin: "16px 0", color: "#d4c8b4" }}><span style={{ width: "28px", height: "1px", background: "currentColor" }}></span><span style={{ width: "5px", height: "5px", borderRadius: "999px", background: "#b0471a" }}></span><span style={{ width: "28px", height: "1px", background: "currentColor" }}></span></span>
+<p style={{ margin: "0", fontSize: "15px", lineHeight: "1.65", color: "#6b6157", textWrap: "pretty" }}>Mỗi cây đàn là một tuyệt phẩm độc bản được tuyển chọn trực tiếp từ Nhật Bản, kiểm định kỹ càng và test âm thực tế trước khi đến tay người chơi.</p>
 </div>
-<div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "6px" }}>
-<a href="#m-dan-moi-ve" style={{ padding: "14px", borderRadius: "999px", background: "#b0471a", color: "#fff", fontWeight: "700", fontSize: "16px", textAlign: "center", textDecoration: "none" }}>Khám Phá Đàn Mới Về</a>
-<a href="https://zalo.me/0834777123" target="_blank" rel="noopener" style={{ padding: "13px", borderRadius: "999px", background: "#fbf8f2", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "700", fontSize: "16px", textAlign: "center", textDecoration: "none" }}>Tư Vấn Trực Tiếp Zalo</a>
+<div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "22px" }}>
+<a href="#m-dan-moi-ve" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", padding: "15px", borderRadius: "999px", background: "#b0471a", color: "#fff", fontWeight: "700", fontSize: "16px", textDecoration: "none", boxShadow: "0 10px 22px rgba(176,71,26,0.25)" }}>Khám Phá Đàn Mới Về<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></a>
+<a href="https://zalo.me/0834777123" target="_blank" rel="noopener" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "10px", padding: "14px", borderRadius: "999px", background: "#fff", border: "1px solid #e2d8c7", color: "#1c1714", fontWeight: "700", fontSize: "16px", textDecoration: "none" }}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0068ff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5A8.5 8.5 0 1 1 21 12z" /></svg>Tư Vấn Trực Tiếp Zalo</a>
 </div>
 </section>
 <div style={{ borderTop: "1px solid #e2d8c7", borderBottom: "1px solid #e2d8c7", overflow: "hidden", padding: "20px 0" }}>

@@ -6,13 +6,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 type Props = {
   images: string[];
   title: string;
-  /** "web": thumbnails under the photo; "mob": dots, swipe only. */
+  /** Thumbnails under the photo on both; "mob" uses smaller ones. */
   variant: 'web' | 'mob';
   radius: number;
 };
 
 /**
- * Product photo gallery: swipeable (scroll-snap) main frame, arrows, thumbnails or dots,
+ * Product photo gallery: swipeable (scroll-snap) main frame, arrows, thumbnails,
  * and a full-screen viewer. Broken links are dropped so a missing share permission
  * on one Drive photo doesn't leave a hole.
  */
@@ -25,7 +25,19 @@ export default function Gallery({ images, title, variant, radius }: Props) {
   const [idx, setIdx] = useState(0);
   const [zoom, setZoom] = useState(false);
   const track = useRef<HTMLDivElement>(null);
+  const thumbs = useRef<HTMLDivElement>(null);
   const cur = Math.min(idx, n - 1);
+
+  // Keep the current thumbnail visible when the row is wider than the screen.
+  useEffect(() => {
+    const row = thumbs.current;
+    const t = row?.children[cur] as HTMLElement | undefined;
+    if (!row || !t) return;
+    const left = t.offsetLeft - row.offsetLeft;
+    if (left < row.scrollLeft || left + t.offsetWidth > row.scrollLeft + row.clientWidth) {
+      row.scrollTo({ left: left - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }, [cur]);
 
   const go = useCallback(
     (i: number) => {
@@ -110,8 +122,8 @@ export default function Gallery({ images, title, variant, radius }: Props) {
         )}
       </div>
 
-      {n > 1 && variant === 'web' && (
-        <div className="jg-gal-thumbs" role="tablist" aria-label="Chọn ảnh">
+      {n > 1 && (
+        <div ref={thumbs} className={'jg-gal-thumbs' + (variant === 'mob' ? ' jg-gal-thumbs-sm' : '')} role="tablist" aria-label="Chọn ảnh">
           {imgs.map((src, i) => (
             <button
               key={src}
@@ -122,16 +134,8 @@ export default function Gallery({ images, title, variant, radius }: Props) {
               className={'jg-gal-thumb' + (i === cur ? ' on' : '')}
               onClick={() => go(i)}
             >
-              <img src={src} alt="" />
+              <img src={src} alt="" loading="lazy" />
             </button>
-          ))}
-        </div>
-      )}
-
-      {n > 1 && variant === 'mob' && (
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 6 }} aria-hidden="true">
-          {imgs.map((src, i) => (
-            <span key={src} style={{ width: i === cur ? 20 : 6, height: 6, borderRadius: 999, background: i === cur ? '#b0471a' : '#d4c8b4', transition: 'width .2s' }} />
           ))}
         </div>
       )}
