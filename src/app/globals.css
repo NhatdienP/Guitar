@@ -876,6 +876,10 @@ button[disabled][aria-busy="true"] {
 .v-mob .jg-rel-btns { display: none; }
 .v-mob .jg-rel-track { grid-auto-columns: 44%; gap: 12px; margin: 0 -16px; padding: 0 16px 4px; scroll-padding: 0 16px; }
 .v-mob #m-dan-moi-ve .jg-rel-track { margin: 0 -20px; padding: 0 20px 4px; scroll-padding: 0 20px; }
+/* "Đàn mới về" on phones keeps the ‹ › buttons, a bit smaller, on the heading row. */
+.v-mob #m-dan-moi-ve .jg-rel-head { align-items: center; flex-wrap: nowrap; }
+.v-mob #m-dan-moi-ve .jg-rel-btns { display: flex; }
+.v-mob #m-dan-moi-ve .jg-rel-btns button { width: 40px; height: 40px; }
 
 /* Dropdown (components/Dropdown.tsx): the list opens right under the field. */
 .jg-dd { position: relative; }
