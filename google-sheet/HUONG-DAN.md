@@ -75,10 +75,13 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 - **Không đổi tên các cột ở dòng 1** — web dựa vào tên cột để đọc.
 
 ### Mã đàn (cột id) — tự tạo, không sửa được
-- Nhập một cây đàn mới (gõ tên vào cột tên đàn) → cột `id` tự điền mã tạo từ tên, ví dụ *Matsuoka C-40 4/4* → `matsuoka-c-40-4-4`. Mã trùng thì tự thêm `-2`, `-3`…
-- Lỡ gõ hoặc xoá trong ô `id` → Sheet tự trả lại mã cũ. Đổi tên đàn sau này **không** đổi mã, nên link cũ và giỏ hàng của khách vẫn đúng.
-- **Xoá một cây đàn:** chuột phải vào số dòng bên trái → **Xoá hàng** (gọn nhất). Hoặc chọn cả dòng rồi bấm Delete: khi dòng chỉ còn lại mỗi mã, mã cũng tự xoá theo. Muốn tạm ẩn đàn khỏi web mà không xoá thì dùng cột `hien_thi`.
-- Bật lần đầu (chỉ 1 lần, sau khi dán Code.gs mới): menu **J.guitar → Tạo mã đàn còn thiếu & khoá cột id**. Google sẽ hỏi quyền, bấm cho phép. Lệnh này tạo mã cho các dòng còn trống, khoá cột `id` (người được chia sẻ Sheet không sửa được) và bật tự tạo mã cả khi người khác nhập đàn.
+- Mã có dạng chữ + số liền nhau: **JG0001, JG0002, JG0003…** Nhập một cây đàn mới (gõ vào bất kỳ ô nào của dòng mới) → cột `id` tự điền số tiếp theo. Số của đàn đã xoá không bị cấp lại.
+- Trang đàn trên web có đường dẫn dạng `/san-pham/jg0001`.
+- Lỡ gõ hoặc xoá trong ô `id` → Sheet tự trả lại mã cũ. Đổi tên đàn **không** đổi mã, nên link và giỏ hàng của khách vẫn đúng.
+- **Xoá một cây đàn:** chuột phải vào số dòng bên trái → **Xoá hàng** (gọn nhất). Hoặc chọn cả dòng rồi bấm Delete: dòng chỉ còn mỗi mã thì mã tự xoá theo. Muốn tạm ẩn đàn khỏi web mà không xoá thì dùng cột `hien_thi`.
+- **Bật lần đầu** (sau khi dán Code.gs mới, tải lại trang Sheet):
+  1. Menu **J.guitar → Đánh số lại toàn bộ mã đàn (JG0001…)** → **Yes**: đổi mọi mã cũ (dạng `matsuoka-c-40-4-4`) sang JG0001… theo thứ tự dòng. Chỉ cần làm 1 lần; link cũ của các trang đàn sẽ đổi.
+  2. Menu **J.guitar → Tạo mã đàn còn thiếu & khoá cột id**: Google hỏi quyền → cho phép. Lệnh này dọn mã thừa, cấp mã cho dòng còn trống, khoá cột `id` và bật tự tạo mã cả khi người khác nhập đàn.
 
 ### Khuyến mãi (giảm giá theo %)
 Sheet `sanpham_guitar` của shop **đã có sẵn 2 cột này** (F `Khuyến mãi (%)`, G `Giá mới` có công thức đến dòng 200). Các bước dưới chỉ cần khi tạo Sheet mới.

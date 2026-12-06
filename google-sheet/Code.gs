@@ -178,12 +178,15 @@ function sortOrdersNow() {
 
 // ---------------------------------------------------------------------------
 // Mã đàn (cột id, tab SanPham): website dùng làm đường dẫn /san-pham/<id> và mã trong giỏ hàng,
-// nên mã phải cố định. Nhập tên đàn mới → mã tự tạo từ tên (giống cách website tạo);
-// sửa hoặc xoá ô id → tự trả lại mã cũ. Cột id được khoá: người khác không sửa được.
+// nên mã phải cố định. Mã có dạng chữ + số liền nhau: JG0001, JG0002… tăng dần, không dùng lại
+// số của đàn đã xoá. Nhập đàn mới → mã tự tạo; sửa hoặc xoá ô id → tự trả lại mã cũ;
+// xoá hết nội dung dòng → mã xoá theo. Cột id được khoá: người khác không sửa được.
 // ---------------------------------------------------------------------------
-var NAME_HEADER_KEYS = ['ten', 'ten_dan', 'ten_san_pham'];
+var ID_PREFIX = 'JG';
+var ID_DIGITS = 4;
+var ID_RE = new RegExp('^' + ID_PREFIX + '(\\d+)$', 'i');
+var ID_HEADER_KEYS = ['id', 'ma_dan', 'ma'];
 
-/** "Matsuoka C-40 4/4" → "matsuoka-c-40-4-4" (cùng quy tắc với website, src/lib/products.ts). */
 function slugify_(s) {
   return String(s == null ? '' : s)
     .normalize('NFD')
@@ -195,60 +198,93 @@ function slugify_(s) {
     .replace(/^-+|-+$/g, '');
 }
 
-/** Vị trí cột id và cột tên đàn trong tab SanPham (theo dòng tiêu đề). */
-function productCols_(sh) {
+function formatId_(n) {
+  var s = String(n);
+  while (s.length < ID_DIGITS) s = '0' + s;
+  return ID_PREFIX + s;
+}
+
+/** Cột id trong tab SanPham (theo dòng tiêu đề: "id", "Mã đàn" hoặc "Mã"). 0 nếu không có. */
+function idCol_(sh) {
   var lastCol = sh.getLastColumn();
-  if (!lastCol) return null;
+  if (!lastCol) return 0;
   var heads = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) {
     return slugify_(h).replace(/-/g, '_');
   });
-  var idCol = heads.indexOf('id') + 1;
-  var nameCol = 0;
-  NAME_HEADER_KEYS.some(function (k) {
-    var i = heads.indexOf(k);
-    if (i >= 0) nameCol = i + 1;
-    return i >= 0;
-  });
-  return idCol && nameCol ? { id: idCol, name: nameCol } : null;
+  for (var i = 0; i < ID_HEADER_KEYS.length; i++) {
+    var c = heads.indexOf(ID_HEADER_KEYS[i]);
+    if (c >= 0) return c + 1;
+  }
+  return 0;
 }
 
-/** Điền mã cho các dòng có tên đàn mà chưa có id. Mã trùng thì thêm -2, -3… Trả về số mã đã tạo. */
-function fillMissingIds_(sh, cols) {
+/** Dòng có dữ liệu đàn (ngoài cột id) hay không. */
+function hasData_(row, idIdx) {
+  return row.some(function (v, c) { return c !== idIdx && String(v).trim() !== ''; });
+}
+
+/** Số lớn nhất đã từng cấp (nhớ cả số của đàn đã xoá, để không cấp lại). */
+function lastIdNo_(ids) {
+  var props = PropertiesService.getDocumentProperties();
+  var n = Number(props.getProperty('LAST_ID_NO')) || 0;
+  ids.forEach(function (v) {
+    var m = String(v).trim().match(ID_RE);
+    if (m) n = Math.max(n, Number(m[1]));
+  });
+  return n;
+}
+
+function saveLastIdNo_(n) {
+  PropertiesService.getDocumentProperties().setProperty('LAST_ID_NO', String(n));
+}
+
+/** Cấp mã mới cho các dòng có dữ liệu mà chưa có id. Trả về số mã đã cấp. */
+function fillMissingIds_(sh, col) {
   var n = sh.getLastRow() - 1;
   if (n < 1) return 0;
-  var ids = sh.getRange(2, cols.id, n, 1).getValues();
-  var names = sh.getRange(2, cols.name, n, 1).getValues();
-  var used = {};
-  ids.forEach(function (r) {
-    var v = String(r[0]).trim();
-    if (v) used[v] = true;
-  });
+  var rows = sh.getRange(2, 1, n, sh.getLastColumn()).getValues();
+  var ids = rows.map(function (r) { return [r[col - 1]]; });
+  var no = lastIdNo_(ids.map(function (r) { return r[0]; }));
   var made = 0;
   for (var i = 0; i < n; i++) {
-    if (String(ids[i][0]).trim() || !String(names[i][0]).trim()) continue;
-    var base = slugify_(names[i][0]) || 'dan';
-    var id = base;
-    for (var k = 2; used[id]; k++) id = base + '-' + k;
-    used[id] = true;
-    ids[i][0] = id;
+    if (String(ids[i][0]).trim() || !hasData_(rows[i], col - 1)) continue;
+    ids[i][0] = formatId_(++no);
     made++;
   }
-  if (made) sh.getRange(2, cols.id, n, 1).setValues(ids);
+  if (made) {
+    sh.getRange(2, col, n, 1).setValues(ids);
+    saveLastIdNo_(no);
+  }
   return made;
+}
+
+/** Dòng chỉ còn mỗi mã (đàn đã bị xoá nội dung) → xoá luôn mã. */
+function clearOrphanIds_(sh, col, fromRow, toRow) {
+  var last = Math.min(toRow, sh.getLastRow());
+  if (last < fromRow) return 0;
+  var rows = sh.getRange(fromRow, 1, last - fromRow + 1, sh.getLastColumn()).getValues();
+  var cleared = 0;
+  rows.forEach(function (row, i) {
+    if (String(row[col - 1]).trim() && !hasData_(row, col - 1)) {
+      sh.getRange(fromRow + i, col).setValue('');
+      cleared++;
+    }
+  });
+  return cleared;
 }
 
 function handleProductEdit_(e) {
   var r = e && e.range;
   var sh = r && r.getSheet();
   if (!sh || sh.getName() !== PRODUCT_SHEET || r.getLastRow() < 2) return;
-  var cols = productCols_(sh);
-  if (!cols) return;
+  var col = idCol_(sh);
+  if (!col) return;
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
   try {
-    var touchesId = r.getColumn() <= cols.id && r.getLastColumn() >= cols.id && r.getRow() >= 2;
-    if (touchesId && r.getNumRows() === 1 && r.getNumColumns() === 1) {
-      // Gõ / xoá thẳng trong ô id: trả lại mã cũ (ô đang trống thì để hàm bên dưới tạo mã).
+    var oneCell = r.getNumRows() === 1 && r.getNumColumns() === 1;
+    if (oneCell && r.getColumn() === col && r.getRow() >= 2) {
+      // Gõ / xoá thẳng trong ô id: trả lại mã cũ.
       var cur = String(r.getValue()).trim();
       var old = e.oldValue === undefined ? '' : String(e.oldValue).trim();
       if (cur !== old) {
@@ -256,28 +292,11 @@ function handleProductEdit_(e) {
         toast_('Mã đàn (cột id) được tạo tự động và không sửa được.');
       }
     }
-    clearOrphanIds_(sh, cols, Math.max(2, r.getRow()), r.getLastRow());
-    fillMissingIds_(sh, cols);
+    clearOrphanIds_(sh, col, Math.max(2, r.getRow()), r.getLastRow());
+    fillMissingIds_(sh, col);
   } finally {
     lock.releaseLock();
   }
-}
-
-/**
- * Xoá đàn bằng cách xoá nội dung cả dòng (hoặc mọi ô trừ id): dòng chỉ còn mỗi mã thì xoá luôn mã,
- * để Sheet không còn dòng "mồ côi". Cách gọn nhất vẫn là chuột phải số dòng → Xoá hàng.
- */
-function clearOrphanIds_(sh, cols, fromRow, toRow) {
-  var last = Math.min(toRow, sh.getLastRow());
-  if (last < fromRow) return;
-  var width = sh.getLastColumn();
-  var rows = sh.getRange(fromRow, 1, last - fromRow + 1, width).getValues();
-  rows.forEach(function (row, i) {
-    var id = String(row[cols.id - 1]).trim();
-    if (!id) return;
-    var other = row.some(function (v, c) { return c !== cols.id - 1 && String(v).trim() !== ''; });
-    if (!other) sh.getRange(fromRow + i, cols.id).setValue('');
-  });
 }
 
 /** Trigger cài bằng setupProductIds: chạy với quyền chủ Sheet, nên vẫn tạo được mã khi người khác nhập đàn. */
@@ -289,36 +308,68 @@ function productIdsOnEdit(e) {
   }
 }
 
+function productSheet_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(PRODUCT_SHEET);
+  if (!sh) throw new Error('Không tìm thấy tab ' + PRODUCT_SHEET);
+  var col = idCol_(sh);
+  if (!col) throw new Error('Tab ' + PRODUCT_SHEET + ' cần có cột tiêu đề "id".');
+  return { sh: sh, col: col };
+}
+
 /**
- * Chạy 1 lần (menu J.guitar → Tạo mã đàn còn thiếu & khoá cột id):
- * tạo mã cho các dòng chưa có, khoá cột id (chỉ chủ Sheet sửa được), và bật trigger tự tạo mã.
+ * Menu J.guitar → Tạo mã đàn còn thiếu & khoá cột id (chạy 1 lần, chạy lại cũng không sao):
+ * dọn mã thừa, cấp mã cho dòng chưa có, khoá cột id (chỉ chủ Sheet sửa được), bật trigger tự tạo mã.
  */
 function setupProductIds() {
+  var p = productSheet_();
+  var cleared = clearOrphanIds_(p.sh, p.col, 2, p.sh.getLastRow());
+  var made = fillMissingIds_(p.sh, p.col);
+  protectIdColumn_(p.sh, p.col);
+
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(PRODUCT_SHEET);
-  if (!sh) throw new Error('Không tìm thấy tab ' + PRODUCT_SHEET);
-  var cols = productCols_(sh);
-  if (!cols) throw new Error('Tab ' + PRODUCT_SHEET + ' cần có cột "id" và cột tên đàn ("ten" hoặc "Tên đàn").');
-
-  var made = fillMissingIds_(sh, cols);
-
-  var desc = 'Mã đàn – tự tạo, không sửa';
-  sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach(function (p) {
-    if (p.getDescription() === desc) p.remove();
-  });
-  var prot = sh.getRange(1, cols.id, sh.getMaxRows(), 1).protect().setDescription(desc);
-  prot.setWarningOnly(false);
-  var me = Session.getEffectiveUser();
-  prot.addEditor(me);
-  prot.removeEditors(prot.getEditors().filter(function (u) { return u.getEmail() !== me.getEmail(); }));
-  if (prot.canDomainEdit()) prot.setDomainEdit(false);
-
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'productIdsOnEdit') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('productIdsOnEdit').forSpreadsheet(ss).onEdit().create();
 
-  toast_('Đã tạo ' + made + ' mã đàn còn thiếu và khoá cột id.');
+  toast_('Đã cấp ' + made + ' mã mới, xoá ' + cleared + ' mã thừa và khoá cột id.');
+}
+
+/**
+ * Menu J.guitar → Đánh số lại toàn bộ mã đàn: đổi mọi mã sang JG0001, JG0002… theo thứ tự dòng.
+ * Link cũ của từng cây đàn sẽ đổi theo, nên chỉ dùng 1 lần khi chuyển sang kiểu mã mới.
+ */
+function renumberAllIds() {
+  var ui = SpreadsheetApp.getUi();
+  var ok = ui.alert(
+    'Đánh số lại toàn bộ mã đàn?',
+    'Mọi cây đàn sẽ nhận mã mới JG0001, JG0002… theo thứ tự dòng. Đường dẫn cũ của các trang đàn sẽ không dùng được nữa.',
+    ui.ButtonSet.YES_NO
+  );
+  if (ok !== ui.Button.YES) return;
+  var p = productSheet_();
+  var n = p.sh.getLastRow() - 1;
+  if (n < 1) return;
+  var rows = p.sh.getRange(2, 1, n, p.sh.getLastColumn()).getValues();
+  var no = 0;
+  var ids = rows.map(function (r) { return [hasData_(r, p.col - 1) ? formatId_(++no) : '']; });
+  p.sh.getRange(2, p.col, n, 1).setValues(ids);
+  saveLastIdNo_(no);
+  protectIdColumn_(p.sh, p.col);
+  toast_('Đã đánh số lại ' + no + ' mã đàn (JG0001 → ' + formatId_(no) + ').');
+}
+
+function protectIdColumn_(sh, col) {
+  var desc = 'Mã đàn – tự tạo, không sửa';
+  sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach(function (pr) {
+    if (pr.getDescription() === desc) pr.remove();
+  });
+  var prot = sh.getRange(1, col, sh.getMaxRows(), 1).protect().setDescription(desc);
+  prot.setWarningOnly(false);
+  var me = Session.getEffectiveUser();
+  prot.addEditor(me);
+  prot.removeEditors(prot.getEditors().filter(function (u) { return u.getEmail() !== me.getEmail(); }));
+  if (prot.canDomainEdit()) prot.setDomainEdit(false);
 }
 
 // ---------------------------------------------------------------------------
@@ -341,6 +392,7 @@ function onOpen() {
     .addItem('Bật tự động lưu trữ mỗi đêm', 'installArchiveTrigger')
     .addSeparator()
     .addItem('Tạo mã đàn còn thiếu & khoá cột id', 'setupProductIds')
+    .addItem('Đánh số lại toàn bộ mã đàn (JG0001…)', 'renumberAllIds')
     .addToUi();
 }
 
