@@ -131,7 +131,21 @@ const HEADER_ALIASES: Record<string, string> = {
   gia_khuyen_mai: 'gia_moi',
   gia_sau_giam: 'gia_moi',
   gia_sau_khuyen_mai: 'gia_moi',
+  ton: 'ton_kho',
+  kho: 'ton_kho',
+  so_luong: 'ton_kho',
+  so_luong_ton: 'ton_kho',
+  so_luong_ton_kho: 'ton_kho',
+  con_lai: 'ton_kho',
 };
+
+/** Stock: empty → null (not tracked); "2", 2, "2 cây" → 2; negative → 0. */
+function parseStock(v: unknown): number | null {
+  const s = str(v);
+  if (!s) return null;
+  const n = parseInt(s.replace(/[^\d-]/g, ''), 10);
+  return Number.isFinite(n) ? Math.max(0, n) : null;
+}
 
 function normalizeRow(r: Row): Row {
   const out: Row = {};
@@ -172,6 +186,7 @@ export function rowsToProducts(rows: Row[]): Product[] {
       imgs,
       video: videoUrl(r.video),
       featured: featuredPos(r.moi_ve),
+      stock: parseStock(r.ton_kho),
       specs: SPEC_COLS.map((c, i) => ({ k: SPEC_LABELS[i], v: str(r[c]) })).filter((s) => s.v),
       points: str(r.diem_noi_bat)
         .split('|')

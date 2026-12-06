@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fmt } from '@/lib/data';
+import { fmt, maxQty } from '@/lib/data';
 import { getProducts } from '@/lib/products';
 
 /**
@@ -24,7 +24,6 @@ export async function POST(req: Request) {
   // Honeypot: real visitors never see this field; pretend success so bots don't retry.
   if (str(body.website, 200)) return NextResponse.json({ ok: true });
 
-  const MAX_QTY = 10;
   const wanted = Array.isArray(body.items) ? (body.items as unknown[]).slice(0, 30) : [];
   const items: { id: string; title: string; type: string; price: number; priceText: string; qty: number }[] = [];
   if (wanted.length) {
@@ -32,8 +31,13 @@ export async function POST(req: Request) {
     for (const w of wanted) {
       const it = (w || {}) as { id?: unknown; qty?: unknown };
       const p = typeof it.id === 'string' ? byId.get(it.id) : undefined;
-      const qty = Math.max(1, Math.min(MAX_QTY, Math.floor(Number(it.qty)) || 1));
-      if (p && !items.some((x) => x.id === p.id)) items.push({ id: p.id, title: p.title, type: p.type, price: p.price, priceText: p.priceText, qty });
+      if (!p) continue;
+      const max = maxQty(p);
+      if (max === 0) {
+        return NextResponse.json({ ok: false, error: `${p.title} vừa hết hàng, vui lòng xoá khỏi giỏ.` }, { status: 409 });
+      }
+      const qty = Math.max(1, Math.min(max, Math.floor(Number(it.qty)) || 1));
+      if (!items.some((x) => x.id === p.id)) items.push({ id: p.id, title: p.title, type: p.type, price: p.price, priceText: p.priceText, qty });
     }
   }
   const total = items.reduce((n, it) => n + it.price * it.qty, 0);

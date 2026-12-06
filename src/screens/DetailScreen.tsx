@@ -5,9 +5,9 @@ import Link from 'next/link';
 import ChiTietView from '@/views/web/ChiTietView';
 import MChiTietView from '@/views/mob/MChiTietView';
 import { QtyStepper } from '@/components/CartBits';
-import { cart, MAX_QTY } from '@/lib/cart';
+import { cart } from '@/lib/cart';
 import { flyToCart } from '@/lib/flyToCart';
-import type { Product } from '@/lib/data';
+import { maxQty, type Product } from '@/lib/data';
 
 const TRUST = [
   { t: 'Giao toàn quốc', d: 'Kiểm tra trước khi nhận' },
@@ -19,7 +19,9 @@ const TRUST = [
 /** Product page: quantity and "Thêm vào giỏ" (checkout happens on /gio-hang). */
 function useDetail(p: Product, products: Product[], onAdded: (n: number) => void) {
   const [qty, setQty] = useState(1);
-  const clampQty = (n: number) => setQty(Math.max(1, Math.min(MAX_QTY, n)));
+  const max = maxQty(p);
+  const soldOut = max === 0;
+  const clampQty = (n: number) => setQty(Math.max(1, Math.min(max, n)));
 
   return {
     yes: true,
@@ -31,12 +33,22 @@ function useDetail(p: Product, products: Product[], onAdded: (n: number) => void
     yt: p.video,
     hasVideo: !!p.video,
     trust: TRUST,
-    qtyEl: <QtyStepper value={qty} onChange={clampQty} />,
+    soldOut,
+    addLabel: soldOut ? 'Hết hàng' : 'Thêm vào giỏ',
+    qtyEl: soldOut ? (
+      <span className="jg-stock jg-stock-out">Tạm hết hàng · nhắn Zalo để được báo khi có lại</span>
+    ) : (
+      <span className="jg-stock-row">
+        <QtyStepper value={Math.min(qty, max)} onChange={clampQty} max={max} />
+        {p.stock != null && <span className="jg-stock">Còn {p.stock} cây</span>}
+      </span>
+    ),
     // The guitar photo flies from the button into the cart icon; the count goes up when it lands.
     addToCart: (e: MouseEvent<HTMLElement>) => {
-      const n = qty;
+      if (soldOut) return;
+      const n = Math.min(qty, max);
       flyToCart(e.currentTarget, p.img).then(() => {
-        cart.add(p.id, n);
+        cart.add(p.id, n, max);
         onAdded(n);
       });
     },

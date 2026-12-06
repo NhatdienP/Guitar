@@ -11,10 +11,10 @@ import MFooter from '@/components/MFooter';
 import MBottomNavCart from '@/components/MBottomNavCart';
 import { QtyStepper } from '@/components/CartBits';
 import { cart, useCart } from '@/lib/cart';
-import { fmt, type Product } from '@/lib/data';
+import { fmt, maxQty, type Product } from '@/lib/data';
 
 type Form = { name: string; phone: string; ship: string; addr: string; note: string };
-type Row = { p: Product; qty: number };
+type Row = { p: Product; qty: number; max: number };
 type Done = { name: string; phone: string; rows: Row[]; total: number };
 
 const SHIP = ['Giao tận nơi', 'Nhận tại shop'];
@@ -27,8 +27,20 @@ function useCheckout(products: Product[], onDone: (d: Done) => void) {
   const byId = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
   const rows: Row[] = lines.flatMap((l) => {
     const p = byId.get(l.id);
-    return p ? [{ p, qty: l.qty }] : [];
+    if (!p) return [];
+    const max = maxQty(p);
+    return [{ p, qty: max > 0 ? Math.min(l.qty, max) : l.qty, max }];
   });
+  const soldOut = rows.filter((r) => r.max === 0);
+
+  // Stock went down since the guitar was added: bring the saved quantity down to what is left.
+  useEffect(() => {
+    lines.forEach((l) => {
+      const p = byId.get(l.id);
+      const max = p ? maxQty(p) : 0;
+      if (p && max > 0 && l.qty > max) cart.setQty(l.id, max, max);
+    });
+  }, [lines, byId]);
   const total = rows.reduce((s, r) => s + r.p.price * r.qty, 0);
   const count = rows.reduce((s, r) => s + r.qty, 0);
 
@@ -46,7 +58,9 @@ function useCheckout(products: Product[], onDone: (d: Done) => void) {
     if (sending || !rows.length) return;
     const phone = f.phone.replace(/\s/g, '');
     const needAddr = f.ship && f.ship !== 'Nhận tại shop';
-    const problem = !f.name.trim()
+    const problem = soldOut.length
+      ? `${soldOut.map((r) => r.p.title).join(', ')} đã hết hàng, vui lòng xoá khỏi giỏ trước khi đặt.`
+      : !f.name.trim()
       ? 'Vui lòng nhập họ và tên.'
       : !/^0\d{9}$/.test(phone)
         ? 'Số điện thoại cần đủ 10 số, bắt đầu bằng 0.'
@@ -89,7 +103,7 @@ function useCheckout(products: Product[], onDone: (d: Done) => void) {
     setErr('');
   };
 
-  return { rows, total, count, f, set, setShip, err, sending, submit, hp, needAddr: f.ship !== 'Nhận tại shop' };
+  return { rows, soldOut, total, count, f, set, setShip, err, sending, submit, hp, needAddr: f.ship !== 'Nhận tại shop' };
 }
 
 type VM = ReturnType<typeof useCheckout>;
@@ -97,8 +111,8 @@ type VM = ReturnType<typeof useCheckout>;
 function Items({ vm, mob }: { vm: VM; mob: boolean }) {
   return (
     <ul className="jg-cart-list">
-      {vm.rows.map(({ p, qty }) => (
-        <li key={p.id} className="jg-cart-row">
+      {vm.rows.map(({ p, qty, max }) => (
+        <li key={p.id} className={'jg-cart-row' + (max === 0 ? ' jg-cart-out' : '')}>
           <Link href={`/san-pham/${p.id}`} className="jg-cart-img">
             <img src={p.img} alt={p.title} />
           </Link>
@@ -109,8 +123,13 @@ function Items({ vm, mob }: { vm: VM; mob: boolean }) {
             <span className="jg-cart-meta">
               {p.type} · {p.brand} · {p.priceText}
             </span>
+            {max === 0 ? (
+              <span className="jg-stock jg-stock-out">Đã hết hàng</span>
+            ) : (
+              p.stock != null && p.stock <= 3 && <span className="jg-stock">Còn {p.stock} cây</span>
+            )}
             <div className="jg-cart-act">
-              <QtyStepper value={qty} onChange={(n) => cart.setQty(p.id, n)} size="sm" />
+              {max > 0 && <QtyStepper value={qty} onChange={(n) => cart.setQty(p.id, n, max)} size="sm" max={max} />}
               <button type="button" className="jg-cart-rm" onClick={() => cart.remove(p.id)}>
                 Xoá
               </button>

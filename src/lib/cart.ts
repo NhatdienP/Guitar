@@ -8,7 +8,9 @@ import { useSyncExternalStore } from 'react';
  */
 export type CartLine = { id: string; qty: number };
 
-export const MAX_QTY = 10;
+import { MAX_QTY } from '@/lib/data';
+
+export { MAX_QTY };
 const KEY = 'jg-cart';
 const EMPTY: CartLine[] = [];
 
@@ -58,13 +60,16 @@ function subscribe(cb: () => void) {
 }
 
 export const cart = {
-  add(id: string, qty = 1) {
+  /** `max`: stock limit for this guitar (see maxQty in data.ts). */
+  add(id: string, qty = 1, max = MAX_QTY) {
+    if (max <= 0) return;
     const cur = get();
     const found = cur.find((l) => l.id === id);
-    save(found ? cur.map((l) => (l.id === id ? { id, qty: clamp(l.qty + qty) } : l)) : [...cur, { id, qty: clamp(qty) }]);
+    const next = (n: number) => Math.min(max, clamp(n));
+    save(found ? cur.map((l) => (l.id === id ? { id, qty: next(l.qty + qty) } : l)) : [...cur, { id, qty: next(qty) }]);
   },
-  setQty(id: string, qty: number) {
-    save(get().map((l) => (l.id === id ? { id, qty: clamp(qty) } : l)));
+  setQty(id: string, qty: number, max = MAX_QTY) {
+    save(get().map((l) => (l.id === id ? { id, qty: Math.max(1, Math.min(max, clamp(qty))) } : l)));
   },
   remove(id: string) {
     save(get().filter((l) => l.id !== id));

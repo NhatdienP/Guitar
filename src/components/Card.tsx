@@ -28,6 +28,7 @@ export default function Card({ item, compact = false }: Props) {
             -{item.discount}%
           </span>
         )}
+        {item.stock === 0 && <span className="jg-card-out">Hết hàng</span>}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '0 4px' }}>
         <div style={{ fontFamily: "'Bricolage Grotesque', 'Be Vietnam Pro', sans-serif", fontSize: c ? 14 : 16, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.25 }}>

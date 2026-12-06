@@ -12,14 +12,14 @@ const BagIcon = ({ size = 18 }: { size?: number }) => (
 );
 
 /** "− 1 +" quantity control. */
-export function QtyStepper({ value, onChange, size = 'md' }: { value: number; onChange: (n: number) => void; size?: 'md' | 'sm' }) {
+export function QtyStepper({ value, onChange, size = 'md', max = MAX_QTY }: { value: number; onChange: (n: number) => void; size?: 'md' | 'sm'; max?: number }) {
   return (
     <div className={`jg-qty jg-qty-${size}`} role="group" aria-label="Số lượng">
       <button type="button" onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label="Bớt 1">
         −
       </button>
       <span aria-live="polite">{value}</span>
-      <button type="button" onClick={() => onChange(value + 1)} disabled={value >= MAX_QTY} aria-label="Thêm 1">
+      <button type="button" onClick={() => onChange(value + 1)} disabled={value >= max} aria-label="Thêm 1">
         +
       </button>
     </div>

@@ -53,7 +53,7 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 
 | Cột | Bắt buộc | Ghi chú |
 | --- | --- | --- |
-| `id` | không | Mã đàn, dùng làm đường dẫn trang đàn (`/san-pham/<id>`). **Tự tạo từ tên** khi bạn nhập đàn mới, và **không sửa được** (xem mục "Mã đàn" bên dưới). |
+| `id` | không | Mã đàn dạng `JG0001`, dùng làm đường dẫn trang đàn (`/san-pham/jg0001`). **Tự tạo** khi bạn nhập đàn mới, và **không sửa được** (xem mục "Mã đàn" bên dưới). |
 | `ten` | **có** | Tên đàn |
 | `hang` | nên có | Thương hiệu — dùng cho bộ lọc |
 | `loai` | nên có | `Acoustic`, `Classic` hoặc `Phụ kiện` |
@@ -67,6 +67,7 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 | `video` | | Link video test âm thanh (YouTube, Facebook, TikTok…). Có link thì trang chi tiết hiện nút **Xem video test âm thanh**; để trống thì nút bị ẩn |
 | `diem_noi_bat` | | Các nhãn cách nhau bởi dấu `\|`, ví dụ `Mặt gỗ nguyên tấm \| Có EQ` |
 | `hien_thi` | | `FALSE` để tạm ẩn đàn (đã bán, đang sửa…). Trống hoặc `TRUE` = hiện |
+| `ton_kho` | | Số cây shop còn. Khách chỉ chọn được tối đa số này (và không quá 10); trang đàn hiện "Còn N cây". Ghi `0` = **Hết hàng**: đàn vẫn hiện trên web nhưng không thêm vào giỏ được. **Để trống = không giới hạn** (như trước). Tên cột cũng có thể là "Tồn kho" hoặc "Số lượng". Bán xong nhớ giảm số này |
 
 - **Thêm đàn:** chèn 1 dòng mới (ở trên cùng nếu là đàn mới về), điền các cột.
 - **Sửa giá / mô tả:** sửa trực tiếp ô đó.

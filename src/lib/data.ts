@@ -25,6 +25,8 @@ export type Product = {
   video: string;
   /** Position in the home page "Đàn mới về" slider (1 = first); null = not picked. */
   featured: number | null;
+  /** Units in stock (Sheet column "ton_kho"); null = not tracked (no limit), 0 = sold out. */
+  stock: number | null;
   desc: string;
   specs: Spec[];
   points: string[];
@@ -33,11 +35,19 @@ export type Product = {
 
 const SPEC = ['Dáng đàn', 'Mặt đàn', 'Lưng và hông', 'Cần đàn', 'Pickup / EQ', 'Hoàn thiện'];
 
+/** Most units of one guitar a visitor can put in the cart / order. */
+export const MAX_QTY = 10;
+
+/** How many of this guitar can be ordered: the stock if tracked, never more than MAX_QTY. 0 = sold out. */
+export function maxQty(p: Pick<Product, 'stock'>) {
+  return p.stock == null ? MAX_QTY : Math.max(0, Math.min(MAX_QTY, p.stock));
+}
+
 export function fmt(n: number) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
 }
 
-type Raw = Omit<Product, 'priceText' | 'oldPrice' | 'oldPriceText' | 'discount' | 'specs' | 'rank' | 'imgs' | 'video' | 'featured'> & { specs: string[] };
+type Raw = Omit<Product, 'priceText' | 'oldPrice' | 'oldPriceText' | 'discount' | 'specs' | 'rank' | 'imgs' | 'video' | 'featured' | 'stock'> & { specs: string[] };
 
 const RAW: Raw[] = [
   {
@@ -1008,6 +1018,7 @@ export const products: Product[] = RAW.map((r, i) => ({
   imgs: [r.img],
   video: '',
   featured: i < 12 ? i + 1 : null,
+  stock: null,
   specs: r.specs.map((v, k) => ({ k: SPEC[k], v })),
   rank: i,
 }));
