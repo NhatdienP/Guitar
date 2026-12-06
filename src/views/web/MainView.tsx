@@ -14,7 +14,7 @@ export default function MainView({ vm }: { vm: any }) {
 <section style={{ padding: "32px 24px 80px" }}>
 <div className="jg-2col" style={{ maxWidth: "1280px", margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0, 1.15fr) minmax(0, 1fr)", gap: "44px", alignItems: "center" }}>
 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "22px" }}>
-<span style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "8px 16px", border: "1px solid #e2d8c7", borderRadius: "999px", background: "#fbf8f2", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}><span style={{ width: "7px", height: "7px", borderRadius: "999px", background: "#b0471a" }}></span>SHOP SÀI GÒN · SINCE 2014</span>
+<span style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "8px 16px", border: "1px solid #e2d8c7", borderRadius: "999px", background: "#fbf8f2", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "14px", fontWeight: "600", letterSpacing: "0.12em", color: "#6b6157" }}><span style={{ width: "7px", height: "7px", borderRadius: "999px", background: "#b0471a" }}></span>SHOP SÀI GÒN · SINCE 2020</span>
 <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
 <h1 className="jg-h1" style={{ margin: "0", fontSize: "40px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", whiteSpace: "nowrap" }}>Đàn Guitar Nhật Bãi Tuyển Chọn</h1>
 <p style={{ margin: "0", fontSize: "21px", fontWeight: "700", letterSpacing: "-0.02em", color: "#b0471a" }}>Âm Thanh Chuẩn Nhật, Giá Trị Vượt Thời Gian</p>

@@ -17,7 +17,7 @@ export default function MHomeView({ vm }: { vm: any }) {
 <span aria-hidden="true" style={{ position: "absolute", inset: "0", background: "linear-gradient(rgba(28,23,20,0.05) 0%, rgba(28,23,20,0.35) 35%, rgba(28,23,20,0.92) 78%)" }}></span>
 <span style={{ position: "absolute", left: "16px", top: "16px", padding: "7px 12px", borderRadius: "999px", background: "rgba(251,248,242,0.94)", fontSize: "12px", fontWeight: "700", color: "#1c1714" }}><span style={{ color: "#e0a526" }}>★</span> 4.9 · Setup miễn phí từng cây</span>
 <div style={{ position: "relative", padding: "0 22px 26px", display: "flex", flexDirection: "column", alignItems: "flex-start", color: "#fff" }}>
-<span style={{ padding: "5px 11px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.35)", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "12.5px", fontWeight: "600", letterSpacing: "0.16em", color: "rgba(255,255,255,0.9)" }}>SHOP SÀI GÒN · TỪ 2014</span>
+<span style={{ padding: "5px 11px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.35)", fontFamily: "'Barlow Condensed', sans-serif", fontSize: "12.5px", fontWeight: "600", letterSpacing: "0.16em", color: "rgba(255,255,255,0.9)" }}>SHOP SÀI GÒN · TỪ 2020</span>
 <h1 style={{ margin: "14px 0 0", fontSize: "31px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", textWrap: "balance" }}>Đàn Guitar Nhật Bãi Tuyển Chọn</h1>
 <p style={{ margin: "10px 0 0", fontSize: "16.5px", lineHeight: "1.35", fontWeight: "700", color: "#f2b48a", letterSpacing: "-0.015em", textWrap: "balance" }}>Âm Thanh Chuẩn Nhật, Giá Trị Vượt Thời Gian</p>
 <span aria-hidden="true" style={{ width: "40px", height: "2px", borderRadius: "2px", background: "#b0471a", margin: "16px 0 14px" }}></span>
