@@ -77,6 +77,7 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 ### Mã đàn (cột id) — tự tạo, không sửa được
 - Nhập một cây đàn mới (gõ tên vào cột tên đàn) → cột `id` tự điền mã tạo từ tên, ví dụ *Matsuoka C-40 4/4* → `matsuoka-c-40-4-4`. Mã trùng thì tự thêm `-2`, `-3`…
 - Lỡ gõ hoặc xoá trong ô `id` → Sheet tự trả lại mã cũ. Đổi tên đàn sau này **không** đổi mã, nên link cũ và giỏ hàng của khách vẫn đúng.
+- **Xoá một cây đàn:** chuột phải vào số dòng bên trái → **Xoá hàng** (gọn nhất). Hoặc chọn cả dòng rồi bấm Delete: khi dòng chỉ còn lại mỗi mã, mã cũng tự xoá theo. Muốn tạm ẩn đàn khỏi web mà không xoá thì dùng cột `hien_thi`.
 - Bật lần đầu (chỉ 1 lần, sau khi dán Code.gs mới): menu **J.guitar → Tạo mã đàn còn thiếu & khoá cột id**. Google sẽ hỏi quyền, bấm cho phép. Lệnh này tạo mã cho các dòng còn trống, khoá cột `id` (người được chia sẻ Sheet không sửa được) và bật tự tạo mã cả khi người khác nhập đàn.
 
 ### Khuyến mãi (giảm giá theo %)

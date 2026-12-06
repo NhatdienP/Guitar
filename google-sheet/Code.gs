@@ -256,10 +256,28 @@ function handleProductEdit_(e) {
         toast_('Mã đàn (cột id) được tạo tự động và không sửa được.');
       }
     }
+    clearOrphanIds_(sh, cols, Math.max(2, r.getRow()), r.getLastRow());
     fillMissingIds_(sh, cols);
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Xoá đàn bằng cách xoá nội dung cả dòng (hoặc mọi ô trừ id): dòng chỉ còn mỗi mã thì xoá luôn mã,
+ * để Sheet không còn dòng "mồ côi". Cách gọn nhất vẫn là chuột phải số dòng → Xoá hàng.
+ */
+function clearOrphanIds_(sh, cols, fromRow, toRow) {
+  var last = Math.min(toRow, sh.getLastRow());
+  if (last < fromRow) return;
+  var width = sh.getLastColumn();
+  var rows = sh.getRange(fromRow, 1, last - fromRow + 1, width).getValues();
+  rows.forEach(function (row, i) {
+    var id = String(row[cols.id - 1]).trim();
+    if (!id) return;
+    var other = row.some(function (v, c) { return c !== cols.id - 1 && String(v).trim() !== ''; });
+    if (!other) sh.getRange(fromRow + i, cols.id).setValue('');
+  });
 }
 
 /** Trigger cài bằng setupProductIds: chạy với quyền chủ Sheet, nên vẫn tạo được mã khi người khác nhập đàn. */
