@@ -53,7 +53,7 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 
 | Cột | Bắt buộc | Ghi chú |
 | --- | --- | --- |
-| `id` | không | Đường dẫn trang đàn (`/san-pham/<id>`). Để trống thì web tự tạo từ tên. **Đừng đổi id của đàn đã đăng** (link cũ sẽ hỏng). |
+| `id` | không | Mã đàn, dùng làm đường dẫn trang đàn (`/san-pham/<id>`). **Tự tạo từ tên** khi bạn nhập đàn mới, và **không sửa được** (xem mục "Mã đàn" bên dưới). |
 | `ten` | **có** | Tên đàn |
 | `hang` | nên có | Thương hiệu — dùng cho bộ lọc |
 | `loai` | nên có | `Acoustic`, `Classic` hoặc `Phụ kiện` |
@@ -73,6 +73,11 @@ Cột **Mới về** chọn đàn cho slider "Đàn mới về" ở trang chủ:
 - **Ẩn tạm:** đặt `hien_thi` = `FALSE`. **Xoá hẳn:** xoá dòng.
 - Thay đổi lên web sau **khoảng 1 phút** (lượt xem đầu tiên sau 1 phút sẽ kích hoạt cập nhật, lượt sau thấy dữ liệu mới).
 - **Không đổi tên các cột ở dòng 1** — web dựa vào tên cột để đọc.
+
+### Mã đàn (cột id) — tự tạo, không sửa được
+- Nhập một cây đàn mới (gõ tên vào cột tên đàn) → cột `id` tự điền mã tạo từ tên, ví dụ *Matsuoka C-40 4/4* → `matsuoka-c-40-4-4`. Mã trùng thì tự thêm `-2`, `-3`…
+- Lỡ gõ hoặc xoá trong ô `id` → Sheet tự trả lại mã cũ. Đổi tên đàn sau này **không** đổi mã, nên link cũ và giỏ hàng của khách vẫn đúng.
+- Bật lần đầu (chỉ 1 lần, sau khi dán Code.gs mới): menu **J.guitar → Tạo mã đàn còn thiếu & khoá cột id**. Google sẽ hỏi quyền, bấm cho phép. Lệnh này tạo mã cho các dòng còn trống, khoá cột `id` (người được chia sẻ Sheet không sửa được) và bật tự tạo mã cả khi người khác nhập đàn.
 
 ### Khuyến mãi (giảm giá theo %)
 Sheet `sanpham_guitar` của shop **đã có sẵn 2 cột này** (F `Khuyến mãi (%)`, G `Giá mới` có công thức đến dòng 200). Các bước dưới chỉ cần khi tạo Sheet mới.

@@ -153,6 +153,11 @@ function sortOrders_(sh) {
 /** Tự chạy khi bạn sửa Sheet: đổi Trạng thái hoặc Thời gian của một đơn thì bảng tự sắp xếp lại. */
 function onEdit(e) {
   try {
+    handleProductEdit_(e); // tab SanPham: tự tạo mã đàn, không cho sửa cột id
+  } catch (err) {
+    console.error('onEdit id: ' + err);
+  }
+  try {
     var sh = e && e.range && e.range.getSheet();
     if (!sh || sh.getName() !== ORDER_SHEET || e.range.getRow() < 2) return;
     var c1 = e.range.getColumn(), c2 = e.range.getLastColumn();
@@ -169,6 +174,133 @@ function onEdit(e) {
 /** Chạy tay (nút Run) để sắp xếp lại toàn bộ bảng đơn hàng ngay. */
 function sortOrdersNow() {
   sortOrders_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ORDER_SHEET));
+}
+
+// ---------------------------------------------------------------------------
+// Mã đàn (cột id, tab SanPham): website dùng làm đường dẫn /san-pham/<id> và mã trong giỏ hàng,
+// nên mã phải cố định. Nhập tên đàn mới → mã tự tạo từ tên (giống cách website tạo);
+// sửa hoặc xoá ô id → tự trả lại mã cũ. Cột id được khoá: người khác không sửa được.
+// ---------------------------------------------------------------------------
+var NAME_HEADER_KEYS = ['ten', 'ten_dan', 'ten_san_pham'];
+
+/** "Matsuoka C-40 4/4" → "matsuoka-c-40-4-4" (cùng quy tắc với website, src/lib/products.ts). */
+function slugify_(s) {
+  return String(s == null ? '' : s)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** Vị trí cột id và cột tên đàn trong tab SanPham (theo dòng tiêu đề). */
+function productCols_(sh) {
+  var lastCol = sh.getLastColumn();
+  if (!lastCol) return null;
+  var heads = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) {
+    return slugify_(h).replace(/-/g, '_');
+  });
+  var idCol = heads.indexOf('id') + 1;
+  var nameCol = 0;
+  NAME_HEADER_KEYS.some(function (k) {
+    var i = heads.indexOf(k);
+    if (i >= 0) nameCol = i + 1;
+    return i >= 0;
+  });
+  return idCol && nameCol ? { id: idCol, name: nameCol } : null;
+}
+
+/** Điền mã cho các dòng có tên đàn mà chưa có id. Mã trùng thì thêm -2, -3… Trả về số mã đã tạo. */
+function fillMissingIds_(sh, cols) {
+  var n = sh.getLastRow() - 1;
+  if (n < 1) return 0;
+  var ids = sh.getRange(2, cols.id, n, 1).getValues();
+  var names = sh.getRange(2, cols.name, n, 1).getValues();
+  var used = {};
+  ids.forEach(function (r) {
+    var v = String(r[0]).trim();
+    if (v) used[v] = true;
+  });
+  var made = 0;
+  for (var i = 0; i < n; i++) {
+    if (String(ids[i][0]).trim() || !String(names[i][0]).trim()) continue;
+    var base = slugify_(names[i][0]) || 'dan';
+    var id = base;
+    for (var k = 2; used[id]; k++) id = base + '-' + k;
+    used[id] = true;
+    ids[i][0] = id;
+    made++;
+  }
+  if (made) sh.getRange(2, cols.id, n, 1).setValues(ids);
+  return made;
+}
+
+function handleProductEdit_(e) {
+  var r = e && e.range;
+  var sh = r && r.getSheet();
+  if (!sh || sh.getName() !== PRODUCT_SHEET || r.getLastRow() < 2) return;
+  var cols = productCols_(sh);
+  if (!cols) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    var touchesId = r.getColumn() <= cols.id && r.getLastColumn() >= cols.id && r.getRow() >= 2;
+    if (touchesId && r.getNumRows() === 1 && r.getNumColumns() === 1) {
+      // Gõ / xoá thẳng trong ô id: trả lại mã cũ (ô đang trống thì để hàm bên dưới tạo mã).
+      var cur = String(r.getValue()).trim();
+      var old = e.oldValue === undefined ? '' : String(e.oldValue).trim();
+      if (cur !== old) {
+        r.setValue(old);
+        toast_('Mã đàn (cột id) được tạo tự động và không sửa được.');
+      }
+    }
+    fillMissingIds_(sh, cols);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Trigger cài bằng setupProductIds: chạy với quyền chủ Sheet, nên vẫn tạo được mã khi người khác nhập đàn. */
+function productIdsOnEdit(e) {
+  try {
+    handleProductEdit_(e);
+  } catch (err) {
+    console.error('productIdsOnEdit: ' + err);
+  }
+}
+
+/**
+ * Chạy 1 lần (menu J.guitar → Tạo mã đàn còn thiếu & khoá cột id):
+ * tạo mã cho các dòng chưa có, khoá cột id (chỉ chủ Sheet sửa được), và bật trigger tự tạo mã.
+ */
+function setupProductIds() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(PRODUCT_SHEET);
+  if (!sh) throw new Error('Không tìm thấy tab ' + PRODUCT_SHEET);
+  var cols = productCols_(sh);
+  if (!cols) throw new Error('Tab ' + PRODUCT_SHEET + ' cần có cột "id" và cột tên đàn ("ten" hoặc "Tên đàn").');
+
+  var made = fillMissingIds_(sh, cols);
+
+  var desc = 'Mã đàn – tự tạo, không sửa';
+  sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach(function (p) {
+    if (p.getDescription() === desc) p.remove();
+  });
+  var prot = sh.getRange(1, cols.id, sh.getMaxRows(), 1).protect().setDescription(desc);
+  prot.setWarningOnly(false);
+  var me = Session.getEffectiveUser();
+  prot.addEditor(me);
+  prot.removeEditors(prot.getEditors().filter(function (u) { return u.getEmail() !== me.getEmail(); }));
+  if (prot.canDomainEdit()) prot.setDomainEdit(false);
+
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'productIdsOnEdit') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('productIdsOnEdit').forSpreadsheet(ss).onEdit().create();
+
+  toast_('Đã tạo ' + made + ' mã đàn còn thiếu và khoá cột id.');
 }
 
 // ---------------------------------------------------------------------------
@@ -189,6 +321,8 @@ function onOpen() {
     .addItem('Lưu trữ đơn đã xong ngay', 'archiveOrders')
     .addSeparator()
     .addItem('Bật tự động lưu trữ mỗi đêm', 'installArchiveTrigger')
+    .addSeparator()
+    .addItem('Tạo mã đàn còn thiếu & khoá cột id', 'setupProductIds')
     .addToUi();
 }
 
