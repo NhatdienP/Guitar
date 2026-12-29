@@ -17,6 +17,11 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
+// Cluega website pixel (staging), as given by Cluega: loads pixel.js and sends the page view.
+const CLUEGA_PIXEL = `!function(w,d){var c=w.cluega=w.cluega||[];if(c.load)return;["load","page","track","identify"].forEach(function(m){c[m]=function(){c.push([m].concat([].slice.call(arguments)))}});var s=d.createElement("script");s.async=true;s.src="https://cdp-stg-dsp.cluega.com/api/v1/public/pixel/pixel.js";d.head.appendChild(s)}(window,document);
+cluega.load("CL663LGLALBN5RX5BHY7V7D65VHF");
+cluega.page();`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" data-scroll-behavior="smooth">
@@ -28,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&display=swap"
         />
+        <script dangerouslySetInnerHTML={{ __html: CLUEGA_PIXEL }} />
       </head>
       <body>
         {children}
