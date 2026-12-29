@@ -7,6 +7,7 @@ import MChiTietView from '@/views/mob/MChiTietView';
 import { QtyStepper } from '@/components/CartBits';
 import { cart } from '@/lib/cart';
 import { flyToCart } from '@/lib/flyToCart';
+import { track } from '@/lib/pixel';
 import { maxQty, type Product } from '@/lib/data';
 
 const TRUST = [
@@ -48,7 +49,8 @@ function useDetail(p: Product, products: Product[], onAdded: (n: number) => void
       if (soldOut) return;
       const n = Math.min(qty, max);
       flyToCart(e.currentTarget, p.img).then(() => {
-        cart.add(p.id, n, max);
+        const put = cart.add(p.id, n, max);
+        if (put > 0) track('AddToCart', p.price * put);
         onAdded(n);
       });
     },

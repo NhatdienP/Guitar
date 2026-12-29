@@ -60,13 +60,15 @@ function subscribe(cb: () => void) {
 }
 
 export const cart = {
-  /** `max`: stock limit for this guitar (see maxQty in data.ts). */
-  add(id: string, qty = 1, max = MAX_QTY) {
-    if (max <= 0) return;
+  /** `max`: stock limit for this guitar (see maxQty in data.ts). Returns how many were really added. */
+  add(id: string, qty = 1, max = MAX_QTY): number {
+    if (max <= 0) return 0;
     const cur = get();
     const found = cur.find((l) => l.id === id);
     const next = (n: number) => Math.min(max, clamp(n));
-    save(found ? cur.map((l) => (l.id === id ? { id, qty: next(l.qty + qty) } : l)) : [...cur, { id, qty: next(qty) }]);
+    const total = next((found?.qty ?? 0) + qty);
+    save(found ? cur.map((l) => (l.id === id ? { id, qty: total } : l)) : [...cur, { id, qty: total }]);
+    return Math.max(0, total - (found?.qty ?? 0));
   },
   setQty(id: string, qty: number, max = MAX_QTY) {
     save(get().map((l) => (l.id === id ? { id, qty: Math.max(1, Math.min(max, clamp(qty))) } : l)));
